@@ -438,23 +438,6 @@ footer button:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sh rv">
-      <h2>Questions</h2>
-      <p>The things people usually ask before getting started.</p>
-    </div>
-    <div class="faq rv">
-      <details id="faq-time" hidden><summary>How long does it take?</summary><p data-turn></p></details>
-      <details><summary>How much does it cost?</summary><p>£300 to design and build your website. Once it's live, you choose between managed hosting for £25 a month, or full ownership, where we hand the website over to you and there's no monthly fee to us.</p></details>
-      <details><summary>What do I need to give you?</summary><p>Your business name, what you offer and your prices, how customers contact or book with you, your opening hours if you have them, and any photos or logo you'd like to use. If something's missing, we'll ask.</p></details>
-      <details><summary>Can I have my own domain name?</summary><p>Yes. If you already own one, we can connect it to your site. If not, we can help you pick one. Domain names are paid for separately and usually cost around £5 to £10 a year.</p></details>
-      <details><summary>What happens after my site goes live?</summary><p>With managed hosting (£25 a month), we keep your website online for you. With full ownership, we transfer the website to you and you host it however you like, with no monthly fee to us.</p></details>
-      <details><summary>Is it only for certain types of business?</summary><p>No. We build websites for any business or project, and take on one-off freelance web jobs too.</p></details>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap contact">
     <div class="rv">
@@ -476,6 +459,24 @@ footer button:hover{color:var(--ink)}
     </div>
   </div>
 </section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Questions</h2>
+      <p>The things people usually ask before getting started.</p>
+    </div>
+    <div class="faq rv">
+      <details id="faq-time" hidden><summary>How long does it take?</summary><p data-turn></p></details>
+      <details><summary>How much does it cost?</summary><p>£300 to design and build your website. Once it's live, you choose between managed hosting for £25 a month, or full ownership, where we hand the website over to you and there's no monthly fee to us.</p></details>
+      <details><summary>What do I need to give you?</summary><p>Your business name, what you offer and your prices, how customers contact or book with you, your opening hours if you have them, and any photos or logo you'd like to use. If something's missing, we'll ask.</p></details>
+      <details><summary>Can I have my own domain name?</summary><p>Yes. If you already own one, we can connect it to your site. If not, we can help you pick one. Domain names are paid for separately and usually cost around £5 to £10 a year.</p></details>
+      <details><summary>What happens after my site goes live?</summary><p>With managed hosting (£25 a month), we keep your website online for you. With full ownership, we transfer the website to you and you host it however you like, with no monthly fee to us.</p></details>
+      <details><summary>Is it only for certain types of business?</summary><p>No. We build websites for any business or project, and take on one-off freelance web jobs too.</p></details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" hidden>
@@ -546,7 +547,7 @@ if (STUDIO.turnaround) { const f = $('#faq-time'); f.hidden = false; f.querySele
   b.hidden = false;
   let inContact = false;
   const upd = () => b.classList.toggle('show', scrollY > 400 && !inContact && $('#intro').hidden);
-  new IntersectionObserver(es => { inContact = es[0].isIntersecting; upd(); }, {threshold:.15}).observe($('#contact'));
+  new IntersectionObserver(es => { inContact = es.some(e => e.isIntersecting); upd(); }, {threshold:.3}).observe($('#links'));
   addEventListener('scroll', upd, {passive:true});
   setInterval(upd, 1000);
 })();
