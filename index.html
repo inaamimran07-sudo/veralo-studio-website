@@ -7,6 +7,18 @@
 <meta name="claude:search" content="The website for Veralo Studio, a web design and freelance studio that builds custom websites for any business or project. Opens with an intro of a phone on a stand in front of LED light strips; the camera zooms into the phone screen and lands on the real site. Then services, recent work, pricing, how it works and contact. Near-black with cream type and a violet accent, like a printed price sheet.">
 <meta name="description" content="Veralo Studio designs and builds custom websites for any business or project, and takes on freelance web jobs. Websites from £300, with hosting from £25 a month or full ownership.">
 <meta name="theme-color" content="#141317">
+<link rel="canonical" href="https://veralo-studio.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veralo Studio">
+<meta property="og:title" content="Veralo Studio · Websites, built for you">
+<meta property="og:description" content="Custom websites for any business or project, from £300. Freelance web work too.">
+<meta property="og:url" content="https://veralo-studio.onrender.com/">
+<meta property="og:image" content="https://veralo-studio.onrender.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Veralo Studio","description":"Web design and freelance web work. Custom websites for any business or project, from £300.","url":"https://veralo-studio.onrender.com/","logo":"https://veralo-studio.onrender.com/icon-512.png","image":"https://veralo-studio.onrender.com/og-image.jpg","telephone":"+447936034755","email":"veralostudio@gmail.com","priceRange":"£300"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='200' fill='%23141317'/%3E%3Cg transform='translate(112 96) scale(.8) translate(-12 -160)'%3E%3Cpath d='M872 345 A128 128 0 1 0 750 505 A128 128 0 1 1 628 665' fill='none' stroke='%23fff' stroke-width='112'/%3E%3Cpath d='M150 250 L375 750 L600 250' fill='none' stroke='%23141317' stroke-width='172'/%3E%3Cpath d='M150 250 L375 750 L600 250' fill='none' stroke='%237B6CF0' stroke-width='112'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +201,20 @@ footer button:hover{color:var(--ink)}
   .contact h2{font-size:clamp(30px,9vw,36px)}
   .card h3{font-size:22px}
 }
+/* faq */
+.faq{border-top:1px solid var(--rule2);max-width:900px}
+.faq details{border-bottom:1px solid var(--rule2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:Syne,Inter,sans-serif;font-weight:700;font-size:clamp(18px,1.8vw,22px);line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Inter,sans-serif;font-weight:400;font-size:28px;line-height:1;color:var(--v2);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 24px;color:var(--soft);font-size:17px;max-width:720px}
+/* floating whatsapp */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25D366;color:#0B2E17;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{color:#0B2E17;background:#2FE074}
+.fab svg{width:26px;height:26px;fill:currentColor;flex:none}
+@media(max-width:600px){.fab{width:56px;padding:0;justify-content:center}.fab span{display:none}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -278,6 +304,7 @@ footer button:hover{color:var(--ink)}
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
       <a class="btn" href="#contact"><span class="full">Start a project</span><span class="short">Contact</span></a>
     </nav>
   </div>
@@ -294,7 +321,7 @@ footer button:hover{color:var(--ink)}
         <a class="btn" href="#contact">Start a project</a>
         <a class="ghost" href="#services">What you get</a>
       </div>
-      <p class="from">Websites from <b>£300</b>, custom built from first chat to live site.</p>
+      <p class="from">Websites from <b>£300</b>, usually live in <b>3 days</b>.</p>
     </div>
     <figure class="stack" aria-hidden="true" style="margin:0">
       <div class="dev lap"><img src="work-troyz-desktop.jpg" alt="" width="1440" height="900"></div>
@@ -362,6 +389,7 @@ footer button:hover{color:var(--ink)}
           <li>Works on phones, tablets and laptops</li>
           <li>Changes until you're happy</li>
           <li>Put online for you</li>
+          <li>Usually live in 3 days</li>
         </ul>
         <a class="ghost" href="#contact">Start a project</a>
       </div>
@@ -394,7 +422,7 @@ footer button:hover{color:var(--ink)}
   <div class="wrap">
     <div class="sh rv">
       <h2>How it works</h2>
-      <p>Chat, preview, changes, live.</p>
+      <p>Chat, preview, changes, live. Usually 3 days from start to finish.</p>
     </div>
     <ol class="steps rv">
       <li><h3>Chat</h3><p>Tell us about your business or project and what you need.</p></li>
@@ -402,6 +430,23 @@ footer button:hover{color:var(--ink)}
       <li><h3>Changes</h3><p>Ask for changes until it looks and reads how you want.</p></li>
       <li><h3>Live</h3><p>We put it online and send you the link to share.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Questions</h2>
+      <p>The things people usually ask before getting started.</p>
+    </div>
+    <div class="faq rv">
+      <details id="faq-time" hidden><summary>How long does it take?</summary><p data-turn></p></details>
+      <details><summary>How much does it cost?</summary><p>£300 to design and build your website. Once it's live, you choose between managed hosting for £25 a month, or full ownership, where we hand the website over to you and there's no monthly fee to us.</p></details>
+      <details><summary>What do I need to give you?</summary><p>Your business name, what you offer and your prices, how customers contact or book with you, your opening hours if you have them, and any photos or logo you'd like to use. If something's missing, we'll ask.</p></details>
+      <details><summary>Can I have my own domain name?</summary><p>Yes. If you already own one, we can connect it to your site. If not, we can help you pick one. Domain names are paid for separately and usually cost around £5 to £10 a year.</p></details>
+      <details><summary>What happens after my site goes live?</summary><p>With managed hosting (£25 a month), we keep your website online for you. With full ownership, we transfer the website to you and you host it however you like, with no monthly fee to us.</p></details>
+      <details><summary>Is it only for certain types of business?</summary><p>No. We build websites for any business or project, and take on one-off freelance web jobs too.</p></details>
+    </div>
   </div>
 </section>
 
@@ -428,6 +473,11 @@ footer button:hover{color:var(--ink)}
 </section>
 </main>
 
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4.1.1.1.8-.2 1.5z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
 <footer>
   <div class="wrap">
     <div>© <span id="yr">2026</span> Veralo Studio · Web design and freelance</div>
@@ -441,7 +491,8 @@ const STUDIO = {
   email: "veralostudio@gmail.com",
   whatsapp: "07936 034755",
   phone: "07936 034755",
-  instagram: ""       // handle without @, e.g. "veralostudio"
+  instagram: "",      // handle without @
+  turnaround: "Usually 3 days from when we have your details and photos."   // leave blank to hide
 };
 
 const $ = s => document.querySelector(s);
@@ -479,6 +530,21 @@ $('#yr').textContent = new Date().getFullYear();
     if (via === 'wa') { const l = document.createElement('a'); l.href = 'https://wa.me/'+intl(STUDIO.whatsapp)+'?text='+encodeURIComponent(body); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove(); }
     else location.href = 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent('Enquiry: '+(v('#f-biz')||v('#f-name')))+'&body='+encodeURIComponent(body);
   });
+})();
+
+/* ---------- how long it takes (hidden until set) ---------- */
+if (STUDIO.turnaround) { const f = $('#faq-time'); f.hidden = false; f.querySelector('[data-turn]').textContent = STUDIO.turnaround; }
+
+/* ---------- floating WhatsApp button ---------- */
+(function fab(){
+  const b = $('#fab'); if (!STUDIO.whatsapp) return;
+  b.href = 'https://wa.me/' + STUDIO.whatsapp.replace(/\D/g,'').replace(/^0/,'44') + '?text=' + encodeURIComponent("Hi Veralo Studio, I'd like to ask about a website.");
+  b.hidden = false;
+  let inContact = false;
+  const upd = () => b.classList.toggle('show', scrollY > 400 && !inContact && $('#intro').hidden);
+  new IntersectionObserver(es => { inContact = es[0].isIntersecting; upd(); }, {threshold:.15}).observe($('#contact'));
+  addEventListener('scroll', upd, {passive:true});
+  setInterval(upd, 1000);
 })();
 
 /* ---------- scroll reveal ---------- */
