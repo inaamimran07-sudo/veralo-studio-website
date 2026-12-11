@@ -486,7 +486,6 @@ footer button:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div>© <span id="yr">2026</span> Veralo Studio · Web design and freelance</div>
-    <button type="button" id="replay">Replay intro</button>
   </div>
 </footer>
 
@@ -701,7 +700,6 @@ const Intro = (() => {
   return {play};
 })();
 
-$('#replay').addEventListener('click', () => Intro.play());
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) { $('#intro').hidden = true; } else {
   const go = () => Intro.play();
