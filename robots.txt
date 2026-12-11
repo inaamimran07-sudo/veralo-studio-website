@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://veralo-studio.onrender.com/sitemap.xml
+Sitemap: https://veralostudio.com/sitemap.xml
