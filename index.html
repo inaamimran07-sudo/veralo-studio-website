@@ -476,7 +476,7 @@ $('#yr').textContent = new Date().getFullYear();
     const v = id => $(id).value.trim();
     if (!v('#f-name')) { $('#f-name').focus(); return; }
     const body = `Hi Veralo Studio, I'm ${v('#f-name')}` + (v('#f-biz') ? ` from ${v('#f-biz')}` : '') + `. I'm after ${v('#f-type').toLowerCase()}.` + (v('#f-msg') ? `\n\n${v('#f-msg')}` : '');
-    if (via === 'wa') { const u = 'https://wa.me/'+intl(STUDIO.whatsapp)+'?text='+encodeURIComponent(body); if (!window.open(u,'_blank','noopener')) location.href = u; }
+    if (via === 'wa') { const l = document.createElement('a'); l.href = 'https://wa.me/'+intl(STUDIO.whatsapp)+'?text='+encodeURIComponent(body); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove(); }
     else location.href = 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent('Enquiry: '+(v('#f-biz')||v('#f-name')))+'&body='+encodeURIComponent(body);
   });
 })();
