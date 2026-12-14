@@ -697,7 +697,9 @@ const Intro = (() => {
   $('#skip').addEventListener('click', e => { e.stopPropagation(); finish(); });
   intro.addEventListener('click', () => finish());
   addEventListener('keydown', e => { if (!running) return; e.preventDefault(); if (['Escape','Enter',' '].includes(e.key)) finish(); });
-  addEventListener('resize', () => { if (running) finish(); });
+  // phones fire resize when the address bar slides in or out; only a real width change (rotation, window resize) should cut the intro
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; if (running) finish(); } });
   return {play};
 })();
 
