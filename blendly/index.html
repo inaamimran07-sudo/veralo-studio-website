@@ -25,7 +25,7 @@ h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spaci
 
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .7s ease}
-#intro img{width:min(520px,82vw);animation:flick 1.6s steps(1) forwards;filter:drop-shadow(0 0 18px rgba(75,141,255,.55))}
+#intro img{width:min(420px,78vw);animation:flick 1.6s steps(1) forwards;filter:drop-shadow(0 0 18px rgba(75,141,255,.55))}
 #intro.out{opacity:0;pointer-events:none}
 @keyframes flick{0%{opacity:0}8%{opacity:1}12%{opacity:.2}18%{opacity:1}24%{opacity:.4}30%,100%{opacity:1}}
 
@@ -76,6 +76,14 @@ section{padding:96px 0}
 @media(max-width:860px){.svc{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.svc{grid-template-columns:1fr}}
 
+.plist{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--line)}
+.prow{display:flex;justify-content:space-between;gap:16px;padding:18px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.prow b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:26px;color:var(--blue2);line-height:1}
+.pkg{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border:1px solid var(--blue);background:linear-gradient(90deg,rgba(75,141,255,.12),transparent)}
+.pkg h3{font-size:34px;margin:6px 0}.pkg p{color:var(--mut);font-size:14.5px}.pkg .n{font-size:12px;color:var(--blue2);letter-spacing:.2em;text-transform:uppercase}
+.pkg b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:52px;color:var(--blue)}
+@media(max-width:700px){.plist{grid-template-columns:1fr}}
+.shopimg{margin-top:28px;border:1px solid var(--line)}.shopimg img{width:100%;aspect-ratio:4/3;object-fit:cover}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .gal figure{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--panel)}
@@ -129,7 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Blendly Hair Studio home"><img src="img/logo.jpg" alt="Blendly Hair Studio"></a>
     <ul>
-      <li><a href="#services">Services</a></li>
+      <li><a href="#services">Prices</a></li>
       <li><a href="#work">Our work</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#visit">Find us</a></li>
@@ -152,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="stars"><b>★★★★★</b> 5.0 from 34 Google reviews</div>
       </div>
       <div class="hero-photo">
-        <img src="img/hero.jpg" alt="Textured cut with a low taper at Blendly Hair Studio">
+        <img src="img/interior.jpg" alt="Inside Blendly Hair Studio, with hexagon ceiling lights">
         <div class="tag"><span class="open-dot" id="dot"></span><strong id="openTxt">Open today</strong><span id="openSub">1 New Road, Spalding</span></div>
       </div>
     </div>
@@ -161,6 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="strip">
     <div class="wrap">
       <span><b>1 New Road</b>, Spalding PE11 1BS</span>
+      <span>Haircuts from <b>£10</b></span>
       <span>Open <b>7 days</b> a week</span>
       <span>Call <b>01775 662177</b></span>
     </div>
@@ -169,18 +178,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="services">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow">What we do</span><h2>Services</h2></div>
+        <div><span class="eyebrow">What we do</span><h2>Price list</h2></div>
         <p>Fades, tapers, scissor work, beards and shaves, all under one roof.</p>
       </div>
-      <div class="svc">
-        <div><span class="n">01</span><h3>Skin fade</h3><p>High, mid or low, blended right down to the skin.</p></div>
-        <div><span class="n">02</span><h3>Taper</h3><p>Low tapers, burst tapers and blowout tapers with texture on top.</p></div>
-        <div><span class="n">03</span><h3>Scissor cut</h3><p>Curtains, crops and longer styles cut with scissors.</p></div>
-        <div><span class="n">04</span><h3>Beard trim</h3><p>Shaped, lined up and finished to match your cut.</p></div>
-        <div><span class="n">05</span><h3>Hot towel shave</h3><p>Straight razor shave finished with a hot towel.</p></div>
-        <div><span class="n">06</span><h3>Kids' cuts</h3><p>Haircuts for children too.</p></div>
-      </div>
-      <p class="note">Your full price list goes here.</p>
+      <div class="plist"><div class="prow"><span>Gents haircut</span><b>£14</b></div><div class="prow"><span>Skin fade</span><b>£15</b></div><div class="prow"><span>O.A.P. (Mon–Thu)</span><b>£10</b></div><div class="prow"><span>One grade all over</span><b>£10</b></div><div class="prow"><span>Skin fade and beard trim</span><b>£25</b></div><div class="prow"><span>Pattern</span><b>£5</b></div><div class="prow"><span>Beard trim and shape up</span><b>£14</b></div><div class="prow"><span>Wet shave</span><b>£13</b></div></div>
+      <div class="pkg"><div><span class="n">Best value</span><h3>Blendly's Full Package</h3><p>Haircut, beard trim, eyebrows and hot towel.</p></div><b>£35</b></div>
+      <p class="note">Prices from the price list in our window.</p>
     </div>
   </section>
 
@@ -191,10 +194,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p>More cuts every week on Instagram <a href="https://www.instagram.com/blendly_hair_studio/" target="_blank" rel="noopener" style="color:var(--blue2)">@blendly_hair_studio</a>.</p>
       </div>
       <div class="gal">
-        <figure><img src="img/fade.jpg" alt="Skin fade" loading="lazy"><figcaption>Skin fade</figcaption></figure>
-        <figure><img src="img/curtain.jpg" alt="Low taper with curtains" loading="lazy"><figcaption>Low taper, curtains</figcaption></figure>
-        <figure><img src="img/blowout.jpg" alt="Blowout taper with texture on top" loading="lazy"><figcaption>Blowout taper</figcaption></figure>
-        <figure><img src="img/texture.jpg" alt="Textured scissor cut" loading="lazy"><figcaption>Textured fringe</figcaption></figure>
+        <figure><img src="img/design.jpg" alt="Hair design with a skin fade" loading="lazy"><figcaption>Hair design</figcaption></figure>
+        <figure><img src="img/textured.jpg" alt="Textured crop with a taper and beard" loading="lazy"><figcaption>Textured crop and beard</figcaption></figure>
+        <figure><img src="img/lights.jpg" alt="Barber chairs under hexagon lights" loading="lazy"><figcaption>The shop</figcaption></figure>
+        <figure><img src="img/interior.jpg" alt="Gold and marble barber shop interior" loading="lazy"><figcaption>Inside Blendly</figcaption></figure>
       </div>
     </div>
   </section>
@@ -219,6 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Blendly+hair+studio+1+New+Rd+Spalding+PE11+1BS" target="_blank" rel="noopener">Get directions</a>
           <a class="btn ghost" href="tel:01775662177">Call the shop</a>
         </div>
+        <div class="shopimg"><img src="img/shopfront.jpg" alt="Blendly Hair Studio shopfront on New Road, Spalding" loading="lazy"></div>
       </div>
       <div class="map"><iframe title="Map to Blendly Hair Studio" loading="lazy" src="https://maps.google.com/maps?q=Blendly%20hair%20studio%2C%201%20New%20Rd%2C%20Spalding%20PE11%201BS&z=16&output=embed"></iframe></div>
     </div>
