@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Blendly Hair Studio | Barbers in Spalding</title>
-<meta name="description" content="Blendly Hair Studio, barbers at 1 New Road, Spalding PE11 1BS. Fades, tapers, beard trims and hot towel shaves. Rated 5.0 on Google.">
+<meta name="description" content="Blendly Hair Studio, barbers at 1 New Road, Spalding PE11 1BS. Fades, tapers, beard trims and wet shaves. Rated 5.0 on Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -187,7 +187,7 @@ footer{padding:34px 0 40px;font-size:13px;color:var(--mut);text-align:center}
           <div>
             <span class="kick" style="color:var(--gold2)">Barbers · Spalding</span>
             <h1 style="margin-top:16px">Fresh cuts<br>on <em>New Road</em></h1>
-            <p>Skin fades, tapers, textured crops, beard trims and hot towel shaves at 1 New Road, right in the middle of Spalding.</p>
+            <p>Skin fades, tapers, textured crops, beard trims and wet shaves at 1 New Road, right in the middle of Spalding.</p>
             <div class="acts">
               <a class="btn" href="tel:01775662177">Call 01775 662177</a>
               <a class="btn line" href="#prices">See prices</a>
@@ -205,7 +205,7 @@ footer{padding:34px 0 40px;font-size:13px;color:var(--mut);text-align:center}
     <div class="wrap">
       <div class="head">
         <div><span class="kick">Price list</span><h2>Cuts from £10</h2></div>
-        <p>Fades, tapers, scissor work, beards and shaves, all under one roof.</p>
+        <p>Fades, tapers, beard trims and shaves, all under one roof.</p>
       </div>
       <div class="prices">
         <div class="sign" id="plist"></div>
@@ -222,7 +222,7 @@ footer{padding:34px 0 40px;font-size:13px;color:var(--mut);text-align:center}
     <div class="wrap">
       <div class="head">
         <div><span class="kick">Fresh out the chair</span><h2>Our work</h2></div>
-        <p>More cuts every week on Instagram <a class="ig" href="https://www.instagram.com/blendly_hair_studio/" target="_blank" rel="noopener">@blendly_hair_studio</a>.</p>
+        <p>See more of our cuts on Instagram <a class="ig" href="https://www.instagram.com/blendly_hair_studio/" target="_blank" rel="noopener">@blendly_hair_studio</a>.</p>
       </div>
       <div class="mosaic">
         <figure><img src="img/design.jpg" alt="Hair design with a skin fade" loading="lazy"><figcaption>Hair design</figcaption></figure>
@@ -296,10 +296,10 @@ footer{padding:34px 0 40px;font-size:13px;color:var(--mut);text-align:center}
 <script>
 const SHOP={
   hours:[["Monday","9am","6pm"],["Tuesday","9am","6pm"],["Wednesday","9am","6pm"],["Thursday","9am","6pm"],["Friday","9am","6:30pm"],["Saturday","9am","6pm"],["Sunday","10am","4pm"]],
-  prices:[["Gents haircut","£14"],["Skin fade","£15"],["O.A.P.","£10","Monday to Thursday"],["One grade all over","£10"],["Skin fade and beard trim","£25","Including hot towel"],["Beard trim and shape up","£14"],["Wet shave","£13"],["Pattern","£5"]],
+  prices:[["Gents haircut","£14"],["Skin fade","£15"],["O.A.P.","£10","Monday to Thursday"],["One grade all over","£10"],["Skin fade and beard trim","£25","Including hot towel"],["Beard trim and shape up","£14","Including hot towel"],["Wet shave","£13"],["Pattern","£5"]],
   reviews:[
     ["Came in with a haircut I thought wasn’t recoverable but the barber made light work of it, one of the best haircuts I’ve ever had and knew exactly what to do with it, highly recommend and I will definitely be going back","Luke B."],
-    ["I have been coming to this barbershop for over 1 years and received an excellent hair cut every time. I won't get a haircut anywhere else now except here.","Hawkar S."],
+    ["I have been coming to this barbershop for over 1 years and received an excellent hair cut every time. I won't get a haircut anywhere else now except here. Thank you for making a wonderful hair cut experience well worth the price.","Hawkar S."],
     ["I have been coming here regularly every 3 weeks for last 4 months. I am very happy with the service. Atmosphere always nice and relaxing.","Jakub P."],
     ["1st time going and my son couldn't be happier. Definitely found my new regular barbers. Highly recommend","Sharon C."],
     ["Best in Spalding always spot on always quick","Toby H."],
@@ -312,14 +312,15 @@ $('yr').textContent=new Date().getFullYear();
 const intro=$('intro');
 if(sessionStorage.getItem('blendlyIntro')){intro.remove()}else{sessionStorage.setItem('blendlyIntro',1);setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),700)},1700)}
 // ticker
-const words=['Skin fades','Tapers','Textured crops','Beard trims','Hot towel shaves','Hair designs','Wet shaves'];
+const words=['Skin fades','Tapers','Textured crops','Beard trims','Hair designs','Wet shaves'];
 const once=words.map((w,i)=>`<span>${w}</span><span class="s">✦</span>`).join('');
 $('tick').innerHTML=once+once+once+once;
 // prices
 $('plist').innerHTML=SHOP.prices.map(p=>`<div class="prow"><span>${p[0]}${p[2]?`<small>${p[2]}</small>`:''}</span><i></i><b>${p[1]}</b></div>`).join('');
 // hours + open status
 const toMin=s=>{const m=s.match(/(\d+)(?::(\d+))?(am|pm)/);let h=+m[1]%12+(m[3]=='pm'?12:0);return h*60+(+m[2]||0)};
-const now=new Date(),di=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+const uk=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+const di=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(uk.weekday),mins=(+uk.hour)*60+(+uk.minute);
 $('hours').innerHTML=SHOP.hours.map((h,i)=>`<tr class="${i==di?'today':''}"><td>${h[0]}</td><td>${h[1]} – ${h[2]}</td></tr>`).join('');
 const t=SHOP.hours[di],open=mins>=toMin(t[1])&&mins<toMin(t[2]);
 if(open){$('openTxt').textContent=`Open now · until ${t[2]}`}else{$('dot').classList.add('closed');const early=mins<toMin(t[1]),n=early?t:SHOP.hours[(di+1)%7];$('openTxt').textContent=`Closed · opens ${early?'today':'tomorrow'} ${n[1]}`}
