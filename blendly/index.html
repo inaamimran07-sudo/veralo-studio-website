@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=block" rel="stylesheet">
 <style>
 :root{--paper:#f3f0ea;--paper2:#e9e4da;--ink:#111214;--ink2:#2a2b2f;--mut:#6c6a66;--gold:#b08a3e;--gold2:#d6b46a;--neon:#3d6bff;--line:#d9d3c7}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,7 +26,10 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .6s ease}
-#intro img{width:min(380px,74vw);opacity:0;transform:scale(.94);animation:pop .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .lg{text-align:center;opacity:0;transform:scale(.94);animation:pop .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .lg b{display:block;font:400 clamp(64px,17vw,150px)/1 "Rubik Wet Paint",Impact,sans-serif;color:#5b9cff;letter-spacing:.01em}
+#intro .lg span{display:block;font:700 clamp(13px,2.4vw,18px)/1 Manrope,sans-serif;letter-spacing:.6em;color:#e8e6e1;padding-left:.6em}
+#intro .lg span:first-child{margin-bottom:10px}#intro .lg span:last-child{margin-top:16px}
 #intro i{position:absolute;bottom:0;left:0;height:4px;background:var(--gold2);animation:bar 1.5s ease forwards}
 #intro.out{opacity:0;pointer-events:none}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -153,7 +157,7 @@ footer{padding:34px 0 40px;font-size:13px;color:var(--mut);text-align:center}
 </head>
 <body>
 
-<div id="intro" aria-hidden="true"><img src="img/logo.jpg" alt=""><i></i></div>
+<div id="intro" aria-hidden="true"><div class="lg"><span>HAIR</span><b>BLENDLY</b><span>STUDIO</span></div><i></i></div>
 
 <div class="ribbon">Free website preview made for Blendly Hair Studio by Veralo Studio</div>
 
