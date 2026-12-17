@@ -312,8 +312,9 @@ if(!open){document.getElementById('dot').classList.add('closed');if(t[1]&&mins<t
 document.getElementById('openTxt').textContent=txt;
 const q=document.getElementById('quote'),d=document.getElementById('dots');let ri=0,timer;
 function show(i){ri=i;const r=SALON.reviews[i];q.innerHTML=`<div class="fade"><blockquote>“${r[0]}”</blockquote><cite><b>★★★★★</b>${r[1]} · Google review</cite></div>`;[...d.children].forEach((b,j)=>b.classList.toggle('on',j==i))}
-SALON.reviews.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Review '+(i+1));b.onclick=()=>{show(i);clearInterval(timer)};d.appendChild(b)});
-show(0);timer=setInterval(()=>show((ri+1)%SALON.reviews.length),6500);
+SALON.reviews.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Review '+(i+1));b.onclick=()=>{show(i);start()};d.appendChild(b)});
+function start(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)show((ri+1)%SALON.reviews.length)},5000)}
+show(0);start();
 </script>
 </body>
 </html>
