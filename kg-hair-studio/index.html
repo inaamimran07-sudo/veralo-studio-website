@@ -82,8 +82,8 @@ section{padding:96px 0}
 
 /* reviews */
 .rev{background:var(--rose2)}
-.quote{max-width:780px;margin:0 auto;text-align:center;min-height:220px}
-.quote blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:500}
+.quote{max-width:820px;margin:0 auto;text-align:center;min-height:250px}
+.quote blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-weight:500}
 .quote cite{display:block;margin-top:18px;font-style:normal;color:var(--mut);font-size:14px}
 .quote cite b{color:#d4a24c;letter-spacing:2px;margin-right:8px}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:26px}
@@ -105,6 +105,8 @@ table.hours{width:100%;border-collapse:collapse;margin:18px 0 26px}
 @media(max-width:860px){.visit-grid{grid-template-columns:1fr}}
 
 .touch-sec{background:var(--rose2)}
+.touch.two{grid-template-columns:repeat(2,1fr);max-width:760px;margin:0 auto}
+.touch.one{grid-template-columns:1fr;max-width:420px;margin:0 auto}
 .touch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .tc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s}
 .tc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(76,85,99,.12)}
@@ -112,7 +114,7 @@ table.hours{width:100%;border-collapse:collapse;margin:18px 0 26px}
 .tc small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 .tc strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--slate2)}
 .tc span{font-size:14px;color:var(--mut)}
-@media(max-width:860px){.touch{grid-template-columns:1fr}}
+@media(max-width:860px){.touch,.touch.two{grid-template-columns:1fr}}
 .cta{background:var(--slate);color:#f3efe9;text-align:center;padding:84px 0}
 .cta h2{font-size:clamp(40px,6vw,72px);margin-bottom:12px}
 .cta p{opacity:.8;margin-bottom:26px}
@@ -137,7 +139,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li><a href="#prices">Prices</a></li>
       <li><a href="#work">Our work</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#contact">Get in touch</a></li>
+      <li><a href="#follow">Follow us</a></li>
+      <li><a href="#contact">Contact us</a></li>
       <li><a href="#visit">Find us</a></li>
     </ul>
     <a class="btn" href="tel:01636918320">Call to book</a>
@@ -199,7 +202,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="head">
         <span class="eyebrow">From the salon chair</span>
         <h2>Our work</h2>
-        <p>More on our <a href="https://www.instagram.com/kg.hair.studio/" target="_blank" rel="noopener" style="color:var(--slate2);text-decoration:underline">Instagram</a> and <a href="https://www.facebook.com/KGhairstudios" target="_blank" rel="noopener" style="color:var(--slate2);text-decoration:underline">Facebook</a>.</p>
       </div>
       <div class="gal">
         <figure><img src="img/lilac.jpg" alt="Lilac toned long waves" loading="lazy"></figure>
@@ -220,17 +222,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </section>
 
+  <section id="follow">
+    <div class="wrap">
+      <div class="head" style="text-align:center;margin-bottom:40px">
+        <span class="eyebrow">Social media</span>
+        <h2>Follow us</h2>
+        <p style="margin:12px auto 0">Keep up with our latest colours, cuts and news on our social media channels.</p>
+      </div>
+      <div class="touch two">
+        <a class="tc" href="https://www.instagram.com/kghairstudio_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Instagram</small><strong>@kghairstudio_</strong><span>Our latest colours and cuts</span></a>
+        <a class="tc" href="https://www.facebook.com/KGhairstudios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><small>Facebook</small><strong>KG Hair Studio</strong><span>Follow our page</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="touch-sec">
     <div class="wrap">
       <div class="head" style="text-align:center;margin-bottom:40px">
-        <span class="eyebrow">Book · Follow · Say hello</span>
-        <h2>Get in touch</h2>
-        <p style="margin:12px auto 0">Call the salon to book in, or follow us for our latest colours and cuts.</p>
+        <span class="eyebrow">Bookings and enquiries</span>
+        <h2>Contact us</h2>
+        <p style="margin:12px auto 0">Give the salon a call to book your appointment or ask us anything.</p>
       </div>
-      <div class="touch">
+      <div class="touch one">
         <a class="tc" href="tel:01636918320"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><small>Call the salon</small><strong>01636 918320</strong><span>Tap to call</span></a>
-        <a class="tc" href="https://www.instagram.com/kg.hair.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Instagram</small><strong>@kg.hair.studio</strong><span>Follow our work</span></a>
-        <a class="tc" href="https://www.facebook.com/KGhairstudios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><small>Facebook</small><strong>KG Hair Studio</strong><span>Message us to book</span></a>
       </div>
     </div>
   </section>
@@ -271,11 +285,11 @@ const SALON={
   cut:[["Women's dry cut","£15"],["Wash, cut and blow-dry","£29.50"],["Wash and cut","£18"],["Restyle","£35"],["Children under 12","£8"],["Child's pamper","£20"],["Men's cut","£12"],["Hair treatment (basin)","£10"],["Hair treatment (under heat)","£25"]],
   colour:[["Full head foils","£65"],["Half head foils","£55"],["Special blonde","£120"],["Foils and colour (full head)","from £65"],["Root touch up","£45"],["Full head colour","from £55"],["Ombré / balayage","£85 – £120"]],
   reviews:[
-    ["Kerry was absolutely fantastic! So friendly and made me feel comfortable. She explained each process and did an amazing job with my hair!","Jade H."],
-    ["I went in not having used this salon before and was instantly put at ease. It is such a friendly atmosphere and the girls are so professional.","Andrea R."],
-    ["Highly recommend this salon! They was amazing!! So friendly and welcoming and absolutely transformed my hair!","Kella L."],
-    ["This was my first time at the salon, I was made to feel very welcome, I will definitely be going back","Sally C."],
-    ["Feeling great after my wash cut and blow dry. Very friendly staff, excellent service. Would definitely recommend!","Lorraine M."]
+    ["Kerry was absolutely fantastic! So friendly and made me feel comfortable. She explained each process and did an amazing job with my hair! Thankyou so much Kerry! Will definitely be back again.", "Jade H."],
+    ["I went in not having used this salon before and was instantly put at ease. It is such a friendly atmosphere and the girls are so professional. My hair looked so much better once they had given me a \"hair makeover\" I was so happy and had so many compliments on my hair. Thank you ladies!", "Andrea R."],
+    ["Highly recommend this salon! They was amazing!! So friendly and welcoming and absolutely transformed my hair! Left looking like a whole new person! Absolutely in love with my hair! Can’t wait to go back.", "Kella L."],
+    ["Kerry was fantastic, I had a lot of regrowth on my hair, kerry explained every process to me as she was doing my hair. She is passionate about what she does and persevered with my hair until it was back to the colour I wanted. This was my first time at the salon, I was made to feel very welcome, I will definitely be going back Thank you kerry 😁", "Sally C."],
+    ["Feeling great after my wash cut and blow dry. Very friendly staff, excellent service. Would definitely recommend!", "Lorraine M."]
   ]
 };
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -285,7 +299,8 @@ document.getElementById('colour').innerHTML=SALON.colour.map(row).join('');
 const intro=document.getElementById('intro');
 if(sessionStorage.getItem('kgIntro')){intro.remove()}else{sessionStorage.setItem('kgIntro',1);setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),900)},1800)}
 const toMin=s=>{const m=s.match(/(\d+)(?::(\d+))?(am|pm)/);return (+m[1]%12+(m[3]=='pm'?12:0))*60+(+m[2]||0)};
-const now=new Date(),di=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+const uk=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+const di=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(uk.weekday),mins=(+uk.hour)*60+(+uk.minute);
 document.getElementById('hours').innerHTML=SALON.hours.map((h,i)=>`<tr class="${i==di?'today':''}"><td>${h[0]}</td><td>${h[1]?h[1]+' – '+h[2]:'Closed'}</td></tr>`).join('');
 const t=SALON.hours[di],open=t[1]&&mins>=toMin(t[1])&&mins<toMin(t[2]);
 let txt=open?`Open now · until ${t[2]}`:'';
