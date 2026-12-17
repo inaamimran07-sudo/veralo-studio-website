@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hinckley Barbers | Barber shop on Rugby Road, Hinckley</title>
+<meta name="description" content="Hinckley Barbers, 5 Rugby Road, Hinckley LE10 0QA. Haircuts, skin fades, shape ups and styling. Open 7 days a week. Rated 5.0 on Google.">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4eee2;--paper:#fbf8f1;--navy:#14213d;--navy2:#1f3160;--red:#c62f2b;--brass:#b48a4a;--ink:#1d1d22;--muted:#5d5a55;--line:#dcd3c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;letter-spacing:.01em;line-height:1.02}
+.kick{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;color:var(--red);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.92rem;text-decoration:none;padding:.95rem 1.5rem;border:2px solid var(--navy);background:var(--navy);color:var(--paper);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease .1s,visibility .6s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .pole{position:absolute;inset:-50%;background:repeating-linear-gradient(-45deg,var(--red) 0 46px,var(--paper) 46px 92px,var(--navy2) 92px 138px,var(--paper) 138px 184px);opacity:.14;animation:slide 2.4s linear infinite}
+@keyframes slide{to{transform:translateX(260px)}}
+.emb{position:relative;width:min(300px,70vw);aspect-ratio:1;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.emb svg{width:100%;height:100%;overflow:visible}
+.emb .ring{transform-origin:150px 150px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro .sub{position:absolute;bottom:12vh;font-family:'Oswald',sans-serif;color:var(--cream);letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;opacity:0;animation:fade .6s ease .7s forwards}
+@keyframes fade{to{opacity:.85}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(244,238,226,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:42px;height:42px}
+.brand b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:1.15rem;color:var(--navy);letter-spacing:.02em}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;text-decoration:none;color:var(--navy)}
+nav a:hover{color:var(--red)}
+nav .btn{padding:.6rem 1rem;font-size:.8rem;color:var(--paper)}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:4.5rem 0 4rem;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);color:var(--navy)}
+.hero h1 span{color:var(--red);display:block}
+.signline{margin:1.4rem 0 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.signline em{font-style:normal;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;background:var(--navy);color:#f6d36b;padding:.35rem .75rem}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:30rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.facts{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.facts div{border-left:3px solid var(--red);padding-left:.8rem}
+.facts strong{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:1.6rem;color:var(--navy);line-height:1.1}
+.facts small{font-size:.82rem;color:var(--muted)}
+.stars{color:#e0a521;letter-spacing:.05em}
+.status{display:inline-flex;align-items:center;gap:.55rem;font-size:.88rem;font-weight:600;background:var(--paper);border:1px solid var(--line);padding:.4rem .85rem;border-radius:99px;margin-bottom:1.3rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#9a958c}
+.status.open i{background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
+.frame{position:relative}
+.frame .arch{border-radius:260px 260px 10px 10px;overflow:hidden;border:10px solid var(--paper);box-shadow:0 30px 60px -25px rgba(20,33,61,.45);aspect-ratio:4/5}
+.frame .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.frame .stamp{position:absolute;left:-2.2rem;bottom:2.2rem;width:44%;border:8px solid var(--paper);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);transform:rotate(-5deg);aspect-ratio:1;overflow:hidden;background:var(--paper)}
+.frame .stamp img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.frame .badge{position:absolute;right:-1rem;top:1.2rem;width:110px;height:110px}
+.badge .ring{transform-origin:150px 150px;animation:spin 18s linear infinite}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frame{max-width:460px;margin:1rem auto 0}.frame .stamp{left:-.6rem}.frame .badge{right:-.4rem;width:90px;height:90px}}
+
+/* pole band */
+.band{height:26px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,var(--paper) 22px 44px,var(--navy) 44px 66px,var(--paper) 66px 88px);background-size:124.45px 124.45px;animation:bandmove 3s linear infinite;border-block:3px solid var(--navy)}
+@keyframes bandmove{to{background-position:124.45px 0}}
+
+section{padding:5.5rem 0}
+.head{max-width:40rem;margin-bottom:2.8rem}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);color:var(--navy);margin-top:.5rem}
+.head p{color:var(--muted);margin-top:.9rem}
+
+/* services: menu board */
+#services{background:var(--navy);color:var(--cream)}
+#services .head h2{color:var(--paper)}
+#services .head p{color:#c4c9d6}
+#services .kick{color:#f6d36b}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.card{background:var(--paper);color:var(--ink);padding:2rem 2rem 1.6rem;position:relative;border-top:8px solid var(--red)}
+.card:nth-child(2){border-top-color:var(--brass)}
+.card h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:1rem;color:var(--navy);margin-bottom:1rem}
+.card ul{list-style:none}
+.card li{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0;border-bottom:1px dashed var(--line);font-weight:500}
+.card li:last-child{border-bottom:0}
+.card li::after{content:"";flex:1;order:1;border-bottom:2px dotted #c9bfa9;transform:translateY(-4px)}
+.card li span{order:2;font-family:'Oswald',sans-serif;color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+.pricenote{margin-top:1.6rem;display:flex;align-items:center;gap:1rem;border:2px dashed rgba(246,211,107,.6);padding:1.1rem 1.4rem;color:#f6d36b;font-family:'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.92rem}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+
+/* shop */
+.shop{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:1.4rem}
+.shop figure{position:relative;overflow:hidden;background:#ddd}
+.shop figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.shop figure:hover img{transform:scale(1.04)}
+.shop figcaption{position:absolute;left:1rem;bottom:1rem;background:var(--paper);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;padding:.4rem .7rem;color:var(--navy)}
+.shop .big{grid-row:span 2;aspect-ratio:4/5}
+.shop .sm{min-height:220px}
+.shop .sm img{object-position:50% 70%}
+.shop .sm.top img{object-position:50% 15%}
+.shop figure img{position:absolute;inset:0}
+@media(max-width:760px){.shop{grid-template-columns:1fr;grid-template-rows:auto}.shop .sm{aspect-ratio:16/10}.shop .big{aspect-ratio:4/4.4}}
+
+/* work */
+#work{background:var(--paper)}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.rail figure{aspect-ratio:3/4;overflow:hidden;position:relative;border-radius:6px}
+.rail figure:nth-child(even){transform:translateY(2rem)}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rail figure:hover img{transform:scale(1.05)}
+@media(max-width:900px){.rail{grid-template-columns:repeat(2,1fr)}.rail figure:nth-child(even){transform:none}.rail figure:last-child{grid-column:span 2;aspect-ratio:4/3}}
+
+/* reviews */
+#reviews .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+.score{background:var(--navy);color:var(--paper);padding:2.4rem;text-align:center;position:relative}
+.score::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.2)}
+.score strong{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:5rem;line-height:1}
+.score .stars{font-size:1.5rem;margin:.4rem 0}
+.score small{color:#c4c9d6}
+.quote{position:relative;min-height:260px;margin-top:1.2rem}
+.q{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}
+.q blockquote{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.55;color:var(--navy);font-weight:500}
+.q blockquote::before{content:"\201C";font-family:'Alfa Slab One',serif;color:var(--red);font-size:3.4rem;line-height:0;display:block;margin:1.2rem 0 .8rem}
+.q cite{display:block;margin-top:1rem;font-style:normal;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--muted)}
+.dots{display:flex;gap:.5rem;margin-top:1.4rem}
+.dots button{width:28px;height:6px;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--red)}
+@media(max-width:860px){#reviews .wrap{grid-template-columns:1fr}.quote{min-height:330px}}
+
+/* follow + contact */
+#follow{padding:4.5rem 0;background:var(--paper);border-top:1px solid var(--line)}
+.follow{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.follow h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--navy);margin-top:.4rem}
+.follow p{color:var(--muted);margin-top:.6rem;max-width:32rem}
+.ig{display:flex;align-items:center;gap:1rem;text-decoration:none;border:2px solid var(--navy);padding:1rem 1.4rem;background:var(--cream);transition:background .2s,color .2s}
+.ig svg{width:34px;height:34px}
+.ig b{display:block;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--red)}
+.ig span{font-weight:600;color:var(--navy);font-size:1.05rem}
+.ig:hover{background:var(--navy)}
+.ig:hover span{color:var(--paper)}
+#contact{background:var(--red);color:var(--paper);padding:4.5rem 0;text-align:center;position:relative;overflow:hidden}
+#contact::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 30px,rgba(255,255,255,.05) 30px 60px)}
+#contact .wrap{position:relative}
+#contact .kick{color:#ffe1a8}
+#contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.5rem 0 1.4rem}
+.phone{display:inline-flex;align-items:center;gap:.9rem;text-decoration:none;background:var(--paper);color:var(--navy);padding:1.1rem 1.8rem;font-family:'Alfa Slab One',serif;font-size:clamp(1.4rem,3.6vw,2.1rem);transition:transform .2s}
+.phone:hover{transform:translateY(-3px)}
+.phone svg{width:30px;height:30px;color:var(--red)}
+#contact p{margin-top:1.2rem;opacity:.9}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:stretch}
+.hours{background:var(--paper);border:1px solid var(--line);padding:2rem}
+.hours h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:1rem;color:var(--navy);margin-bottom:.8rem}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--red);font-weight:700}
+.hours .addr{margin-top:1.4rem;font-weight:500}
+.hours .addr a{color:var(--navy)}
+.map{min-height:400px;border:10px solid var(--paper);box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#b9bfcd;text-align:center;padding:1.8rem 1rem 5.5rem;font-size:.88rem}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:40;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);background:var(--red);border-color:var(--red)}
+@media(min-width:861px){.float{display:none}footer{padding-bottom:1.8rem}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="circ" d="M150,150 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0"/>
+    <clipPath id="poleclip"><rect x="118" y="88" width="64" height="124" rx="10"/></clipPath>
+    <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="40" height="40" fill="#fbf8f1"/><rect width="14" height="40" fill="#c62f2b"/><rect x="20" width="10" height="40" fill="#1f3160"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="pole"></div>
+  <div class="emb">
+    <svg viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="146" fill="#f4eee2"/>
+      <circle cx="150" cy="150" r="138" fill="#14213d"/>
+      <g class="ring"><text font-family="Oswald, sans-serif" font-size="25" letter-spacing="7" fill="#f4eee2" font-weight="600"><textPath href="#circ" startOffset="0">HINCKLEY ✦ BARBERS ✦ HINCKLEY ✦ BARBERS ✦</textPath></text></g>
+      <circle cx="150" cy="150" r="88" fill="#f4eee2"/>
+      <circle cx="150" cy="150" r="80" fill="#14213d"/>
+      <rect x="118" y="88" width="64" height="124" rx="10" fill="url(#stripes)"/>
+      <rect x="112" y="80" width="76" height="12" rx="6" fill="#b48a4a"/>
+      <rect x="112" y="208" width="76" height="12" rx="6" fill="#b48a4a"/>
+      <text x="150" y="166" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="46" fill="#14213d" stroke="#fbf8f1" stroke-width="7" paint-order="stroke">HB</text>
+    </svg>
+  </div>
+  <div class="sub">5 Rugby Road · Hinckley</div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#14213d"/><circle cx="150" cy="150" r="118" fill="none" stroke="#f4eee2" stroke-width="8"/><rect x="112" y="74" width="76" height="152" rx="12" fill="url(#stripes)"/></svg>
+      <b>Hinckley Barbers</b>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="tel:07754419770">Call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="status" id="status"><i></i><span>Checking today's hours…</span></div>
+      <p class="kick">Barber shop · Rugby Road, Hinckley</p>
+      <h1 class="slab">Hinckley <span>Barbers</span></h1>
+      <div class="signline"><em>Haircut</em><em>Skin fade</em><em>Shape up</em><em>Styling</em></div>
+      <p class="lead">Fresh cuts, sharp fades and proper beard work at 5 Rugby Road. Open seven days a week, with a comfy waiting lounge while you wait your turn.</p>
+      <div class="ctas">
+        <a class="btn" href="tel:07754419770">Call 07754 419770</a>
+        <a class="btn ghost" href="#visit">Opening hours</a>
+      </div>
+      <div class="facts">
+        <div><strong>5.0 <span class="stars">★</span></strong><small>138 Google reviews</small></div>
+        <div><strong>7 days</strong><small>Open every day</small></div>
+        <div><strong>LE10</strong><small>5 Rugby Rd, Hinckley</small></div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="arch"><img src="img/interior.jpg" alt="Inside Hinckley Barbers: hexagon light ceiling, gold barber chairs and wooden floor" fetchpriority="high"></div>
+      <div class="stamp"><img src="img/shopfront.jpg" alt="Hinckley Barbers shopfront on Rugby Road"></div>
+      <svg class="badge" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="146" fill="#c62f2b"/>
+        <g class="ring"><text font-family="Oswald, sans-serif" font-size="30" letter-spacing="6" fill="#fbf8f1" font-weight="600"><textPath href="#circ">OPEN 7 DAYS ✦ OPEN 7 DAYS ✦</textPath></text></g>
+        <text x="150" y="172" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="70" fill="#fbf8f1">5.0</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kick">Services</p>
+      <h2 class="slab">What we do</h2>
+      <p>From a quick shape up to the full works with a hot towel. Call the shop to book your chair.</p>
+    </div>
+    <div class="board">
+      <div class="card reveal">
+        <h3>Hair</h3>
+        <ul>
+          <li>Haircut<span>£ —</span></li>
+          <li>Skin fade<span>£ —</span></li>
+          <li>Taper fade<span>£ —</span></li>
+          <li>Shape up<span>£ —</span></li>
+          <li>Styling<span>£ —</span></li>
+          <li>Kids' cuts<span>£ —</span></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Beard &amp; grooming</h3>
+        <ul>
+          <li>Beard trim &amp; shape<span>£ —</span></li>
+          <li>Hot towel shave<span>£ —</span></li>
+          <li>Hair wash<span>£ —</span></li>
+          <li>Eyebrow trim<span>£ —</span></li>
+          <li>Ear &amp; nose hair<span>£ —</span></li>
+          <li>Head massage &amp; face mask<span>£ —</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricenote reveal">✂ Your full price list goes here</div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kick">The shop</p>
+      <h2 class="slab">Step inside</h2>
+      <p>Hexagon lights overhead, gold barber chairs and a chequered-floor lounge with a TV for the wait.</p>
+    </div>
+    <div class="shop reveal">
+      <figure class="big"><img src="img/interior.jpg" alt="Barber chairs under the hexagon lighting" loading="lazy" style="object-position:50% 80%"><figcaption>The chairs</figcaption></figure>
+      <figure class="sm top"><img src="img/lounge.jpg" alt="Hexagon light ceiling" loading="lazy"><figcaption>Hex lights</figcaption></figure>
+      <figure class="sm"><img src="img/lounge.jpg" alt="Waiting lounge with leather bench and chequered floor" loading="lazy"><figcaption>The lounge</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kick">Recent work</p>
+      <h2 class="slab">Fresh out the chair</h2>
+    </div>
+    <div class="rail reveal">
+      <figure><img src="img/cut-mullet-side.jpg" alt="Textured cut with a low fade, side view" loading="lazy"></figure>
+      <figure><img src="img/cut-taper.jpg" alt="Clean taper fade" loading="lazy" style="object-position:50% 60%"></figure>
+      <figure><img src="img/cut-mullet-back.jpg" alt="Textured cut with tapered neckline, back view" loading="lazy" style="object-position:50% 70%"></figure>
+      <figure><img src="img/cut-kids.jpg" alt="Kids' textured crop with a fade" loading="lazy" style="object-position:60% 40%"></figure>
+      <figure><img src="img/cut-mullet-front.jpg" alt="Textured cut with a fade, other side" loading="lazy" style="object-position:50% 65%"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="score reveal">
+      <strong>5.0</strong>
+      <div class="stars">★★★★★</div>
+      <small>from 138 reviews on Google</small>
+    </div>
+    <div class="reveal">
+      <p class="kick">What customers say</p>
+      <div class="quote" id="quote"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap follow">
+    <div class="reveal">
+      <p class="kick">Follow us</p>
+      <h2 class="slab">See our latest cuts</h2>
+      <p>We share fresh work from the shop on Instagram. Follow along for new styles and fades.</p>
+    </div>
+    <a class="ig reveal" href="https://www.instagram.com/hinckley.barbers/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c62f2b" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#c62f2b"/></svg>
+      <div><b>Instagram</b><span>@hinckley.barbers</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <p class="kick">Contact us</p>
+    <h2 class="slab">Give us a call</h2>
+    <a class="phone" href="tel:07754419770">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      07754 419770
+    </a>
+    <p>Tap the number to call the shop.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kick">Visit</p>
+      <h2 class="slab">Find the shop</h2>
+    </div>
+    <div class="visit">
+      <div class="hours reveal">
+        <h3>Opening hours</h3>
+        <table id="hours"></table>
+        <p class="addr">5 Rugby Rd, Hinckley LE10 0QA<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hinckley+Barbers+5+Rugby+Rd+Hinckley+LE10+0QA" target="_blank" rel="noopener">Get directions →</a></p>
+      </div>
+      <div class="map reveal"><iframe title="Map to Hinckley Barbers" loading="lazy" src="https://maps.google.com/maps?q=Hinckley%20Barbers%2C%205%20Rugby%20Rd%2C%20Hinckley%20LE10%200QA&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Hinckley Barbers · 5 Rugby Rd, Hinckley LE10 0QA</footer>
+
+<a class="btn float" href="tel:07754419770">Call the shop</a>
+
+<script>
+const HOURS=[['Monday',[9,0],[18,0]],['Tuesday',[9,0],[18,0]],['Wednesday',[9,0],[18,0]],['Thursday',[9,0],[19,0]],['Friday',[9,0],[19,0]],['Saturday',[9,0],[18,0]],['Sunday',[10,0],[17,0]]];
+const REVIEWS=[
+ ["If you’re looking for a precision cut and a sharp fade, this is the spot. The barbers here are true craftsmen who actually take the time to listen to what you want. Clean shop, professional atmosphere, and I walked out looking better than I have in months. Highly recommended","Kudzaishe M."],
+ ["Recently moved to the area from Solihull and tried a few in Nuneaton /Hinckley. No one came close to this guy here in terms of perfection and time taken to deliver. Very understanding and not overly talkative. Reasonable rate and highly skilled. Definitely found my go to place. Free Parking available just opposite the road too which is a HUGE plus..","Govind M."],
+ ["Got a taper fade and hair wash—super clean cut. The barber was very polite, professional, and made sure I was comfortable the whole time. Definitely recommend!","Roman"],
+ ["Absolutely fantastic barbers, took my 2 year old lad for the first time and they was absolutely brilliant with him done really good job","Nathan D."],
+ ["Solid experience. The staff are very friendly and helpful when it comes to telling you what kind of haircut you want. As someone who struggles with the terminology and measurements hearing someone explain it is something I appreciate.","Elliot M."],
+ ["The best Barbers in Town they always doing the great service, i have never been disappointed, full hot towel shave is amazing. I normally get full service which is so relaxing.","Sdiq M."],
+ ["Recently moved to the area, and decided to give this shop a try for a long needed haircut. It’s one of the best I’ve been to. They did an amazing job! The staff are super friendly, and are highly skilled at their work. I’ve found my go to place from now on 👍.","Callum E."]
+];
+const fmt=([h,m])=>{const ap=h>=12?'pm':'am';const hh=h%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+ap};
+const uk=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+const di=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(uk.weekday),mins=(+uk.hour)*60+(+uk.minute);
+document.getElementById('hours').innerHTML=HOURS.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d[0]}</td><td>${fmt(d[1])} – ${fmt(d[2])}</td></tr>`).join('');
+(function(){const st=document.getElementById('status'),t=st.querySelector('span');const d=HOURS[di];if(!d)return;const o=d[1][0]*60+d[1][1],c=d[2][0]*60+d[2][1];
+ if(mins>=o&&mins<c){st.classList.add('open');t.textContent='Open now · until '+fmt(d[2])}
+ else if(mins<o){t.textContent='Closed now · opens '+fmt(d[1])+' today'}
+ else{const n=HOURS[(di+1)%7];t.textContent='Closed now · opens '+fmt(n[1])+' '+n[0]}})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+// reviews rotator
+const Q=document.getElementById('quote'),D=document.getElementById('dots');
+Q.innerHTML=REVIEWS.map((r,i)=>`<div class="q${i?'':' on'}"><blockquote></blockquote><cite>${r[1]} · Google review ★★★★★</cite></div>`).join('');
+Q.querySelectorAll('blockquote').forEach((b,i)=>b.textContent=REVIEWS[i][0]);
+D.innerHTML=REVIEWS.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Review ${i+1}"></button>`).join('');
+let cur=0,timer;const go=i=>{Q.children[cur].classList.remove('on');D.children[cur].classList.remove('on');cur=(i+REVIEWS.length)%REVIEWS.length;Q.children[cur].classList.add('on');D.children[cur].classList.add('on')};
+const start=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5000)};
+[...D.children].forEach((b,i)=>b.onclick=()=>{go(i);start()});start();
+// intro
+const intro=document.getElementById('intro');const end=()=>{intro.classList.add('done');setTimeout(()=>intro.style.display='none',800)};
+if(sessionStorage.getItem('hbIntro')){intro.style.display='none'}else{sessionStorage.setItem('hbIntro','1');setTimeout(end,2100);intro.addEventListener('click',end)}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
