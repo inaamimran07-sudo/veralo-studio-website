@@ -70,6 +70,8 @@ section{padding:96px 0}
 .row{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
 .row span:first-child{flex:1}
 .row span:last-child{font-weight:600;color:var(--slate2);white-space:nowrap}
+.mnote{text-align:center;color:var(--slate2);font-size:14.5px;font-style:italic;margin:14px 0 4px}
+.h3b{margin-top:30px}
 .pnote{text-align:center;color:var(--mut);font-size:13.5px;margin-top:22px}
 @media(max-width:820px){.prices{grid-template-columns:1fr}.menu{padding:26px 22px 18px}}
 
@@ -185,12 +187,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div>
       <div class="prices">
         <div class="menu">
-          <h3>Colour &amp; foils</h3>
-          <div id="cut"></div>
+          <h3>Colours</h3>
+          <div class="row"><span>Full head colour from</span><span>£50</span></div><div class="row"><span>Root touch ups</span><span>£40</span></div>
+          <p class="mnote">Add on trim £10</p>
+          <h3 class="h3b">Foils</h3>
+          <div class="row"><span>Half head highlights</span><span>£65</span></div><div class="row"><span>Full head highlights from</span><span>£78</span></div><div class="row"><span>Balayage from</span><span>£85</span></div>
+          <p class="mnote">Colour in between foils £10</p>
         </div>
         <div class="menu">
-          <h3>Cuts, styling &amp; more</h3>
-          <div id="colour"></div>
+          <h3>Other services</h3>
+          <div class="row"><span>Wash / cut / blow-dry</span><span>£35</span></div><div class="row"><span>Dry trim</span><span>£20</span></div><div class="row"><span>Wash / cut / style</span><span>£25</span></div><div class="row"><span>Hair up</span><span>£35</span></div><div class="row"><span>Hair up with extensions</span><span>£45</span></div><div class="row"><span>Pin curls</span><span>£25</span></div><div class="row"><span>Conditioning treatment</span><span>£30</span></div>
+          <p class="mnote">Bridal hair ~ consultation needed</p>
+          <p class="mnote">Colour correction ~ consultation needed</p>
         </div>
       </div>
       <p class="pnote">Prices from the salon's price list (October 2025).</p>
@@ -282,8 +290,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 const SALON={
   hours:[["Monday",null,null],["Tuesday","9:30am","5pm"],["Wednesday","9:30am","5pm"],["Thursday","9:30am","7pm"],["Friday","9:30am","7pm"],["Saturday","9:30am","3pm"],["Sunday",null,null]],
-  cut:[["Full head colour","from £50"],["Root touch ups","£40"],["Add on trim","£10"],["Half head highlights","£65"],["Full head highlights","from £78"],["Balayage","from £85"],["Colour in between foils","£10"]],
-  colour:[["Wash, cut and blow-dry","£35"],["Dry trim","£20"],["Wash, cut and style","£25"],["Hair up","£35"],["Hair up with extensions","£45"],["Pin curls","£25"],["Conditioning treatment","£30"],["Bridal hair","Consultation needed"],["Colour correction","Consultation needed"]],
   reviews:[
     ["Kerry was absolutely fantastic! So friendly and made me feel comfortable. She explained each process and did an amazing job with my hair! Thankyou so much Kerry! Will definitely be back again.", "Jade H."],
     ["I went in not having used this salon before and was instantly put at ease. It is such a friendly atmosphere and the girls are so professional. My hair looked so much better once they had given me a \"hair makeover\" I was so happy and had so many compliments on my hair. Thank you ladies!", "Andrea R."],
@@ -294,8 +300,6 @@ const SALON={
 };
 document.getElementById('yr').textContent=new Date().getFullYear();
 const row=r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`;
-document.getElementById('cut').innerHTML=SALON.cut.map(row).join('');
-document.getElementById('colour').innerHTML=SALON.colour.map(row).join('');
 const intro=document.getElementById('intro');
 if(sessionStorage.getItem('kgIntro')){intro.remove()}else{sessionStorage.setItem('kgIntro',1);setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),900)},1800)}
 const toMin=s=>{const m=s.match(/(\d+)(?::(\d+))?(am|pm)/);return (+m[1]%12+(m[3]=='pm'?12:0))*60+(+m[2]||0)};
