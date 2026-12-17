@@ -282,6 +282,15 @@ footer .logo .face{height:36px}
  linear-gradient(90deg,#5a3a1c,#6e4823 20%,#5b3b1d 40%,#734c26 60%,#5e3e1f 80%,#6a4422)}
 #contact{padding-top:0}
 footer .logo{display:flex;justify-content:center}
+/* framed hero photo */
+.hero .pic{position:relative;z-index:2;overflow:visible;display:flex;align-items:center;padding:7rem max(4vw,calc((100vw - 1200px)/2)) 4rem 1rem}
+.hero .pic::before{display:none}
+.frame{position:relative;width:100%;aspect-ratio:730/702;max-height:78vh;border-radius:26px;overflow:hidden;border:2px solid var(--gold);background:#111;box-shadow:0 0 0 8px #141416,0 0 0 9px rgba(226,178,58,.35),0 40px 70px -25px #000,0 0 60px -10px rgba(255,255,255,.12)}
+.hero .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,12,.55),transparent 30%);pointer-events:none}
+.hero .tag{right:1rem;bottom:1rem}
+.ceiling{right:auto;width:60%;-webkit-mask-image:radial-gradient(ellipse 75% 100% at 30% 0,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse 75% 100% at 30% 0,#000 25%,transparent 72%)}
+@media(max-width:900px){.hero .pic{height:auto;padding:5.6rem 4vw 0}.frame{max-height:none}.hero .copy{margin-top:2.2rem}.hero .frame img{object-position:50% 0}.ceiling{width:100%;height:28%}.hero .tag{display:block;font-size:.72rem;padding:.55rem .75rem}}
 .window .gal{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.window .gal{grid-template-columns:1fr 1fr}.window .gal figure:last-child{grid-column:span 2;aspect-ratio:4/3}.ceiling{opacity:.3;height:40%}}
 </style>
@@ -326,8 +335,8 @@ footer .logo{display:flex;justify-content:center}
     </div>
   </div>
   <div class="pic">
-    <img src="img/shopfront.jpg" alt="London Look shopfront on Gold Street, Kettering" fetchpriority="high">
-    <div class="tag"><b>Find us</b>64 Gold St, Kettering</div>
+    <div class="frame"><img src="img/hero.jpg" alt="London Look shopfront on Gold Street, Kettering" fetchpriority="high" width="730" height="702">
+    <div class="tag"><b>Find us</b>64 Gold St, Kettering</div></div>
   </div>
   <div class="scroll" aria-hidden="true"></div>
 </section>
