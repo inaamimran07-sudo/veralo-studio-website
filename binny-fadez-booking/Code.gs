@@ -10,7 +10,7 @@ const CONFIG = {
   SHOP_NAME: 'Binny Fadez',
   ADDRESS: '109 Cawdor Street, Farnworth, Bolton BL4 7HX',
   PHONE: '07440 709803',
-  SITE: 'https://binny-fadez.onrender.com',
+  SITE: 'https://binnyfadez.com',
   SHEET: 'Bookings'
 };
 const HEAD = ['Booked at','Date','Time','Ends','Service','Price','Name','Phone','Email','Notes','Status'];
