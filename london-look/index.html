@@ -6,353 +6,386 @@
 <meta name="robots" content="noindex, nofollow">
 <title>London Look | Barbers on Gold Street, Kettering</title>
 <meta name="description" content="London Look, barbers at 64 Gold St, Kettering NN16 8JB. Haircuts, fades, hair designs, kids' cuts and hot towel shaves. Rated 4.9 on Google.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Franklin:wght@400;500;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f3f0e8;--paper2:#ebe7dc;--ink:#121212;--grey:#5c5a55;--rule:#121212;--gold:#e2b23a;--gold2:#c99a22}
+:root{--bg:#0b0b0c;--bg2:#141416;--bg3:#1c1c1f;--gold:#e2b23a;--gold2:#f4d27a;--cream:#f5f1e8;--mute:#a7a39a;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.65;font-weight:300}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{width:min(1180px,92vw);margin:0 auto}
-.serif{font-family:'Playfair Display',Georgia,serif}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem}
-.rule{border-top:1px solid var(--rule)}
-.rule2{border-top:4px double var(--rule)}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;font-size:.92rem;letter-spacing:.04em;padding:1rem 1.5rem;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#111;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(226,178,58,.6)}
+.btn.line{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.35)}
+.btn.line:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+.btn svg{width:18px;height:18px}
 
-/* intro: press roll */
-#intro{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;transition:transform .8s cubic-bezier(.7,0,.3,1) .1s}
-#intro.done{transform:translateY(-101%)}
-#intro .in{text-align:center;width:min(760px,90vw)}
-#intro .top,#intro .bot{display:flex;justify-content:space-between;padding:.6rem 0;opacity:0;animation:fade .5s ease .2s forwards}
-#intro .bot{animation-delay:.9s}
-#intro h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(3rem,13vw,8rem);line-height:.95;letter-spacing:-.02em;padding:.6rem 0;overflow:hidden}
-#intro h1 span{display:inline-block;transform:translateY(110%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
-#intro h1 span:nth-child(2){animation-delay:.12s}
-#intro .stamp{display:inline-block;margin-top:1rem;background:var(--gold);padding:.35rem .9rem;font-weight:800;letter-spacing:.2em;font-size:.8rem;transform:rotate(-3deg) scale(0);animation:stamp .4s cubic-bezier(.2,1.6,.4,1) 1.1s forwards}
-@keyframes up{to{transform:none}}
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .box{text-align:center}
+#intro svg{width:120px;height:120px;margin:0 auto 1.4rem;display:block}
+#intro .face{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1s ease forwards}
+#intro .tick{stroke:var(--gold);stroke-width:2;opacity:0;animation:fade .3s ease .7s forwards}
+#intro .hh,#intro .mh{stroke:var(--cream);stroke-width:3;stroke-linecap:round;transform-origin:60px 60px}
+#intro .mh{animation:spin 1.6s cubic-bezier(.5,0,.2,1) forwards}
+#intro .hh{animation:spin2 1.6s cubic-bezier(.5,0,.2,1) forwards}
+#intro h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:.02em;line-height:1;overflow:hidden;padding-bottom:.1em}
+#intro h1 span{display:inline-block;transform:translateY(110%);animation:up .8s cubic-bezier(.2,.8,.2,1) .5s forwards}
+#intro h1 span+span{animation-delay:.65s;font-style:italic;color:var(--gold)}
+#intro p{margin-top:.9rem;letter-spacing:.4em;font-size:.72rem;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade .6s ease 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
-@keyframes stamp{to{transform:rotate(-3deg) scale(1)}}
+@keyframes up{to{transform:none}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+@keyframes spin2{from{transform:rotate(0)}to{transform:rotate(60deg)}}
 
-/* masthead */
-header{background:var(--paper);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule)}
-.dateline{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;color:var(--grey)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 0 .6rem}
-.mast a.logo{text-decoration:none;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em;line-height:1}
-.mast a.logo em{font-style:italic;font-weight:700;color:var(--gold2)}
-nav{display:flex;gap:1.4rem;align-items:center}
-nav a{text-decoration:none;font-weight:600;font-size:.9rem}
-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-nav .call{background:var(--ink);color:var(--paper);padding:.55rem .95rem;font-weight:700}
-nav .call:hover{background:var(--gold);color:var(--ink);text-decoration:none}
-.scrolled .dateline{display:none}
-@media(max-width:820px){nav a:not(.call){display:none}.dateline .hide-sm{display:none}}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{text-decoration:none;font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;letter-spacing:.02em}
+.logo i{color:var(--gold)}
+nav{display:flex;align-items:center;gap:1.8rem}
+nav a{text-decoration:none;font-size:.86rem;font-weight:400;color:#d9d5cc;transition:color .2s}
+nav a:hover{color:var(--gold)}
+nav .btn{padding:.6rem 1.1rem;font-size:.82rem;color:#111}
+nav .btn:hover{color:#111}
+@media(max-width:860px){nav a:not(.btn){display:none}}
 
-/* front page */
-.front{padding:2.2rem 0 3rem}
-.front .grid{display:grid;grid-template-columns:1.25fr 1fr .62fr;gap:0;border-top:4px double var(--rule)}
-.front .grid>*{padding:1.6rem 1.6rem 0}
-.front .grid>*+*{border-left:1px solid var(--rule)}
-.front .grid>:first-child{padding-left:0}
-.front .grid>:last-child{padding-right:0}
-.kicker{display:inline-block;background:var(--gold);padding:.2rem .55rem;margin-bottom:1rem}
-.front h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.98;font-weight:900;letter-spacing:-.02em}
-.front h1 i{font-weight:700;color:var(--gold2)}
-.front .deck{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--grey);margin:1.1rem 0 1.2rem;line-height:1.4}
-.front p.body{columns:2;column-gap:1.4rem;column-rule:1px solid #cfcabd;font-size:.98rem}
-.front p.body::first-letter{font-family:'Playfair Display',serif;font-weight:900;float:left;font-size:3.6rem;line-height:.85;padding:.3rem .5rem 0 0}
-.ctas{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;padding:.9rem 1.3rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);transition:background .2s,color .2s,transform .2s}
-.btn:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.photo figure{position:relative}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;filter:contrast(1.03)}
-.photo figcaption{margin-top:.6rem;color:var(--grey);font-size:.85rem;border-bottom:1px solid #cfcabd;padding-bottom:.8rem}
-.photo figcaption b{color:var(--ink)}
-.side .box{border:2px solid var(--ink);padding:1.1rem;text-align:center;margin-bottom:1.2rem;background:var(--paper2)}
-.side .box strong{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:3.4rem;line-height:1}
-.stars{color:var(--gold2);letter-spacing:.08em;font-size:1.1rem}
-.side .box small{display:block;color:var(--grey);font-size:.8rem;margin-top:.2rem}
-.side h4{margin:.4rem 0 .6rem}
-.side ul{list-style:none;font-size:.92rem}
-.side li{padding:.55rem 0;border-top:1px solid #cfcabd}
-.side li b{display:block;font-size:.95rem}
-@media(max-width:980px){.front .grid{grid-template-columns:1fr 1fr}.front .grid>.side{grid-column:span 2;border-left:0;border-top:1px solid var(--rule);padding-left:0;display:grid;grid-template-columns:1fr 1.6fr;gap:1.4rem;align-items:start}}
-@media(max-width:700px){.front .grid{grid-template-columns:1fr}.front .grid>*{padding:1.4rem 0 0!important;border-left:0!important}.front .grid>.side{grid-column:auto;grid-template-columns:1fr}.front p.body{columns:1}}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;position:relative;overflow:hidden;padding:0}
+.hero .copy{padding:9rem 3rem 5rem max(4vw,calc((100vw - 1200px)/2));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(3.2rem,7vw,6.4rem);line-height:.98;letter-spacing:-.01em;margin:1.4rem 0 1.4rem}
+.hero h1 i{color:var(--gold)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.hero p.lead{font-size:1.08rem;color:#cfcac0;max-width:31rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.chips{display:flex;gap:1rem;margin-top:2.6rem;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:.8rem;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:.75rem 1rem;border-radius:14px}
+.chip strong{font-family:'Playfair Display',serif;font-size:1.7rem;line-height:1;color:var(--gold)}
+.chip span{font-size:.78rem;color:var(--mute);line-height:1.35}
+.hero .pic{position:relative;overflow:hidden}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero .pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 4%,rgba(11,11,12,.6) 24%,rgba(11,11,12,0) 55%),linear-gradient(0deg,rgba(11,11,12,.7),transparent 35%),linear-gradient(180deg,rgba(11,11,12,.75),transparent 22%)}
+.hero .tag{position:absolute;z-index:2;right:2rem;bottom:2rem;background:rgba(11,11,12,.72);backdrop-filter:blur(6px);border:1px solid var(--line);padding:.8rem 1rem;border-radius:12px;font-size:.8rem;color:#ddd}
+.hero .tag b{color:var(--gold);font-weight:600;display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.scroll{position:absolute;left:50%;bottom:1.4rem;z-index:3;width:24px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;background:var(--gold);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.hero .pic{height:62vh;order:-1}.hero .pic::before{background:linear-gradient(0deg,var(--bg) 2%,rgba(11,11,12,0) 45%)}.hero .copy{padding:0 4vw 4rem;margin-top:-5rem}.scroll{display:none}.hero .pic img{object-position:30% 30%}.hero .pic::before{background:linear-gradient(0deg,var(--bg) 2%,rgba(11,11,12,0) 45%),linear-gradient(180deg,rgba(11,11,12,.8),transparent 25%)}.hero .tag{display:none}}
 
-/* ticker */
-.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;border-block:3px solid var(--gold)}
-.ticker .track{display:inline-block;padding:.75rem 0;animation:tick 28s linear infinite}
-.ticker span{margin:0 1.4rem;font-weight:600}
-.ticker span b{color:var(--gold);margin-right:.6rem}
-@keyframes tick{to{transform:translateX(-50%)}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.marquee .track{display:inline-block;animation:mq 30s linear infinite;padding:1.1rem 0}
+.marquee span{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:1.5rem;margin:0 1.6rem;color:#e9e4d8}
+.marquee span i{font-style:normal;color:var(--gold);margin-left:3.2rem;font-size:1rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-section{padding:4.5rem 0}
-.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:4px double var(--rule);padding-top:.9rem;margin-bottom:2.2rem;flex-wrap:wrap}
-.sechead h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:900;letter-spacing:-.015em;line-height:1}
-.sechead p{color:var(--grey)}
+section{padding:6.5rem 0;position:relative}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sh h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;margin-top:.9rem}
+.sh h2 i{color:var(--gold)}
+.sh p{color:var(--mute);max-width:26rem}
 
-/* services: classifieds */
-.classifieds{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.ad{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.3rem 1.1rem 1.4rem;transition:background .2s}
-.ad:hover{background:var(--gold)}
-.ad .n{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;line-height:1}
-.ad h3{font-size:1.05rem;margin:.6rem 0 .35rem;font-weight:800}
-.ad p{font-size:.88rem;color:#3d3b37}
-@media(max-width:980px){.classifieds{grid-template-columns:repeat(2,1fr)}.ad:last-child{grid-column:span 2}}
+#services::before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='97' viewBox='0 0 84 97'%3E%3Cpath d='M42 1 83 24.5v48L42 96 1 72.5v-48z' fill='none' stroke='%23e2b23a' stroke-width='1.2'/%3E%3C/svg%3E");background-size:84px 97px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(250px,auto);gap:1rem;position:relative}
+.svc{position:relative;overflow:hidden;border-radius:22px;background:var(--bg3);border:1px solid var(--line);padding:1.8rem;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(226,178,58,.55)}
+.svc .num{position:absolute;top:1.3rem;right:1.5rem;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:1rem;color:var(--gold)}
+.svc h3{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.05}
+.svc p{color:#cfcac0;font-size:.92rem;margin-top:.5rem;max-width:24rem}
+.svc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(226,178,58,.12);border:1px solid rgba(226,178,58,.35);margin-bottom:auto;transition:transform .4s,background .3s}
+.svc .ic svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--gold)}
+.svc:hover .ic svg{stroke:#111}
+.svc.photo{grid-row:span 2;padding:2rem;min-height:520px}
+.svc.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.svc.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,11,12,.95) 8%,rgba(11,11,12,.3) 55%,rgba(11,11,12,.05))}
+.svc.photo:hover img{transform:scale(1.07)}
+.svc .pill{display:inline-block;align-self:flex-start;margin-bottom:.9rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;background:var(--gold);color:#111;padding:.35rem .7rem;border-radius:999px}
+.s1,.s2{grid-column:span 3}
+.s3,.s4,.s5{grid-column:span 2}
+.svc.gold{background:linear-gradient(135deg,#e2b23a,#c4921c);color:#111;border-color:transparent}
+.svc.gold p{color:#2a2312}
+.svc.gold .num{color:#111}
+.svc.gold .ic{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.25)}
+.svc.gold .ic svg{stroke:#111}
+.svc.gold:hover .ic{background:#111}
+.svc.gold:hover .ic svg{stroke:var(--gold)}
+.svcnote{margin-top:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.5rem;background:var(--bg2)}
+.svcnote p{color:#d9d5cc}
+.svcnote p b{color:var(--gold);font-weight:600}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(220px,auto)}.s1,.s2{grid-column:span 2;grid-row:span 1;min-height:400px}.s3,.s4{grid-column:span 1}.s5{grid-column:span 2}}
+@media(max-width:520px){.s3,.s4{grid-column:span 2}.svc.photo{min-height:380px}}
 
-/* gallery */
-#work{background:var(--paper2)}
-.pics{display:grid;grid-template-columns:1.1fr .9fr 1fr;grid-template-rows:auto auto;gap:1.2rem}
-.pics figure img{width:100%;height:100%;object-fit:cover}
-.pics figure{display:flex;flex-direction:column}
-.pics figure div{overflow:hidden;flex:1}
-.pics figure div img{transition:transform .6s}
-.pics figure:hover div img{transform:scale(1.04)}
-.pics figcaption{font-size:.82rem;color:var(--grey);padding-top:.5rem;border-bottom:1px solid #c8c2b3;padding-bottom:.5rem}
-.pics .a{grid-row:span 2}
-.pics .a div{aspect-ratio:3/4.3}
-.pics .b div,.pics .c div,.pics .d div{aspect-ratio:4/3.2}
-.pics .d{grid-column:2/4}
-.pics .d div{aspect-ratio:16/7}
-@media(max-width:820px){.pics{grid-template-columns:1fr 1fr}.pics .a{grid-row:auto;grid-column:span 2}.pics .a div{aspect-ratio:4/3.4}.pics .d{grid-column:span 2}.pics .d div{aspect-ratio:4/3}}
+#work{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start}
+.gal figure{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#222}
+.gal figure:nth-child(even){margin-top:3rem}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:.8rem;right:.8rem;bottom:.8rem;background:rgba(11,11,12,.7);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font-size:.8rem}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(even){margin-top:2rem}}
 
-/* reviews: letters */
-.letters{display:grid;grid-template-columns:.7fr 1.3fr;gap:2.5rem;align-items:start}
-.score{border:2px solid var(--ink);padding:1.6rem;background:var(--paper2)}
-.score strong{font-family:'Playfair Display',serif;font-weight:900;font-size:4.6rem;line-height:1;display:block}
-.score .stars{font-size:1.4rem}
-.score p{color:var(--grey);font-size:.9rem;margin-top:.4rem}
-.bars{margin-top:1rem;font-size:.82rem}
-.bars div{display:grid;grid-template-columns:1.4rem 1fr 1.6rem;gap:.5rem;align-items:center;margin:.25rem 0}
-.bars i{display:block;height:7px;background:#d8d2c3}
-.bars i b{display:block;height:100%;background:var(--ink)}
-.quote{display:grid}
+.rev{display:grid;grid-template-columns:.75fr 1.25fr;gap:2rem;align-items:stretch}
+.score{border-radius:24px;padding:2.2rem;background:linear-gradient(160deg,#1f1b12,#141416 60%);border:1px solid rgba(226,178,58,.3)}
+.score strong{font-family:'Playfair Display',serif;font-weight:900;font-size:5.6rem;line-height:1;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:.12em}
+.score p{color:var(--mute);font-size:.9rem;margin:.4rem 0 1.4rem}
+.bar{display:grid;grid-template-columns:1.8rem 1fr 1.6rem;gap:.6rem;align-items:center;font-size:.8rem;color:#cfcac0;margin:.35rem 0}
+.bar i{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--gold);border-radius:6px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.in .bar i b{width:var(--w)}
+.card{border-radius:24px;background:var(--bg3);border:1px solid var(--line);padding:2.4rem;position:relative;display:flex;flex-direction:column}
+.card::before{content:"\201C";position:absolute;top:-1.2rem;right:2rem;font-family:'Playfair Display',serif;font-weight:900;font-size:9rem;line-height:1;color:rgba(226,178,58,.18)}
+.quote{display:grid;flex:1}
 .q{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;pointer-events:none}
 .q.on{opacity:1;transform:none;pointer-events:auto}
-.q blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.42;font-weight:700}
-.q blockquote::before{content:"\201C";color:var(--gold2)}
-.q blockquote::after{content:"\201D";color:var(--gold2)}
-.q cite{display:block;margin-top:1rem;font-style:normal}
-.dots{display:flex;gap:.45rem;margin-top:1.2rem}
-.dots button{width:26px;height:6px;border:0;background:#cfc8b6;cursor:pointer;padding:0}
-.dots button.on{background:var(--ink)}
-@media(max-width:820px){.letters{grid-template-columns:1fr}}
+.q blockquote{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(1.12rem,1.9vw,1.45rem);line-height:1.5;position:relative}
+.q cite{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem;font-style:normal;font-size:.86rem;color:var(--mute)}
+.q cite b{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#111;font-weight:700}
+.q cite span.n{color:var(--cream);font-weight:600}
+.ctrl{display:flex;align-items:center;gap:.5rem;margin-top:1.6rem}
+.ctrl button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.2);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.ctrl button.on{width:28px;border-radius:6px;background:var(--gold)}
+@media(max-width:900px){.rev{grid-template-columns:1fr}.card{padding:1.8rem}}
 
-/* contact */
-#contact{background:var(--ink);color:var(--paper);text-align:center}
-#contact .mono{color:var(--gold)}
-#contact h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;margin:.6rem 0 1.5rem}
-.phone{display:inline-flex;align-items:center;gap:.9rem;text-decoration:none;background:var(--gold);color:var(--ink);padding:1.1rem 1.8rem;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.5rem,4vw,2.3rem);transition:transform .2s,background .2s}
-.phone:hover{transform:translateY(-3px);background:var(--paper)}
-.phone svg{width:30px;height:30px}
-#contact p{margin-top:1.1rem;opacity:.8}
+#contact{padding:0}
+.cta{border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(120deg,#e2b23a,#c99a22);color:#111;padding:4rem 2rem;text-align:center;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='97' viewBox='0 0 84 97'%3E%3Cpath d='M42 1 83 24.5v48L42 96 1 72.5v-48z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");background-size:84px 97px}
+.cta .eyebrow{color:#111}.cta .eyebrow::before{background:#111}
+.cta h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:.8rem 0 1.6rem}
+.phone{display:inline-flex;align-items:center;gap:.9rem;text-decoration:none;background:#111;color:var(--gold);padding:1.1rem 2rem;border-radius:999px;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.4rem,4vw,2.2rem);transition:transform .25s,box-shadow .25s}
+.phone:hover{transform:translateY(-3px);box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
+.phone svg{width:28px;height:28px}
+.cta p{margin-top:1.1rem;font-weight:400}
 
-/* visit */
-.visit{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem}
-.info{border-top:1px solid var(--rule)}
-.info div{padding:1rem 0;border-bottom:1px solid var(--rule)}
-.info .mono{color:var(--grey);display:block;margin-bottom:.2rem}
-.info p{font-size:1.1rem;font-weight:600}
-.info a{font-weight:600}
-.map{border:2px solid var(--ink);min-height:360px}
-.map iframe{width:100%;height:100%;min-height:356px;border:0;display:block;filter:grayscale(.35)}
-@media(max-width:820px){.visit{grid-template-columns:1fr}}
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem}
+.vcard{border-radius:24px;background:var(--bg3);border:1px solid var(--line);padding:2.2rem}
+.row{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+.row .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(226,178,58,.12)}
+.row .ic svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.row p{font-weight:600;font-size:1.02rem}
+.row a{color:var(--gold)}
+.vcard .btn{margin-top:1.6rem}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:400px}
+.map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.4) brightness(.95)}
+@media(max-width:900px){.visit{grid-template-columns:1fr}}
 
-footer{border-top:4px double var(--rule);padding:1.4rem 0 5rem;text-align:center;color:var(--grey);font-size:.86rem}
-.float{position:fixed;right:1rem;bottom:1rem;z-index:40;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
-@media(min-width:821px){.float{display:none}footer{padding-bottom:1.4rem}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+footer{border-top:1px solid var(--line);padding:2rem 0 5.5rem;text-align:center;color:var(--mute);font-size:.85rem}
+footer .logo{display:block;margin-bottom:.4rem;font-size:1.3rem;color:var(--cream)}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:40;box-shadow:0 12px 28px -10px rgba(0,0,0,.6)}
+@media(min-width:861px){.float{display:none}footer{padding-bottom:2rem}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#intro{display:none}}
+.svc.reveal.in:hover{transform:translateY(-6px)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#intro{display:none}.bar i b{width:var(--w)}}
 </style>
 </head>
 <body>
 
 <div id="intro" aria-hidden="true">
-  <div class="in">
-    <div class="top mono rule2"><span>Kettering edition</span><span id="idate"></span></div>
+  <div class="box">
+    <svg viewBox="0 0 120 120">
+      <circle class="face" cx="60" cy="60" r="54"/>
+      <g class="tick"><line x1="60" y1="10" x2="60" y2="18"/><line x1="60" y1="102" x2="60" y2="110"/><line x1="10" y1="60" x2="18" y2="60"/><line x1="102" y1="60" x2="110" y2="60"/></g>
+      <line class="hh" x1="60" y1="60" x2="60" y2="36"/>
+      <line class="mh" x1="60" y1="60" x2="60" y2="22"/>
+      <circle cx="60" cy="60" r="4" fill="#e2b23a"/>
+    </svg>
     <h1><span>London</span> <span>Look</span></h1>
-    <div class="bot mono rule"><span>64 Gold Street</span><span>Barbers</span></div>
-    <div class="stamp">4.9 ★ ON GOOGLE</div>
+    <p>Barbers · Kettering</p>
   </div>
 </div>
 
 <header id="hdr">
   <div class="wrap">
-    <div class="dateline mono"><span id="date">Kettering</span><span class="hide-sm">64 Gold St, Kettering NN16 8JB</span><span>Barbers</span></div>
-    <div class="mast rule">
-      <a class="logo" href="#top">London <em>Look</em></a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#work">Our work</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#visit">Visit</a>
-        <a class="call" href="tel:07479983930">Call</a>
-      </nav>
-    </div>
+    <a class="logo" href="#top">London <i>Look</i></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="tel:07479983930">Call us</a>
+    </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="front" style="padding-top:2.2rem">
-  <div class="wrap grid">
-    <article>
-      <span class="kicker mono">Gold Street, Kettering</span>
-      <h1 class="serif">Sharp cuts, <i>London</i> style.</h1>
-      <p class="deck">Fades, hair designs, kids' cuts and hot towel shaves at 64 Gold Street.</p>
-      <p class="body">London Look is a barber shop in the middle of Kettering, at 64 Gold Street in Newlands Shopping Centre. Customers rate it 4.9 out of 5 on Google, and the reviews keep coming back to the same things: friendly barbers, careful work and a good price. Parents say the team are patient with nervous little ones, and regulars come back for the hot towel shave.</p>
-      <div class="ctas">
-        <a class="btn" href="tel:07479983930">Call 07479 983930</a>
-        <a class="btn ghost" href="#visit">Find the shop</a>
-      </div>
-    </article>
-    <div class="photo">
-      <figure>
-        <img src="img/shopfront.jpg" alt="London Look shopfront on Gold Street, Kettering, with the London Look sign" fetchpriority="high">
-        <figcaption><b>Pictured:</b> the London Look shopfront at 64 Gold Street.</figcaption>
-      </figure>
+<section class="hero">
+  <div class="copy">
+    <span class="eyebrow reveal">Barbers · 64 Gold Street, Kettering</span>
+    <h1 class="reveal d1"><span class="outline">London</span> <i>Look</i><br>in Kettering.</h1>
+    <p class="lead reveal d2">Sharp fades, hair designs, kids' cuts and hot towel shaves, from a friendly team in the heart of Kettering town centre.</p>
+    <div class="ctas reveal d3">
+      <a class="btn" href="tel:07479983930"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 07479 983930</a>
+      <a class="btn line" href="#services">See services</a>
     </div>
-    <aside class="side">
-      <div class="box">
-        <strong>4.9</strong>
-        <div class="stars">★★★★★</div>
-        <small>from 20 Google reviews</small>
-      </div>
-      <div>
-        <h4 class="mono">In this edition</h4>
-        <ul>
-          <li><b><a href="#services">Services</a></b>Cuts, fades, designs and shaves</li>
-          <li><b><a href="#work">Our work</a></b>Fresh from the chair</li>
-          <li><b><a href="#reviews">Reviews</a></b>What customers say</li>
-          <li><b><a href="#visit">Visit</a></b>64 Gold St, Kettering</li>
-        </ul>
-      </div>
-    </aside>
+    <div class="chips reveal d4">
+      <div class="chip"><strong>4.9</strong><span><span class="stars">★★★★★</span><br>20 Google reviews</span></div>
+      <div class="chip"><strong>18</strong><span>five-star<br>reviews</span></div>
+    </div>
   </div>
+  <div class="pic">
+    <img src="img/shopfront.jpg" alt="London Look shopfront on Gold Street, Kettering" fetchpriority="high">
+    <div class="tag"><b>Find us</b>64 Gold St, Kettering</div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section id="services">
   <div class="wrap">
-    <div class="sechead reveal"><h2 class="serif">Services</h2><p class="mono">Call the shop for prices</p></div>
-    <div class="classifieds reveal">
-      <div class="ad"><div class="n">01</div><h3>Haircuts</h3><p>Cut to exactly what you ask for, with real attention to detail.</p></div>
-      <div class="ad"><div class="n">02</div><h3>Fades</h3><p>Clean, sharp fades blended down to the skin.</p></div>
-      <div class="ad"><div class="n">03</div><h3>Hair designs</h3><p>Lines and shapes cut into the fade, like a star.</p></div>
-      <div class="ad"><div class="n">04</div><h3>Kids' cuts</h3><p>Patient with little ones, even the nervous ones.</p></div>
-      <div class="ad"><div class="n">05</div><h3>Hot towel shave</h3><p>A careful hot towel shave for the head and face.</p></div>
+    <div class="sh">
+      <div class="reveal"><span class="eyebrow">What we do</span><h2>Our <i>services</i></h2></div>
+      <p class="reveal d1">Everything from a quick tidy to a full hot towel shave, done with care and real attention to detail.</p>
+    </div>
+    <div class="bento">
+      <article class="svc photo s1 reveal">
+        <img src="img/cut-fade.jpg" alt="Low skin fade finished with the comb" loading="lazy" style="object-position:50% 35%">
+        <span class="num">01</span>
+        <span class="pill">Clean &amp; sharp</span>
+        <h3>Skin fades</h3>
+        <p>Fades blended right down to the skin.</p>
+      </article>
+      <article class="svc photo s2 reveal d1">
+        <img src="img/cut-star.jpg" alt="Star design cut into a fade" loading="lazy">
+        <span class="num">02</span>
+        <span class="pill">Stand out</span>
+        <h3>Hair designs</h3>
+        <p>Lines and shapes cut into your fade, like this star.</p>
+      </article>
+      <article class="svc s3 reveal">
+        <span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+        <h3>Haircuts</h3>
+        <p>Cut to exactly what you ask for.</p>
+      </article>
+      <article class="svc gold s4 reveal d1">
+        <span class="num">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div>
+        <h3>Kids' cuts</h3>
+        <p>Patient with little ones, even the nervous ones.</p>
+      </article>
+      <article class="svc s5 reveal d2">
+        <span class="num">05</span>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3c-1.5 1.5 1.5 2.5 0 4M12 3c-1.5 1.5 1.5 2.5 0 4M16 3c-1.5 1.5 1.5 2.5 0 4"/><rect x="3" y="10" width="18" height="10" rx="3"/><path d="M3 14h18"/></svg></div>
+        <h3>Hot towel shave</h3>
+        <p>A careful hot towel shave for the head and face.</p>
+      </article>
+    </div>
+    <div class="svcnote reveal">
+      <p><b>Not sure what to ask for?</b> Give the shop a call and the team will help.</p>
+      <a class="btn" href="tel:07479983930">Call 07479 983930</a>
     </div>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <div class="sechead reveal"><h2 class="serif">Our work</h2><p class="mono">Fresh from the chair</p></div>
-    <div class="pics reveal">
-      <figure class="a"><div><img src="img/cut-curls.jpg" alt="Curly top with a tapered fade" loading="lazy" style="object-position:50% 45%"></div><figcaption>Curly top with a taper fade.</figcaption></figure>
-      <figure class="b"><div><img src="img/cut-star.jpg" alt="Star design cut into a fade" loading="lazy"></div><figcaption>Star design in a fade.</figcaption></figure>
-      <figure class="c"><div><img src="img/cut-crop.jpg" alt="Textured crop with a fade and beard" loading="lazy" style="object-position:50% 70%"></div><figcaption>Textured crop with a fade.</figcaption></figure>
-      <figure class="d"><div><img src="img/cut-fade.jpg" alt="Short cut with a low fade" loading="lazy" style="object-position:50% 40%"></div><figcaption>Neat low fade, finished with the comb.</figcaption></figure>
+    <div class="sh">
+      <div class="reveal"><span class="eyebrow">Our work</span><h2>Fresh from <i>the chair</i></h2></div>
+      <p class="reveal d1">A few recent cuts from the shop on Gold Street.</p>
+    </div>
+    <div class="gal">
+      <figure class="reveal"><img src="img/cut-curls.jpg" alt="Curly top with a taper fade" loading="lazy" style="object-position:50% 45%"><figcaption>Curly top, taper fade</figcaption></figure>
+      <figure class="reveal d1"><img src="img/cut-star.jpg" alt="Star design cut into a fade" loading="lazy"><figcaption>Star design</figcaption></figure>
+      <figure class="reveal d2"><img src="img/cut-crop.jpg" alt="Textured crop with a fade" loading="lazy" style="object-position:50% 65%"><figcaption>Textured crop</figcaption></figure>
+      <figure class="reveal d3"><img src="img/cut-fade.jpg" alt="Short cut with a low skin fade" loading="lazy" style="object-position:50% 45%"><figcaption>Low skin fade</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section id="reviews">
   <div class="wrap">
-    <div class="sechead reveal"><h2 class="serif">What customers say</h2><p class="mono">Google reviews</p></div>
-    <div class="letters">
+    <div class="sh">
+      <div class="reveal"><span class="eyebrow">Reviews</span><h2>What customers <i>say</i></h2></div>
+    </div>
+    <div class="rev">
       <div class="score reveal">
         <strong>4.9</strong>
         <div class="stars">★★★★★</div>
-        <p>Average from 20 reviews on Google.</p>
-        <div class="bars">
-          <div><span>5★</span><i><b style="width:90%"></b></i><span>18</span></div>
-          <div><span>4★</span><i><b style="width:10%"></b></i><span>2</span></div>
-          <div><span>3★</span><i><b style="width:0"></b></i><span>0</span></div>
-          <div><span>2★</span><i><b style="width:0"></b></i><span>0</span></div>
-          <div><span>1★</span><i><b style="width:0"></b></i><span>0</span></div>
-        </div>
+        <p>Average from 20 reviews on Google</p>
+        <div class="bar"><span>5★</span><i><b style="--w:90%"></b></i><span>18</span></div>
+        <div class="bar"><span>4★</span><i><b style="--w:10%"></b></i><span>2</span></div>
+        <div class="bar"><span>3★</span><i><b style="--w:0%"></b></i><span>0</span></div>
+        <div class="bar"><span>2★</span><i><b style="--w:0%"></b></i><span>0</span></div>
+        <div class="bar"><span>1★</span><i><b style="--w:0%"></b></i><span>0</span></div>
       </div>
-      <div class="reveal">
+      <div class="card reveal d1">
         <div class="quote" id="quote"></div>
-        <div class="dots" id="dots"></div>
+        <div class="ctrl" id="dots"></div>
       </div>
     </div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="wrap reveal">
-    <p class="mono">Contact us</p>
-    <h2 class="serif">Give us a call</h2>
-    <a class="phone" href="tel:07479983930">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      07479 983930
-    </a>
-    <p>Tap the number to call the shop.</p>
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="eyebrow">Contact us</span>
+      <h2>Give us a call</h2>
+      <a class="phone" href="tel:07479983930"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>07479 983930</a>
+      <p>Tap the number to call the shop.</p>
+    </div>
   </div>
 </section>
 
 <section id="visit">
   <div class="wrap">
-    <div class="sechead reveal"><h2 class="serif">Visit the shop</h2><p class="mono">Kettering town centre</p></div>
+    <div class="sh">
+      <div class="reveal"><span class="eyebrow">Visit</span><h2>Find <i>the shop</i></h2></div>
+    </div>
     <div class="visit">
-      <div class="info reveal">
-        <div><span class="mono">Address</span><p>64 Gold St, Kettering NN16 8JB</p></div>
-        <div><span class="mono">Where</span><p>Newlands Shopping Centre</p></div>
-        <div><span class="mono">Opening times</span><p>Call <a href="tel:07479983930">07479 983930</a> for today's times</p></div>
-        <div><a href="https://www.google.com/maps/dir/?api=1&amp;destination=London+Look+Kettering+64+Gold+St+Kettering+NN16+8JB" target="_blank" rel="noopener">Get directions →</a></div>
+      <div class="vcard reveal">
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Address</small><p>64 Gold St, Kettering NN16 8JB</p></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l2-5h14l2 5M9 20v-6h6v6"/></svg></div><div><small>Where</small><p>Newlands Shopping Centre</p></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Opening times</small><p>Call <a href="tel:07479983930">07479 983930</a> for today's times</p></div></div>
+        <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=London+Look+Kettering+64+Gold+St+Kettering+NN16+8JB" target="_blank" rel="noopener">Get directions →</a>
       </div>
-      <div class="map reveal"><iframe title="Map to London Look, Kettering" loading="lazy" src="https://maps.google.com/maps?q=London%20Look%20Kettering%2C%2064%20Gold%20St%2C%20Kettering%20NN16%208JB&z=16&output=embed"></iframe></div>
+      <div class="map reveal d1"><iframe title="Map to London Look, Kettering" loading="lazy" src="https://maps.google.com/maps?q=London%20Look%20Kettering%2C%2064%20Gold%20St%2C%20Kettering%20NN16%208JB&z=16&output=embed"></iframe></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> London Look · 64 Gold St, Kettering NN16 8JB</div></footer>
+<footer><div class="wrap"><span class="logo">London <i>Look</i></span>© <span id="yr"></span> London Look · 64 Gold St, Kettering NN16 8JB</div></footer>
 
 <a class="btn float" href="tel:07479983930">Call the shop</a>
 
 <script>
 const REVIEWS=[
- ["Easily one of the best barbers in Kettering. From the moment you walk in, you feel welcome. The team are friendly, patient and very professional. My haircut was exactly what I wanted, with excellent attention to detail and a high level of skill. You can tell they take pride in their work and genuinely care about their customers. Great atmosphere, great service and great results. I would highly recommend London Look Barber to anyone looking for a reliable, talented barber.","Nigel B."],
- ["Took my 3 year old boy here today who does not like haircuts one bit - was so nervous taking him somewhere new but the staff were absolutely fantastic with him, not fazed at all by his vet loud vocal protestations!😂 best hair cut weve managed to get him to have for a while and hes even got blue spray in his hair which he is very happy about too! Thank you so much for your patience and expertise!","Laura A."],
- ["Used these guys 3 times now for hot towel shave on both my head and face. They are extremely careful and very good. If I could give more than 5 stars, I would.","Mark M."],
- ["Got a good haircut, cheap as well compared to other places. The barbers are really friendly as well, they always say hi when we pass by.","Jacob N."],
- ["I went there this morning with my Autistic 3yr old Godson. They were so patient with him, and did a splendid job giving the handsome lad a decent trim. Thank you guys.","Wayne S."],
- ["Love going there. People are really nice and do a really good job","Dean T."],
- ["Nice service and friendly staff they always make me look good highly recommend for everyone","Thong P."]
+ ["Easily one of the best barbers in Kettering. From the moment you walk in, you feel welcome. The team are friendly, patient and very professional. My haircut was exactly what I wanted, with excellent attention to detail and a high level of skill. You can tell they take pride in their work and genuinely care about their customers. Great atmosphere, great service and great results. I would highly recommend London Look Barber to anyone looking for a reliable, talented barber.","Nigel B.",4],
+ ["Took my 3 year old boy here today who does not like haircuts one bit - was so nervous taking him somewhere new but the staff were absolutely fantastic with him, not fazed at all by his vet loud vocal protestations!😂 best hair cut weve managed to get him to have for a while and hes even got blue spray in his hair which he is very happy about too! Thank you so much for your patience and expertise!","Laura A.",5],
+ ["Used these guys 3 times now for hot towel shave on both my head and face. They are extremely careful and very good. If I could give more than 5 stars, I would.","Mark M.",5],
+ ["Got a good haircut, cheap as well compared to other places. The barbers are really friendly as well, they always say hi when we pass by.","Jacob N.",4],
+ ["I went there this morning with my Autistic 3yr old Godson. They were so patient with him, and did a splendid job giving the handsome lad a decent trim. Thank you guys.","Wayne S.",5],
+ ["Love going there. People are really nice and do a really good job","Dean T.",5],
+ ["Nice service and friendly staff they always make me look good highly recommend for everyone","Thong P.",5]
 ];
-const stars=n=>'★'.repeat(n);
-const RS=[4,5,5,4,5,5,5];
-// date lines (UK)
-const d=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-document.getElementById('date').textContent=d;document.getElementById('idate').textContent=d;
 document.getElementById('yr').textContent=new Date().getFullYear();
-// ticker
-const items=['Haircuts','Fades','Hair designs',"Kids' cuts",'Hot towel shave','64 Gold Street','4.9 on Google'];
-const t=items.map(s=>`<span><b>✦</b>${s}</span>`).join('');document.getElementById('track').innerHTML=t+t;
-// reviews
+const items=['Skin fades','Hair designs','Haircuts',"Kids' cuts",'Hot towel shaves','Gold Street, Kettering','4.9 on Google'];
+const t=items.map(s=>`<span>${s}<i>✦</i></span>`).join('');document.getElementById('track').innerHTML=t+t;
 const Q=document.getElementById('quote'),D=document.getElementById('dots');
-Q.innerHTML=REVIEWS.map((r,i)=>`<div class="q${i?'':' on'}"><blockquote></blockquote><cite class="mono">${r[1]} · <span class="stars">${stars(RS[i])}</span> · Google</cite></div>`).join('');
+Q.innerHTML=REVIEWS.map((r,i)=>`<div class="q${i?'':' on'}"><blockquote></blockquote><cite><b>${r[1][0]}</b><div><span class="n">${r[1]}</span><br><span class="stars">${'★'.repeat(r[2])}</span> Google review</div></cite></div>`).join('');
 Q.querySelectorAll('blockquote').forEach((b,i)=>b.textContent=REVIEWS[i][0]);
 D.innerHTML=REVIEWS.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Review ${i+1}"></button>`).join('');
 let cur=0,timer;const go=i=>{Q.children[cur].classList.remove('on');D.children[cur].classList.remove('on');cur=(i+REVIEWS.length)%REVIEWS.length;Q.children[cur].classList.add('on');D.children[cur].classList.add('on')};
 const start=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5000)};
 [...D.children].forEach((b,i)=>b.onclick=()=>{go(i);start()});start();
-// header
-const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>120),{passive:true});
-// intro
-const intro=document.getElementById('intro');const end=()=>{intro.classList.add('done');setTimeout(()=>intro.style.display='none',1000)};
-if(sessionStorage.getItem('llIntro')){intro.style.display='none'}else{sessionStorage.setItem('llIntro','1');setTimeout(end,2200);intro.addEventListener('click',end)}
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const hdr=document.getElementById('hdr');const hs=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',hs,{passive:true});hs();
+const intro=document.getElementById('intro');const end=()=>{intro.classList.add('done');setTimeout(()=>intro.style.display='none',800)};
+if(sessionStorage.getItem('llIntro2')){intro.style.display='none'}else{sessionStorage.setItem('llIntro2','1');setTimeout(end,2300);intro.addEventListener('click',end)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
