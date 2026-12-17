@@ -218,7 +218,29 @@ section{padding:110px 0;position:relative}
 .sum .btn{width:100%;margin-bottom:10px}
 .sum .btn.ghost{color:#0a0a0b;border-color:#c9cbd0}
 .sum .note{font-size:13px;color:#6a6c72;text-align:center;margin-top:6px}
-@media(max-width:900px){.book{grid-template-columns:1fr}.sum{position:static}.steps{padding:22px}.days{grid-template-columns:repeat(4,1fr)}}
+
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bform label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#c9c9ce}
+.bform label span{color:var(--mut)}
+.bform .full{grid-column:1/-1}
+.bform input,.bform textarea{font:inherit;font-size:16px;color:#fff;background:#121215;border:1px solid #34343a;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s;resize:vertical}
+.bform input:focus,.bform textarea:focus{border-color:#fff}
+.bform input.bad{border-color:#e05a5a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.times .chip.taken{text-decoration:line-through}
+.sum{position:relative}
+.sum button.btn{width:100%;margin-bottom:10px;border:0;cursor:pointer}
+.sum button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.err{color:#c0392b;font-size:14px;text-align:center;min-height:0;margin:0 0 6px}
+.err:empty{display:none}
+.done{position:absolute;inset:0;background:#fff;border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.done[hidden]{display:none}
+.done .tick{width:64px;height:64px;border-radius:50%;background:#0a0a0b;color:#fff;display:grid;place-items:center;font-size:30px;animation:pop .5s ease}
+.done p{color:#55575d;font-size:15px;margin-bottom:8px}
+.done .btn{width:auto!important;color:#0a0a0b;border-color:#c9cbd0}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:600px){.bform{grid-template-columns:1fr}}
+@media(max-width:900px){.book{grid-template-columns:1fr}.sum{position:relative;top:auto}.steps{padding:22px}.days{grid-template-columns:repeat(4,1fr)}}
 
 /* ===== shop ===== */
 .shop{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
@@ -420,13 +442,22 @@ footer .brand img{width:40px;height:40px}
     <div class="head rv">
       <span class="eyebrow">Book</span>
       <h2>Book your <span class="chrome">cut</span></h2>
-      <p>Choose your cut, day and time. Then book it online, or text Binny with it filled in for you.</p>
+      <p>Pick your cut, day and time, add your details, and you're booked. You'll get a confirmation email straight away.</p>
     </div>
     <div class="book">
       <div class="steps rv">
         <div class="stp"><h3><i>1</i>Choose your cut</h3><div class="chips" id="s-svc"></div></div>
         <div class="stp"><h3><i>2</i>Pick a day</h3><div class="days" id="s-day"></div></div>
         <div class="stp"><h3><i>3</i>Pick a time</h3><div class="times" id="s-time"><p class="hint">Pick a day first.</p></div></div>
+        <div class="stp"><h3><i>4</i>Your details</h3>
+          <form id="bform" class="bform" novalidate>
+            <label>Full name<input name="name" autocomplete="name" required maxlength="60"></label>
+            <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="07..."></label>
+            <label class="full">Email<input name="email" type="email" autocomplete="email" required maxlength="80" placeholder="For your confirmation"></label>
+            <label class="full">Anything Binny should know? <span>(optional)</span><textarea name="notes" rows="2" maxlength="300"></textarea></label>
+            <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+        </div>
       </div>
       <aside class="sum rv">
         <h3>Your booking</h3>
@@ -437,9 +468,15 @@ footer .brand img{width:40px;height:40px}
           <dt>Time</dt><dd id="o-time">Not chosen</dd>
         </dl>
         <div class="tot"><span>Price</span><b id="o-price">£0</b></div>
-        <a class="btn dark" id="b-online" href="https://www.barbr.me/binny_fadez" target="_blank" rel="noopener">Book online on Barbr</a>
-        <a class="btn ghost" id="b-text" href="sms:+447440709803">Text Binny to book</a>
-        <p class="note">Or call <a href="tel:+447440709803" style="font-weight:600">07440 709803</a></p>
+        <button class="btn dark" id="b-confirm" type="button">Confirm booking</button>
+        <p class="err" id="b-err" role="alert"></p>
+        <p class="note">Pay in the shop. Need to change it? Call or text <a href="tel:+447440709803" style="font-weight:600">07440 709803</a></p>
+        <div class="done" id="b-done" hidden>
+          <div class="tick">✓</div>
+          <h3>You're booked in</h3>
+          <p id="b-done-txt"></p>
+          <button class="btn ghost" type="button" id="b-again">Make another booking</button>
+        </div>
       </aside>
     </div>
   </div>
@@ -527,16 +564,17 @@ footer .brand img{width:40px;height:40px}
 <script>
 const SHOP={
   phone:"+447440709803",
-  barbr:"https://www.barbr.me/binny_fadez",
+  // Booking backend: Google Apps Script web app URL (see booking/SETUP.md). Empty = not switched on yet.
+  bookingApi:"",
   // Binny's hours from his Barbr page (17 Dec 2026); Mon 9:45-6, Tue closed, Sun 11-4 per Inaam. null = closed.
   hours:[["Monday","09:45","18:00"],["Tuesday",null,null],["Wednesday","09:45","17:00"],["Thursday","09:45","18:00"],["Friday","09:45","18:00"],["Saturday","09:45","19:00"],["Sunday","11:00","16:00"]],
   services:[
-    {name:"Haircut & beard",price:20,desc:"Any style of cut with a beard trim.",top:true},
-    {name:"Skin fade",price:15,desc:"A clean fade down to the skin, with a line-up."},
-    {name:"Gents haircut",price:12,desc:"Any type of cut, including scissor cuts."},
-    {name:"Kids haircut",price:10,desc:"For under 12s."},
-    {name:"Beard shape up",price:10,desc:"Beard shaped, lined and tidied."},
-    {name:"Wax and threading",price:8,desc:"Quick, neat clean-up."}
+    {name:"Haircut & beard",mins:60,price:20,desc:"Any style of cut with a beard trim.",top:true},
+    {name:"Skin fade",mins:60,price:15,desc:"A clean fade down to the skin, with a line-up."},
+    {name:"Gents haircut",mins:45,price:12,desc:"Any type of cut, including scissor cuts."},
+    {name:"Kids haircut",mins:30,price:10,desc:"For under 12s."},
+    {name:"Beard shape up",mins:15,price:10,desc:"Beard shaped, lined and tidied."},
+    {name:"Wax and threading",mins:15,price:8,desc:"Quick, neat clean-up."}
   ],
   work:[["cut1-hd.jpg","Textured mullet"],["cut2.jpg","Fade and beard"],["cut3.jpg","Curly low fade"],["cut4.jpg","Taper"],["cut5.jpg","Mullet and beard"],["cut6.jpg","Low taper fringe"]],
   // Verbatim from Binny's Barbr page (first names as shown there).
@@ -596,34 +634,77 @@ lb.onclick=()=>lb.classList.remove('on');
   show(0);go();
 })();
 
-/* ---------- booking ---------- */
+/* ---------- booking (on-site, saved by Binny's Google booking script) ---------- */
 (function(){
   const B={svc:null,day:null,time:null};
-  const sv=document.getElementById('s-svc'),dy=document.getElementById('s-day'),tm=document.getElementById('s-time');
-  sv.innerHTML=SHOP.services.map((s,i)=>`<button class="chip" data-i="${i}">${s.name}<small>£${s.price}</small></button>`).join('');
-  // next 7 days in UK time
-  const days=[];const base=new Date();
-  for(let k=0;k<7;k++){const d=new Date(base.getTime()+k*864e5);const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'short'}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});days.push({wd:f.weekday,num:f.day,mon:f.month,k});}
-  dy.innerHTML=days.map((d,j)=>{const h=SHOP.hours.find(x=>x[0]===d.wd);return `<button class="chip" data-j="${j}" ${h[1]?'':'disabled'}><small>${j===0?'Today':d.wd.slice(0,3)}</small><b>${d.num}</b><small>${h[1]?d.mon:'Closed'}</small></button>`}).join('');
+  const $=id=>document.getElementById(id);
+  const sv=$('s-svc'),dy=$('s-day'),tm=$('s-time'),form=$('bform'),btn=$('b-confirm'),err=$('b-err');
+  const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+  sv.innerHTML=SHOP.services.map((s,i)=>`<button class="chip" type="button" data-i="${i}">${s.name}<small>£${s.price} · ${s.mins} min</small></button>`).join('');
+  // next 14 days in UK time
+  const days=[];const now=Date.now();
+  for(let k=0;k<14;k++){const d=new Date(now+k*864e5);
+    const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'short'}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});
+    const iso=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+    days.push({wd:f.weekday,num:f.day,mon:f.month,k,iso});}
+  dy.innerHTML=days.map((d,j)=>{const h=SHOP.hours.find(x=>x[0]===d.wd);return `<button class="chip" type="button" data-j="${j}" ${h[1]?'':'disabled'}><small>${j===0?'Today':d.wd.slice(0,3)}</small><b>${d.num}</b><small>${h[1]?d.mon:'Closed'}</small></button>`}).join('');
   const sel=(box,el)=>{[...box.children].forEach(c=>c.classList.remove('on'));el&&el.classList.add('on')};
+  let busy={}; // iso -> [[startMin,endMin],...]
   const upd=()=>{
     const s=B.svc!=null?SHOP.services[B.svc]:null,d=B.day!=null?days[B.day]:null;
-    document.getElementById('o-svc').textContent=s?s.name:'Not chosen';
-    document.getElementById('o-day').textContent=d?`${d.wd} ${d.num} ${d.mon}`:'Not chosen';
-    document.getElementById('o-time').textContent=B.time?nice(B.time):'Not chosen';
-    document.getElementById('o-price').textContent='£'+(s?s.price:0);
-    const msg=`Hi Binny, I'd like to book a ${s?s.name.toLowerCase():'haircut'}${d?` on ${d.wd} ${d.num} ${d.mon}`:''}${B.time?` at ${nice(B.time)}`:''}. Is that free?`;
-    document.getElementById('b-text').href=`sms:${SHOP.phone}?&body=${encodeURIComponent(msg)}`;
+    $('o-svc').textContent=s?s.name:'Not chosen';
+    $('o-day').textContent=d?`${d.wd} ${d.num} ${d.mon}`:'Not chosen';
+    $('o-time').textContent=B.time?nice(B.time):'Not chosen';
+    $('o-price').textContent='£'+(s?s.price:0);
   };
-  const times=()=>{
-    const d=days[B.day],h=SHOP.hours.find(x=>x[0]===d.wd);const n=ukNow();const out=[];
-    for(let m=toM(h[1]);m<=toM(h[2])-30;m+=30){if(d.k===0&&m<n.mins+30)continue;out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));}
-    tm.innerHTML=out.length?out.map(t=>`<button class="chip" data-t="${t}">${nice(t)}</button>`).join(''):'<p class="hint">No times left today. Pick another day.</p>';
+  const times=async()=>{
+    if(B.day==null)return;
+    const d=days[B.day],h=SHOP.hours.find(x=>x[0]===d.wd),len=B.svc!=null?SHOP.services[B.svc].mins:30;
+    if(SHOP.bookingApi&&!busy[d.iso]){tm.innerHTML='<p class="hint">Checking free times…</p>';
+      try{const r=await fetch(SHOP.bookingApi+'?action=busy&date='+d.iso);const j=await r.json();busy[d.iso]=j.busy||[];}catch(e){busy[d.iso]=[];}}
+    const taken=busy[d.iso]||[],n=ukNow(),out=[];
+    for(let m=toM(h[1]);m+len<=toM(h[2]);m+=15){
+      if(d.k===0&&m<n.mins+30)continue;
+      const clash=taken.some(([a,b])=>m<b&&m+len>a);
+      out.push(`<button class="chip${clash?' taken':''}" type="button" data-t="${hm(m)}" ${clash?'disabled':''}>${nice(hm(m))}</button>`);
+    }
+    tm.innerHTML=out.length?out.join(''):'<p class="hint">No times left on this day. Pick another day.</p>';
+    if(B.time){const c=tm.querySelector(`[data-t="${B.time}"]:not([disabled])`);if(c)c.classList.add('on');else{B.time=null;upd();}}
   };
-  sv.onclick=e=>{const b=e.target.closest('button');if(!b)return;B.svc=+b.dataset.i;sel(sv,b);upd()};
+  sv.onclick=e=>{const b=e.target.closest('button');if(!b)return;B.svc=+b.dataset.i;sel(sv,b);times();upd()};
   dy.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;B.day=+b.dataset.j;B.time=null;sel(dy,b);times();upd()};
-  tm.onclick=e=>{const b=e.target.closest('button');if(!b)return;B.time=b.dataset.t;sel(tm,b);upd()};
-  document.getElementById('plist').onclick=e=>{const a=e.target.closest('a[data-svc]');if(!a)return;const b=sv.children[+a.dataset.svc];B.svc=+a.dataset.svc;sel(sv,b);upd()};
+  tm.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;B.time=b.dataset.t;sel(tm,b);upd()};
+  $('plist').onclick=e=>{const a=e.target.closest('a[data-svc]');if(!a)return;const b=sv.children[+a.dataset.svc];B.svc=+a.dataset.svc;sel(sv,b);times();upd()};
+  const fail=m=>{err.textContent=m;};
+  btn.onclick=async()=>{
+    err.textContent='';
+    if(B.svc==null)return fail('Choose your cut first.');
+    if(B.day==null)return fail('Pick a day.');
+    if(!B.time)return fail('Pick a time.');
+    const f=Object.fromEntries(new FormData(form));
+    form.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
+    const bad=[];
+    if(!f.name.trim())bad.push('name');
+    if(f.phone.replace(/\D/g,'').length<10)bad.push('phone');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim()))bad.push('email');
+    if(bad.length){bad.forEach(n=>form.elements[n].classList.add('bad'));document.getElementById('bform').scrollIntoView({behavior:'smooth',block:'center'});return fail('Please fill in your name, mobile number and email.');}
+    if(f.website)return; // bot
+    const s=SHOP.services[B.svc],d=days[B.day];
+    if(!SHOP.bookingApi){return fail('Online booking is nearly ready. For now, please call or text Binny on 07440 709803.');}
+    btn.disabled=true;btn.textContent='Booking…';
+    try{
+      const r=await fetch(SHOP.bookingApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({name:f.name.trim(),phone:f.phone.trim(),email:f.email.trim(),notes:(f.notes||'').trim(),service:s.name,mins:s.mins,price:s.price,date:d.iso,time:B.time,dayLabel:`${d.wd} ${d.num} ${d.mon}`})});
+      const j=await r.json();
+      if(j.ok){
+        $('b-done-txt').textContent=`${s.name} with Binny on ${d.wd} ${d.num} ${d.mon} at ${nice(B.time)}. We've emailed your confirmation to ${f.email.trim()}.`;
+        $('b-done').hidden=false;delete busy[d.iso];document.querySelector('.sum').scrollIntoView({behavior:'smooth',block:'center'});
+      }else if(j.taken){delete busy[d.iso];B.time=null;await times();upd();fail('Sorry, someone just booked that time. Please pick another.');}
+      else fail(j.error||'Something went wrong. Please call or text Binny on 07440 709803.');
+    }catch(e){fail('Could not connect. Please try again, or call or text Binny on 07440 709803.');}
+    btn.disabled=false;btn.textContent='Confirm booking';
+  };
+  $('b-again').onclick=()=>{$('b-done').hidden=true;B.time=null;sel(tm,null);times();upd();};
   upd();
 })();
 
