@@ -1,10 +1,12 @@
 /**
- * Binny Fadez booking backend (Google Apps Script, free).
- * Saves each booking to the "Bookings" sheet, stops double bookings,
- * and emails a confirmation to the customer and to Binny.
+ * Veralo Studio booking backend for Binny Fadez (Google Apps Script, free).
+ * Saves each booking to a Google Sheet, stops double bookings, and emails a
+ * confirmation to the customer and to the business. Reuse for another client:
+ * copy the project, change CONFIG, HOURS and SERVICES, and make a new sheet.
  */
 const CONFIG = {
-  BARBER_EMAIL: 'Binnyk110@gmail.com',      // Binny gets every booking here
+  SHEET_ID: '1-WKjSs1E7f-NA8ofYjemOdO7SMpO7TJnwf0MogEbksU', // bookings spreadsheet
+  BARBER_EMAIL: 'Binnyk110@gmail.com',      // business gets every booking here; customer replies go here
   SHOP_NAME: 'Binny Fadez',
   ADDRESS: '109 Cawdor Street, Farnworth, Bolton BL4 7HX',
   PHONE: '07440 709803',
@@ -17,7 +19,7 @@ const HOURS = {1:['09:45','18:00'],2:null,3:['09:45','17:00'],4:['09:45','18:00'
 const SERVICES = {'Haircut & beard':[60,20],'Skin fade':[60,15],'Gents haircut':[45,12],'Kids haircut':[30,10],'Beard shape up':[15,10],'Wax and threading':[15,8]};
 
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
   let sh = ss.getSheetByName(CONFIG.SHEET);
   if (!sh) { sh = ss.insertSheet(CONFIG.SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); sh.getRange(1,1,1,HEAD.length).setFontWeight('bold'); }
   return sh;
