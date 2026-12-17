@@ -214,6 +214,76 @@ footer .logo{display:inline-flex}
 .cta .eyebrow{color:var(--gold)}.cta .eyebrow::before{background:var(--gold)}
 .phone{background:var(--gold);color:#111}
 .card::before{font-family:Georgia,serif}
+
+/* v3: logo lockup from the real sign + interior look (hex LED ceiling, grey wood walls, wood floor, black/gold chairs) */
+.logo{gap:.4rem;font-size:1.18rem;line-height:1}
+.logo .face{height:40px;width:auto;margin:0 .15rem;filter:drop-shadow(1px 1px 0 #c4921c) drop-shadow(1px 1px 0 #8a6510)}
+.logo .ben{width:12px;height:34px}
+footer .logo{font-size:1.1rem;margin-bottom:.6rem}
+footer .logo .face{height:36px}
+@media(max-width:420px){.logo{font-size:1rem}.logo .face{height:34px}.logo .ben{height:28px}}
+.ilock{display:flex;align-items:center;justify-content:center;gap:clamp(.4rem,1.4vw,1rem)}
+.ilock h1{margin:0}
+#intro .ibn{width:auto;height:clamp(70px,12vw,130px);margin:0;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.iface{height:clamp(90px,16vw,170px);width:auto;opacity:0;transform:scale(.6) rotate(-10deg);animation:pop .7s cubic-bezier(.2,1.4,.4,1) .35s forwards;filter:drop-shadow(2px 2px 0 #c4921c) drop-shadow(2px 2px 0 #8a6510)}
+@keyframes pop{to{opacity:1;transform:none}}
+#intro h1{font-size:clamp(1.9rem,8vw,5.2rem)}
+#intro::before{content:"";position:absolute;inset:0 0 auto;height:55%;opacity:.55;background:var(--hex) 0 0/70px 81px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:glow 2.4s ease-in-out infinite alternate}
+:root{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='81' viewBox='0 0 70 81'%3E%3Cpath d='M35 3 66 21v39L35 78 4 60V21z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")}
+@keyframes glow{from{opacity:.35}to{opacity:.75}}
+/* hex LED ceiling over the hero */
+.ceiling{position:absolute;inset:0 0 auto;height:46%;z-index:1;pointer-events:none;background:var(--hex) 0 0/70px 81px;opacity:.5;filter:drop-shadow(0 0 6px rgba(255,255,255,.9));-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);animation:glow 3s ease-in-out infinite alternate}
+.hero .copy{z-index:2}
+/* barber pole (blue, white, gold like the one in their window) */
+.marquee{display:flex;align-items:center}
+.marquee .track{flex:none}
+.pole{flex:none;position:relative;z-index:2;width:22px;height:44px;margin:0 1rem;border-radius:11px;overflow:hidden;border:2px solid #e2b23a;box-shadow:0 0 0 4px var(--bg2)}
+.pole i{position:absolute;left:0;right:0;top:-44px;height:88px;background:repeating-linear-gradient(-45deg,#1f4fd1 0 7px,#fff 7px 14px,#e2b23a 14px 21px,#fff 21px 28px);animation:pl 1.6s linear infinite}
+.pole.r{position:absolute;right:0}
+@keyframes pl{to{transform:translateY(39.6px)}}
+@media(max-width:700px){.pole{display:none}}
+/* grey wood-effect wall behind services */
+#services{background:
+ repeating-linear-gradient(180deg,rgba(0,0,0,.55) 0 2px,transparent 2px 64px),
+ repeating-linear-gradient(90deg,transparent 0 237px,rgba(0,0,0,.35) 237px 239px,transparent 239px 420px),
+ linear-gradient(180deg,#2c2c30,#232327 40%,#1b1b1e)}
+#services::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--bg2) 0%,transparent 12%,transparent 88%,var(--bg) 100%)}
+#services .wrap{position:relative;z-index:1}
+.svc{border-top:2px solid rgba(226,178,58,.55)}
+.svc.photo{border-top:1px solid var(--line)}
+/* inside the shop */
+#inside{background:#0b0b0c;overflow:hidden}
+#inside .lights{position:absolute;inset:0;background:var(--hex) 0 0/56px 65px;opacity:.13;filter:drop-shadow(0 0 4px #fff);-webkit-mask-image:radial-gradient(ellipse at 70% 0%,#000 10%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 0%,#000 10%,transparent 65%)}
+#inside .wrap{position:relative}
+.inside{display:grid;grid-template-columns:1fr 1.1fr;gap:1.4rem;align-items:stretch}
+.inside figure{position:relative;border-radius:24px;overflow:hidden;min-height:420px;border:2px solid #e2b23a}
+.inside figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.inside figcaption{position:absolute;left:1rem;bottom:1rem;background:#e2b23a;color:#111;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem .8rem;border-radius:999px}
+.feats{display:grid;gap:1rem}
+.feat{display:flex;gap:1.2rem;align-items:center;padding:1.6rem;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#1d1d20 0%,#0f0f11 45%,#18181b 46%,#0d0d0f 100%)}
+.feat h3{font-family:'Rubik',system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:1.25rem;line-height:1.1;margin-bottom:.3rem}
+.feat p{color:#cfcac0;font-size:.92rem}
+.feat>div:first-child{flex:none;width:64px;height:64px;border-radius:16px;background:#0b0b0c;border:1px solid rgba(226,178,58,.4);position:relative;overflow:hidden}
+.hexi{background:var(--hex) 0 0/22px 25px!important;filter:drop-shadow(0 0 3px #fff)}
+.chair::before{content:"";position:absolute;left:20px;top:12px;width:24px;height:22px;border-radius:6px 6px 2px 2px;background:#222;border:2px solid #e2b23a}
+.chair::after{content:"";position:absolute;left:16px;top:36px;width:32px;height:16px;border-top:6px solid #222;border-bottom:3px solid #e2b23a;box-shadow:inset 0 0 0 2px #e2b23a;border-radius:3px}
+.pin::before{content:"";position:absolute;left:20px;top:13px;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e2b23a}
+.pin::after{content:"";position:absolute;left:28px;top:21px;width:8px;height:8px;border-radius:50%;background:#0b0b0c}
+@media(max-width:900px){.inside{grid-template-columns:1fr}.inside figure{min-height:340px}}
+/* gallery inside a shop window frame */
+.window{position:relative;padding:1.4rem;border-radius:26px;background:#060607;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 6px #121214,inset 0 0 0 7px rgba(226,178,58,.4)}
+.window .glass{position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:2;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 38%,transparent 46%,transparent 60%,rgba(255,255,255,.04) 66%,transparent 72%)}
+.window .gal figure{border:1px solid rgba(255,255,255,.1)}
+/* warm wood floor under the reviews */
+#reviews{background:
+ linear-gradient(180deg,var(--bg) 0%,rgba(11,11,12,.72) 22%,rgba(11,11,12,.6) 100%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 2px,transparent 2px 120px),
+ repeating-linear-gradient(180deg,transparent 0 179px,rgba(0,0,0,.35) 179px 181px),
+ linear-gradient(90deg,#5a3a1c,#6e4823 20%,#5b3b1d 40%,#734c26 60%,#5e3e1f 80%,#6a4422)}
+#contact{padding-top:0}
+footer .logo{display:flex;justify-content:center}
+.window .gal{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.window .gal{grid-template-columns:1fr 1fr}.window .gal figure:last-child{grid-column:span 2;aspect-ratio:4/3}.ceiling{opacity:.3;height:40%}}
 </style>
 </head>
 <body>
@@ -221,15 +291,14 @@ footer .logo{display:inline-flex}
 
 <div id="intro" aria-hidden="true">
   <div class="box">
-    <svg class="ibn" viewBox="0 0 40 120"><use href="#ben"/></svg>
-    <h1><span>London</span> <span>Look</span></h1>
+    <div class="ilock"><svg class="ibn" viewBox="0 0 40 120"><use href="#ben"/></svg><h1><span>London</span></h1><img class="iface" src="img/face.png" alt=""><h1><span>Look</span></h1></div>
     <p>Barbers · Kettering</p>
   </div>
 </div>
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top"><svg class="ben"><use href="#ben"/></svg>London Look</a>
+    <a class="logo" href="#top" aria-label="London Look"><svg class="ben"><use href="#ben"/></svg><span>London</span><img class="face" src="img/face.png" alt="" width="177" height="220"><span>Look</span></a>
     <nav>
       <a href="#services">Services</a>
       <a href="#work">Our work</a>
@@ -242,6 +311,7 @@ footer .logo{display:inline-flex}
 
 <main id="top">
 <section class="hero">
+  <div class="ceiling" aria-hidden="true"></div>
   <div class="copy">
     <span class="eyebrow reveal">Barbers · 64 Gold Street, Kettering</span>
     <h1 class="reveal d1 sign">London<br>Look</h1><p class="sub reveal d1">Barbers in Kettering</p>
@@ -262,7 +332,7 @@ footer .logo{display:inline-flex}
   <div class="scroll" aria-hidden="true"></div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="marquee" aria-hidden="true"><div class="pole"><i></i></div><div class="track" id="track"></div><div class="pole r"><i></i></div></div>
 
 <section id="services">
   <div class="wrap">
@@ -291,7 +361,7 @@ footer .logo{display:inline-flex}
         <h3>Haircuts</h3>
         <p>Cut to exactly what you ask for.</p>
       </article>
-      <article class="svc gold s4 reveal d1">
+      <article class="svc s4 reveal d1">
         <span class="num">04</span>
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div>
         <h3>Kids' cuts</h3>
@@ -311,18 +381,36 @@ footer .logo{display:inline-flex}
   </div>
 </section>
 
+
+<section id="inside">
+  <div class="lights" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="eyebrow">Inside the shop</span><h2>Lights on, chairs ready</h2></div>
+      <p class="reveal d1">Honeycomb lights overhead, black and gold chairs and warm wooden floors, right on Gold Street.</p>
+    </div>
+    <div class="inside">
+      <figure class="reveal"><img src="img/cut-crop.jpg" alt="Inside London Look: black and gold barber chair on a wooden floor" loading="lazy" style="object-position:30% 70%"><figcaption>Black &amp; gold chairs</figcaption></figure>
+      <div class="feats">
+        <div class="feat reveal d1"><div class="hexi"></div><div><h3>Honeycomb lighting</h3><p>Bright hexagon lights across the whole ceiling, so every line is sharp.</p></div></div>
+        <div class="feat reveal d2"><div class="chair"></div><div><h3>Black &amp; gold chairs</h3><p>Proper barber chairs to sit back in while you get your cut.</p></div></div>
+        <div class="feat reveal d3"><div class="pin"></div><div><h3>Town centre</h3><p>64 Gold Street, part of Newlands Shopping Centre.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
     <div class="sh">
       <div class="reveal"><span class="eyebrow">Our work</span><h2>Fresh from the chair</h2></div>
       <p class="reveal d1">A few recent cuts from the shop on Gold Street.</p>
     </div>
-    <div class="gal">
+    <div class="window reveal"><div class="glass"></div><div class="gal">
       <figure class="reveal"><img src="img/cut-curls.jpg" alt="Curly top with a taper fade" loading="lazy" style="object-position:50% 45%"><figcaption>Curly top, taper fade</figcaption></figure>
       <figure class="reveal d1"><img src="img/cut-star.jpg" alt="Star design cut into a fade" loading="lazy"><figcaption>Star design</figcaption></figure>
-      <figure class="reveal d2"><img src="img/cut-crop.jpg" alt="Textured crop with a fade" loading="lazy" style="object-position:50% 65%"><figcaption>Textured crop</figcaption></figure>
-      <figure class="reveal d3"><img src="img/cut-fade.jpg" alt="Short cut with a low skin fade" loading="lazy" style="object-position:50% 45%"><figcaption>Low skin fade</figcaption></figure>
-    </div>
+      <figure class="reveal d2"><img src="img/cut-fade.jpg" alt="Short cut with a low skin fade" loading="lazy" style="object-position:50% 45%"><figcaption>Low skin fade</figcaption></figure>
+    </div></div>
   </div>
 </section>
 
@@ -379,7 +467,7 @@ footer .logo{display:inline-flex}
 </section>
 </main>
 
-<footer><div class="wrap"><span class="logo"><svg class="ben"><use href="#ben"/></svg>London Look</span>© <span id="yr"></span> London Look · 64 Gold St, Kettering NN16 8JB</div></footer>
+<footer><div class="wrap"><span class="logo"><svg class="ben"><use href="#ben"/></svg><span>London</span><img class="face" src="img/face.png" alt="" width="177" height="220"><span>Look</span></span>© <span id="yr"></span> London Look · 64 Gold St, Kettering NN16 8JB</div></footer>
 
 <a class="btn float" href="tel:07479983930">Call the shop</a>
 
@@ -405,7 +493,7 @@ const start=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5000)};
 [...D.children].forEach((b,i)=>b.onclick=()=>{go(i);start()});start();
 const hdr=document.getElementById('hdr');const hs=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',hs,{passive:true});hs();
 const intro=document.getElementById('intro');const end=()=>{intro.classList.add('done');setTimeout(()=>intro.style.display='none',800)};
-if(sessionStorage.getItem('llIntro2')){intro.style.display='none'}else{sessionStorage.setItem('llIntro2','1');setTimeout(end,2300);intro.addEventListener('click',end)}
+if(sessionStorage.getItem('llIntro3')){intro.style.display='none'}else{sessionStorage.setItem('llIntro3','1');setTimeout(end,2300);intro.addEventListener('click',end)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
