@@ -16,7 +16,7 @@ const CONFIG = {
 const HEAD = ['Booked at','Date','Time','Ends','Service','Price','Name','Phone','Email','Notes','Status'];
 // Same opening hours as the website (null = closed), Sunday = 0
 const HOURS = {1:['09:45','18:00'],2:null,3:['09:45','17:00'],4:['09:45','18:00'],5:['09:45','18:00'],6:['09:45','19:00'],0:['11:00','16:00']};
-const SERVICES = {'Haircut & beard':[60,20],'Skin fade':[60,15],'Gents haircut':[45,12],'Kids haircut':[30,10],'Beard shape up':[15,10],'Wax and threading':[15,8]};
+const SERVICES = {'Haircut & beard':[60,20],'Skin fade':[60,15],'Taper fade':[60,15],'Gents haircut':[45,12],'Kids haircut':[30,10],'Beard shape up':[15,10],'Wax and threading':[15,8]};
 
 function sheet_() {
   const ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
