@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hairline | Unisex Salon in Uttoxeter</title>
+<meta name="description" content="Hairline, unisex hair salon at 3 Smithfield Road, Uttoxeter ST14 7LG. Cuts, blow dries, colour, balayage and blondes. Book online or call 01889 564978.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0c;--ink2:#1a1a1a;--paper:#fff;--off:#f4f4f2;--silver:#b9bcc0;--steel:#8d9196;--mute:#6b6e72;--pink:#e2187f;--line:rgba(12,12,12,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+.label{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:.8rem}
+.label::before{content:"";width:22px;height:2px;background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:500;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;padding:1rem 1.6rem;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:transparent;color:#fff}
+.btn svg{width:17px;height:17px}
+
+/* the logo: HAIRL | NE with the bar standing in for the I */
+.lg{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
+.lg .w{display:inline-flex;align-items:center;font-weight:600;letter-spacing:.06em;font-size:1.35rem}
+.lg .bar{display:inline-block;width:.12em;height:1.5em;background:currentColor;margin:0 .14em 0 .1em;transform:translateY(-.02em)}
+.lg small{font-size:.42rem;letter-spacing:.5em;font-weight:400;margin-top:.15rem;padding-left:.15em;opacity:.8}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .lg .w{font-size:clamp(2.6rem,10vw,6rem)}
+#intro .bar{transform:scaleY(0);transform-origin:50% 0;animation:drop .6s cubic-bezier(.7,0,.2,1) .15s forwards}
+#intro .l,#intro .r{display:inline-block;overflow:hidden}
+#intro .l span,#intro .r span{display:inline-block;opacity:0}
+#intro .l span{transform:translateX(40%);animation:slideL .8s cubic-bezier(.2,.8,.2,1) .7s forwards}
+#intro .r span{transform:translateX(-60%);animation:slideR .8s cubic-bezier(.2,.8,.2,1) .7s forwards}
+#intro small{opacity:0;animation:fade .6s ease 1.3s forwards;font-size:clamp(.6rem,1.6vw,.9rem)}
+@keyframes drop{to{transform:none}}
+@keyframes slideL{to{transform:none;opacity:1}}
+@keyframes slideR{to{transform:none;opacity:1}}
+@keyframes fade{to{opacity:.8}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,color .3s;color:#fff}
+header.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav{display:flex;align-items:center;gap:1.8rem}
+nav a{text-decoration:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.85}
+nav a:hover{opacity:1}
+nav .btn{padding:.65rem 1.1rem;font-size:.74rem;opacity:1;background:#fff;color:var(--ink);border-color:#fff}
+header.solid nav .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:880px){nav a:not(.btn){display:none}}
+
+/* hero: their black & white photo wall */
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:3px;opacity:.28}
+.wall div{background-size:cover;background-position:center;filter:grayscale(1) contrast(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.96) 0%,rgba(12,12,12,.85) 45%,rgba(12,12,12,.55) 100%)}
+.hero .copy{position:relative;z-index:2;padding:9rem 3rem 5rem max(4vw,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-weight:600;font-size:clamp(3rem,7.4vw,6.6rem);line-height:.95;letter-spacing:.04em;margin:1.4rem 0 1.2rem;display:flex;align-items:center}
+.hero h1 .bar{display:inline-block;width:.11em;height:1.25em;background:#fff;margin:0 .12em 0 .08em}
+.hero .tag{font-size:.8rem;letter-spacing:.6em;text-transform:uppercase;font-weight:300;color:#d6d7d9}
+.hero .lead{margin-top:1.6rem;max-width:31rem;color:#d0d1d3;font-size:1.08rem;font-weight:300}
+.hero .lead .serif{font-size:1.3em;color:#fff}
+.hero .label{color:#bfc1c4}.hero .label::before{background:#fff}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.2rem}
+.stats{display:flex;gap:2.4rem;margin-top:2.8rem;flex-wrap:wrap}
+.stats div{border-left:2px solid #fff;padding-left:1rem}
+.stats b{display:block;font-size:2rem;font-weight:500;line-height:1}
+.stats span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#bfc1c4}
+.hero .pic{position:relative;z-index:2;display:flex;align-items:center;padding:7rem max(4vw,calc((100vw - 1180px)/2)) 4rem 1rem}
+.frame{position:relative;width:100%;aspect-ratio:4/5;max-height:76vh;overflow:hidden;background:#222;box-shadow:0 40px 80px -30px #000}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+.frame .stripes{position:absolute;left:0;right:0;bottom:12%;display:grid;gap:7px;padding:0 0 0 0}
+.stripes i{display:block;height:12px;background:var(--ink)}
+.stripes i:nth-child(even){background:linear-gradient(90deg,#9aa0a6,#e6e8ea 40%,#a3a8ad 70%,#d9dbde)}
+.frame .stripes{width:62%;mix-blend-mode:normal}
+.frame figcaption{position:absolute;right:1rem;bottom:1rem;background:#fff;color:var(--ink);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem .8rem;font-weight:500}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .pic{order:-1;padding:6rem 4vw 0}.frame{aspect-ratio:4/3;max-height:none}.hero .copy{padding:2.4rem 4vw 4rem}.hero::after{background:rgba(12,12,12,.86)}.wall{grid-template-columns:repeat(3,1fr)}}
+
+/* reception-desk stripe band */
+.band{background:#fff;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.band .track{display:inline-block;animation:mq 34s linear infinite;padding:1.05rem 0}
+.band span{font-size:1rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;margin:0 1.6rem}
+.band span i{display:inline-block;width:26px;height:2px;background:var(--ink);vertical-align:middle;margin-left:3.2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:6.5rem 0;position:relative}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
+.sh h2{font-weight:500;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.02;letter-spacing:-.01em;margin-top:1rem}
+.sh h2 .serif{font-size:1.08em}
+.sh p{max-width:27rem;color:var(--mute)}
+
+/* prices */
+#prices{background:var(--off)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.mcard{background:#fff;padding:2.2rem;position:relative;border:1px solid var(--line)}
+.mcard.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mcard h3{font-weight:500;font-size:1.5rem;letter-spacing:.02em;display:flex;align-items:center;gap:.8rem}
+.mcard h3 .serif{font-size:1.15em}
+.mcard .sub{color:var(--mute);font-size:.88rem;margin:.3rem 0 1.3rem}
+.mcard.dark .sub{color:#b0b2b5}
+.row{display:flex;align-items:baseline;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.mcard.dark .row{border-color:rgba(255,255,255,.14)}
+.row:last-child{border:0}
+.row .n{font-weight:500}
+.row .n small{display:block;font-weight:400;font-size:.8rem;color:var(--mute);letter-spacing:.02em}
+.mcard.dark .row .n small{color:#a5a8ab}
+.row .dots{flex:1;border-bottom:1px dotted currentColor;opacity:.3;transform:translateY(-4px)}
+.row .p{font-weight:600;font-size:1.15rem}
+.mstripes{position:absolute;top:2.4rem;right:2.2rem;display:grid;gap:4px;width:54px}
+.mstripes i{height:5px;background:var(--ink)}
+.mstripes i:nth-child(even){background:var(--silver)}
+.mcard.dark .mstripes i{background:#fff}.mcard.dark .mstripes i:nth-child(even){background:#5d6166}
+.mnote{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.4rem 1.8rem;background:#fff;border:1px solid var(--line)}
+.mnote p{color:var(--mute);font-size:.94rem}
+.mnote p b{color:var(--ink);font-weight:500}
+@media(max-width:860px){.menu{grid-template-columns:1fr}.mcard{padding:1.7rem}}
+
+/* colour */
+.colour{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
+.chips span{border:1px solid var(--ink);padding:.55rem 1rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:background .25s,color .25s}
+.chips span:hover{background:var(--ink);color:#fff}
+.colour p.big{font-size:1.15rem;color:#333;max-width:33rem}
+.colour p.big .serif{font-size:1.3em}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;user-select:none;background:#ddd;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.1rem;font-weight:600;letter-spacing:.1em;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .t{position:absolute;top:1rem;background:rgba(12,12,12,.8);color:#fff;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;padding:.4rem .7rem;pointer-events:none}
+.ba .t.b{left:1rem}.ba .t.a{right:1rem}
+.batabs{display:flex;gap:.5rem;margin-top:1rem}
+.batabs button{font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem .9rem;border:1px solid var(--ink);background:#fff;cursor:pointer}
+.batabs button.on{background:var(--ink);color:#fff}
+.bacap{margin-top:.8rem;font-size:.88rem;color:var(--mute)}
+@media(max-width:900px){.colour{grid-template-columns:1fr}}
+
+/* salon gallery */
+#salon{background:var(--ink);color:#fff}
+#salon .sh p{color:#a8abaf}
+#salon .label{color:#a8abaf}#salon .label::before{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:10px}
+.gal figure{position:relative;overflow:hidden;background:#222}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem .75rem;font-weight:500}
+.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 3}
+.g3{grid-column:span 4;grid-row:span 3}.g4{grid-column:span 4;grid-row:span 3}.g5{grid-column:span 4;grid-row:span 3}
+.g6{grid-column:span 5;grid-row:span 3}.g7{grid-column:span 7;grid-row:span 3}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.g1,.g2,.g6,.g7{grid-column:span 2;grid-row:span 2}.g3,.g4,.g5{grid-column:span 1;grid-row:span 3}.g5{grid-column:span 2;grid-row:span 3}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.mem{background:#fff;padding:1.8rem 1.6rem;display:flex;gap:1.1rem;align-items:center;transition:background .25s}
+.mem:hover{background:var(--off)}
+.mem .ini{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.7rem}
+.mem h3{font-weight:500;font-size:1.15rem}
+.mem p{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:860px){.team{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.team{grid-template-columns:1fr}}
+
+/* reviews */
+#reviews{background:var(--off)}
+.rev{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.4rem}
+.scores{display:grid;gap:1.4rem}
+.score{background:#fff;border:1px solid var(--line);padding:1.8rem;display:flex;align-items:center;gap:1.4rem}
+.score b{font-size:3.4rem;font-weight:500;line-height:1}
+.score .stars{color:var(--ink);letter-spacing:.14em}
+.score span{display:block;font-size:.84rem;color:var(--mute)}
+.qcard{background:var(--ink);color:#fff;padding:2.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.qcard::before{content:"\201C";position:absolute;right:1.4rem;top:-1.6rem;font-family:'Instrument Serif',serif;font-size:11rem;line-height:1;color:rgba(255,255,255,.1)}
+.quote{display:grid;flex:1}
+.q{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}
+.q blockquote{font-family:'Instrument Serif',serif;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35}
+.q cite{display:block;margin-top:1.4rem;font-style:normal;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#b9bbbe}
+.dots{display:flex;gap:.45rem;margin-top:1.8rem}
+.dots button{width:8px;height:8px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:28px;background:#fff}
+@media(max-width:900px){.rev{grid-template-columns:1fr}.qcard{padding:2rem}}
+
+/* contact + follow */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.panel{padding:3rem 2.6rem;border:1px solid var(--line);position:relative;overflow:hidden}
+.panel.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel h2{font-weight:500;font-size:clamp(2rem,4vw,2.9rem);line-height:1.05;margin:1rem 0 1rem}
+.panel p{color:var(--mute);margin-bottom:1.6rem;max-width:26rem}
+.panel.dark p{color:#b5b7ba}
+.panel.dark .label{color:#b5b7ba}.panel.dark .label::before{background:#fff}
+.phone{display:inline-flex;align-items:center;gap:.8rem;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:500;text-decoration:none;letter-spacing:.02em;border-bottom:2px solid #fff;padding-bottom:.2rem}
+.phone svg{width:26px;height:26px}
+.socials{display:grid;gap:.8rem}
+.soc{display:flex;align-items:center;gap:1rem;text-decoration:none;border:1px solid var(--ink);padding:1rem 1.2rem;transition:background .25s,color .25s}
+.soc:hover{background:var(--ink);color:#fff}
+.soc svg{width:26px;height:26px;flex:none}
+.soc b{display:block;font-weight:500}
+.soc span{font-size:.82rem;color:var(--mute)}
+.soc:hover span{color:#c9cbce}
+.soc .arr{margin-left:auto;font-size:1.2rem}
+.pstripes{position:absolute;right:-20px;bottom:2.2rem;display:grid;gap:6px;width:180px}
+.pstripes i{height:10px;background:#fff;opacity:.9}.pstripes i:nth-child(even){background:#6d7176}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.panel{padding:2.2rem 1.6rem}.pstripes{width:110px}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem}
+.vcard{border:1px solid var(--line);padding:2.2rem}
+.vrow{padding:1rem 0;border-bottom:1px solid var(--line)}
+.vrow:first-child{padding-top:0}
+.vrow small{display:block;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+.vrow p{font-weight:500}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:.32rem 0}
+.hours td:last-child{text-align:right;font-weight:500}
+.hours tr.today td{font-weight:700}
+.hours tr.today td:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:.5rem;vertical-align:middle}
+.open{display:inline-block;margin-top:.5rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;padding:.3rem .6rem;background:var(--off)}
+.open.y{background:var(--ink);color:#fff}
+.vcard .btn{margin-top:1.4rem}
+.map{min-height:420px;border:1px solid var(--line);overflow:hidden}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+@media(max-width:900px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#a9acaf;padding:2.4rem 0 5.6rem;text-align:center;font-size:.85rem}
+footer .lg{color:#fff;align-items:center;margin-bottom:.8rem}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:40;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+@media(min-width:881px){.float{display:none}footer{padding-bottom:2.4rem}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="lg"><span class="w"><span class="l"><span>HAIRL</span></span><i class="bar"></i><span class="r"><span>NE</span></span></span><small>UNISEX SALON</small></div>
+</div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="lg" href="#top" aria-label="Hairline unisex salon"><span class="w">HAIRL<i class="bar"></i>NE</span><small>UNISEX SALON</small></a>
+    <nav>
+      <a href="#prices">Prices</a>
+      <a href="#colour">Colour</a>
+      <a href="#salon">The salon</a>
+      <a href="#team">Team</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="https://www.fresha.com/a/hairline-uttoxeter-hairline-0h1rh2fl" target="_blank" rel="noopener">Book online</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wall" aria-hidden="true" id="wall"></div>
+  <div class="copy">
+    <span class="label reveal">3 Smithfield Road · Uttoxeter</span>
+    <h1 class="reveal d1" aria-label="Hairline">HAIRL<i class="bar"></i>NE</h1>
+    <span class="tag reveal d1">Unisex salon</span>
+    <p class="lead reveal d2">Cuts, blow dries and <span class="serif">colour</span> for women and men, from a friendly team in the heart of Uttoxeter.</p>
+    <div class="ctas reveal d3">
+      <a class="btn light" href="https://www.fresha.com/a/hairline-uttoxeter-hairline-0h1rh2fl" target="_blank" rel="noopener">Book online</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="tel:01889564978"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>01889 564978</a>
+    </div>
+    <div class="stats reveal d3">
+      <div><b>5.0</b><span>1,271 Fresha reviews</span></div>
+      <div><b>4.7</b><span>73 Google reviews</span></div>
+    </div>
+  </div>
+  <div class="pic">
+    <figure class="frame reveal d1">
+      <img src="img/reception.jpg" alt="Hairline salon reception desk with black and silver stripes" fetchpriority="high">
+      <figcaption>Inside Hairline</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="label">Price list</span><h2>Cuts &amp; <span class="serif">blow dries</span></h2></div>
+      <p class="reveal d1">Prices depend on who you book with. Every service takes around 45 minutes unless shown.</p>
+    </div>
+    <div class="menu">
+      <div class="mcard reveal">
+        <div class="mstripes" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Cut &amp; <span class="serif">blow dry</span></h3>
+        <p class="sub">Washed, cut and finished</p>
+        <div class="row"><span class="n">Stylist</span><span class="dots"></span><span class="p">£38</span></div>
+        <div class="row"><span class="n">Senior stylist</span><span class="dots"></span><span class="p">£40</span></div>
+        <div class="row"><span class="n">Director</span><span class="dots"></span><span class="p">£42</span></div>
+        <div class="row"><span class="n">With Mark / Joel<small>1 hour</small></span><span class="dots"></span><span class="p">£55</span></div>
+      </div>
+      <div class="mcard dark reveal d1">
+        <div class="mstripes" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Gents <span class="serif">cuts</span></h3>
+        <p class="sub">Short, sharp and tidy</p>
+        <div class="row"><span class="n">Stylist</span><span class="dots"></span><span class="p">£14</span></div>
+        <div class="row"><span class="n">Senior stylist</span><span class="dots"></span><span class="p">£15</span></div>
+        <div class="row"><span class="n">Director</span><span class="dots"></span><span class="p">£16</span></div>
+        <div class="row"><span class="n">Men's cut with Mark / Joel</span><span class="dots"></span><span class="p">£30</span></div>
+      </div>
+      <div class="mnote reveal">
+        <p><b>Colour, balayage, extensions and more:</b> call the salon for a price.</p>
+        <a class="btn" href="https://www.fresha.com/a/hairline-uttoxeter-hairline-0h1rh2fl" target="_blank" rel="noopener">See times &amp; book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colour">
+  <div class="wrap colour">
+    <div class="reveal">
+      <span class="label">Colour &amp; more</span>
+      <div class="sh" style="margin-bottom:0"><h2>From natural to <span class="serif">vivid</span></h2></div>
+      <p class="big" style="margin-top:1.4rem">Soft, blended balayage, bright blondes or a bold <span class="serif">fire-red</span> finish. The team work with Matrix colour.</p>
+      <div class="chips"><span>Balayage</span><span>Blondes</span><span>Brunettes</span><span>Vivid colour</span><span>Extensions</span><span>Keratin blow dry</span><span>Bridal up-dos</span></div>
+      <a class="btn ghost" href="tel:01889564978">Ask about colour</a>
+    </div>
+    <div class="reveal d1">
+      <div class="ba" id="ba" style="--x:50%">
+        <img id="baB" src="img/balayage-before.jpg" alt="Before: long brown hair">
+        <img id="baA" class="after" src="img/balayage-after.jpg" alt="After: natural balayage with soft waves">
+        <span class="t b">Before</span><span class="t a">After</span>
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+      <div class="batabs"><button class="on" data-k="0">Natural balayage</button><button data-k="1">Blended blonde</button></div>
+      <p class="bacap" id="bacap">Drag the slider. Coloured and styled at Hairline.</p>
+    </div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="label">The salon</span><h2>Bright, calm <span class="serif">&amp; spotless</span></h2></div>
+      <p class="reveal d1">Gloss-white floors, black chairs and a wall of black and white photos. Have a look inside.</p>
+    </div>
+    <div class="gal">
+      <figure class="g1 reveal"><img src="img/basins.jpg" alt="Backwash basins in front of the black and white photo wall" loading="lazy"><figcaption>Backwash</figcaption></figure>
+      <figure class="g2 reveal d1"><img src="img/hair-vivid.jpg" alt="Vivid pink, red and orange colour finished with waves" loading="lazy" style="object-position:50% 40%"><figcaption>Vivid colour by Hayley</figcaption></figure>
+      <figure class="g3 reveal"><img src="img/stations-tall.jpg" alt="Row of styling stations with glass shelves" loading="lazy"><figcaption>Styling stations</figcaption></figure>
+      <figure class="g4 reveal d1"><img src="img/logo-card.jpg" alt="Hairline unisex salon card" loading="lazy"><figcaption>Hairline</figcaption></figure>
+      <figure class="g5 reveal d2"><img src="img/products.jpg" alt="Matrix Total Results Keep Me Vivid products on the shelf" loading="lazy"><figcaption>Matrix care</figcaption></figure>
+      <figure class="g6 reveal"><img src="img/blonde-after.jpg" alt="Blended blonde highlights" loading="lazy"><figcaption>Blended blonde</figcaption></figure>
+      <figure class="g7 reveal d1"><img src="img/colours.jpg" alt="Matrix SoColor Cult colour range and swatches" loading="lazy"><figcaption>Colour swatches</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="label">The team</span><h2>Meet <span class="serif">the team</span></h2></div>
+      <p class="reveal d1">Book with anyone in the team online, or call and the salon will find the right person for you.</p>
+    </div>
+    <div class="team reveal">
+      <div class="mem"><div class="ini">H</div><div><h3>Hayley</h3><p>Director</p></div></div>
+      <div class="mem"><div class="ini">K</div><div><h3>Keith</h3><p>Director</p></div></div>
+      <div class="mem"><div class="ini">M</div><div><h3>Mark / Joel</h3><p>Senior stylist</p></div></div>
+      <div class="mem"><div class="ini">A</div><div><h3>Alison</h3><p>Stylist</p></div></div>
+      <div class="mem"><div class="ini">E</div><div><h3>Emma</h3><p>Stylist</p></div></div>
+      <div class="mem"><div class="ini">D</div><div><h3>Danni</h3><p>Stylist</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="label">Reviews</span><h2>Clients <span class="serif">love it here</span></h2></div>
+    </div>
+    <div class="rev">
+      <div class="scores">
+        <div class="score reveal"><b>5.0</b><div><div class="stars">★★★★★</div><span>From 1,271 reviews on Fresha</span></div></div>
+        <div class="score reveal d1"><b>4.7</b><div><div class="stars">★★★★★</div><span>From 73 reviews on Google</span></div></div>
+      </div>
+      <div class="qcard reveal d1">
+        <div class="quote" id="quote"></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap duo">
+    <div class="panel dark reveal">
+      <span class="label">Contact us</span>
+      <h2>Give us a <span class="serif">call</span></h2>
+      <p>Tap the number to call the salon.</p>
+      <a class="phone" href="tel:01889564978"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>01889 564978</a>
+      <div class="pstripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="panel reveal d1">
+      <span class="label">Follow us</span>
+      <h2>See our latest <span class="serif">work</span></h2>
+      <p>New colours, cuts and salon news, shared on our social media.</p>
+      <div class="socials">
+        <a class="soc" href="https://www.instagram.com/hairline_staffs/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><b>Instagram</b><span>@hairline_staffs</span></div><span class="arr">→</span></a>
+        <a class="soc" href="https://www.facebook.com/p/Hairline-100083346182316/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg><div><b>Facebook</b><span>Hairline, Uttoxeter</span></div><span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="sh">
+      <div class="reveal"><span class="label">Visit</span><h2>Find <span class="serif">the salon</span></h2></div>
+    </div>
+    <div class="visit">
+      <div class="vcard reveal">
+        <div class="vrow"><small>Address</small><p>3 Smithfield Road, Uttoxeter ST14 7LG</p></div>
+        <div class="vrow"><small>Opening times</small>
+          <table class="hours" id="hours"></table>
+          <span class="open" id="open"></span>
+        </div>
+        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hairline+3+Smithfield+Rd+Uttoxeter+ST14+7LG" target="_blank" rel="noopener">Get directions →</a>
+      </div>
+      <div class="map reveal d1"><iframe title="Map to Hairline, Uttoxeter" loading="lazy" src="https://maps.google.com/maps?q=Hairline%2C%203%20Smithfield%20Rd%2C%20Uttoxeter%20ST14%207LG&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="lg"><span class="w">HAIRL<i class="bar"></i>NE</span><small>UNISEX SALON</small></div><div>© <span id="yr"></span> Hairline · 3 Smithfield Road, Uttoxeter ST14 7LG</div></div></footer>
+
+<a class="btn float" href="https://www.fresha.com/a/hairline-uttoxeter-hairline-0h1rh2fl" target="_blank" rel="noopener">Book online</a>
+
+<script>
+const REVIEWS=[
+ ["Fabulous as always Hayley!! Thank you & Merry Christmas - see you in January xx","Rebecca B., Fresha"],
+ ["Fantastic place for a fabulous hair cut. Really impressed with the new guy, he is Mark but calls himself Joel. Really great conversation and the best haircut I have had for a while. Would recommend the place to anyone, it’s a busy place but it has a really nice atmosphere and Mark simply is the best at what he does!","Timothy T., Google"],
+ ["Colour and cut were just great. Exactly what I asked for.","Colette W., Fresha"],
+ ["Mark has cut my hair for years. I wouldn't let anybody else! He's friendly, talented, and always leaves you feeling refreshed! Really nice salon and atmosphere. Definitely recommend.","Harry M., Google"],
+ ["Hayley is friendly and efficient. She always acts in a professional manner.","Christine C., Fresha"],
+ ["Great cut from Joel and my hair has kept its shape and style when growing back. Love it and it’s the best cut and style I’ve had.","Mike L., Google"],
+ ["Very happy with the service . Emma is great !","Alison B., Fresha"],
+ ["Blow Dry was excellent 🙏","Jane S., Fresha"]
+];
+const HOURS=[["Monday",null],["Tuesday",[9,18]],["Wednesday",[9,17]],["Thursday",[9,18]],["Friday",[9,18]],["Saturday",[8,13]],["Sunday",null]];
+document.getElementById('yr').textContent=new Date().getFullYear();
+// photo wall in the hero, like the black & white wall in the salon
+const W=['basins','reception','stations-tall','hair-vivid','blonde-after','balayage-after','products','colours','logo-card','blonde-before','balayage-before','basins'];
+document.getElementById('wall').innerHTML=Array.from({length:36},(_,i)=>`<div style="background-image:url(img/${W[(i*5)%W.length]}.jpg)"></div>`).join('');
+const items=['Cuts','Blow dries','Balayage','Blondes','Vivid colour','Extensions','Keratin blow dry','Gents cuts','Uttoxeter'];
+const t=items.map(s=>`<span>${s}<i></i></span>`).join('');document.getElementById('track').innerHTML=t+t;
+// reviews
+const Q=document.getElementById('quote'),D=document.getElementById('dots');
+Q.innerHTML=REVIEWS.map((r,i)=>`<div class="q${i?'':' on'}"><blockquote></blockquote><cite></cite></div>`).join('');
+Q.querySelectorAll('.q').forEach((q,i)=>{q.querySelector('blockquote').textContent=REVIEWS[i][0];q.querySelector('cite').textContent='★★★★★  '+REVIEWS[i][1]});
+D.innerHTML=REVIEWS.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Review ${i+1}"></button>`).join('');
+let cur=0,timer;const go=i=>{Q.children[cur].classList.remove('on');D.children[cur].classList.remove('on');cur=(i+REVIEWS.length)%REVIEWS.length;Q.children[cur].classList.add('on');D.children[cur].classList.add('on')};
+const start=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5000)};
+[...D.children].forEach((b,i)=>b.onclick=()=>{go(i);start()});start();
+// before / after
+const BA=[["img/balayage-before.jpg","img/balayage-after.jpg","Natural balayage, coloured and styled at Hairline."],["img/blonde-before.jpg","img/blonde-after.jpg","From blocky and brassy to blended and blonde, at Hairline."]];
+const ba=document.getElementById('ba'),rng=ba.querySelector('input');
+rng.addEventListener('input',()=>ba.style.setProperty('--x',rng.value+'%'));
+document.querySelectorAll('.batabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.batabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=+b.dataset.k;document.getElementById('baB').src=BA[k][0];document.getElementById('baA').src=BA[k][1];document.getElementById('bacap').textContent=BA[k][2];rng.value=50;ba.style.setProperty('--x','50%')});
+// opening hours in UK time
+const fmt=h=>{const ap=h>=12?'pm':'am';const x=h%12||12;return x+ap};
+const uk=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'}));
+const di=(uk.getDay()+6)%7, hr=uk.getHours()+uk.getMinutes()/60;
+document.getElementById('hours').innerHTML=HOURS.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d[0]}</td><td>${d[1]?fmt(d[1][0])+' – '+fmt(d[1][1]):'Closed'}</td></tr>`).join('');
+const td=HOURS[di][1],op=document.getElementById('open');
+if(td&&hr>=td[0]&&hr<td[1]){op.textContent='Open now';op.classList.add('y')}else{op.textContent='Closed now'}
+// header + intro + reveals
+const hdr=document.getElementById('hdr');const hs=()=>hdr.classList.toggle('solid',scrollY>60);addEventListener('scroll',hs,{passive:true});hs();
+const intro=document.getElementById('intro');const end=()=>{intro.classList.add('done');setTimeout(()=>intro.style.display='none',800)};
+if(sessionStorage.getItem('hlIntro')){intro.style.display='none'}else{sessionStorage.setItem('hlIntro','1');setTimeout(end,2300);intro.addEventListener('click',end)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
