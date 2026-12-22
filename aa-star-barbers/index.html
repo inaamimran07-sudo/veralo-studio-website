@@ -220,7 +220,7 @@ html{scroll-behavior:auto}
 </section>
 
 <section class="light" id="services"><div class="sec">
-<div class="top"><h2>Services and prices</h2></div>
+<div class="top"><h2>Services</h2></div>
 <div class="plist" id="plist"></div>
 </div></section>
 
@@ -256,7 +256,7 @@ html{scroll-behavior:auto}
 <a class="box soc" href="https://www.tiktok.com/@aastarbarbers" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 3v12.500a4 4 0 1 1-4-4M13.500 3c.3 3 2.500 5 5.500 5.200"/></svg></i><span><h3>TikTok</h3><p>@aastarbarbers</p></span></a>
 </div></section>
 </main>
-<footer><a class="brand" href="#top" aria-label="AA Star Barbers, back to top"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg>Star Barbers</a><span>83 Weston Road, Meir, Stoke-on-Trent ST3 6AJ</span></footer>
+<footer><a class="brand" href="#top" aria-label="AA Star Barbers, back to top"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg>Star Barbers</a><span>83 Weston Road, Meir, Stoke-on-Trent <span style="white-space:nowrap">ST3 6AJ</span></span></footer>
 <div class="bar"><a class="btn lit" href="tel:+447507358586">Call</a><a class="btn line" data-dir href="#visit">Directions</a></div>
 
 <script>
@@ -265,11 +265,11 @@ const SHOP={
   directions:'https://www.google.com/maps/dir/?api=1&destination=AA+Star+Barbers,+83+Weston+Rd,+Stoke-on-Trent+ST3+6AJ',
   // Monday first, 24-hour times
   hours:[['Monday','9:00','18:30'],['Tuesday','9:00','18:30'],['Wednesday','9:00','18:30'],['Thursday','9:00','18:30'],['Friday','9:00','19:00'],['Saturday','9:00','19:00'],['Sunday','10:00','17:00']],
-  // Put the price in the last quotes, e.g. '15', and it shows as £15
+  // Put the price in the last quotes, e.g. '15', and it shows as £15. Left empty, the card says Call for the price
   services:[
-    ['Haircut and beard','Your cut and your beard done together in one visit.',''],
-    ['Skin fade','Faded down to the skin and blended into the top.',''],
     ['Haircut','Crops, tapers and longer styles.',''],
+    ['Skin fade','Faded down to the skin and blended into the top.',''],
+    ['Kids haircut','Cuts for children.',''],
     ['Beard trim','Shaped, lined and tidied.',''],
     ['Hot towel shave','Lie back with a hot towel on before the shave.',''],
     ['Patterns','Lines and shapes cut into the fade.','']
@@ -291,7 +291,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-dir]').forEach(a=>{a.href=SHOP.directions;a.target='_blank';a.rel='noopener'});
 
 /* prices */
-$('#plist').innerHTML=SHOP.services.map(([n,d,p],i)=>`<article class="price${i?'':' first'}"><h3>${n}</h3><p>${d}</p><div class="amt"><span>£${p||'<i role="img" aria-label="price to be added"></i>'}</span><a href="tel:+447507358586" aria-label="Call about ${n.toLowerCase()}">Call</a></div></article>`).join('');
+$('#plist').innerHTML=SHOP.services.map(([n,d,p],i)=>`<article class="price${i?'':' first'}"><h3>${n}</h3><p>${d}</p><div class="amt">${p?`<span>£${p}</span>`:''}<a href="tel:+447507358586" aria-label="Call for the price, ${n.toLowerCase()}">${p?'Call':'Call for the price'}</a></div></article>`).join('');
 
 /* hours */
 (()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'});
