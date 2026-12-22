@@ -46,19 +46,26 @@ header .btn{min-height:42px;padding:0 18px}
 /* opening intro */
 .intro{display:none}
 .playing{overflow:hidden}
-.playing .intro{display:block;position:fixed;inset:0;z-index:50;background:var(--night);overflow:hidden;transition:opacity .55s ease-out}
-.intro .shop{position:absolute;top:0;left:50%;width:max(100vw,158.8svh);aspect-ratio:2422/1525;transform:translateX(-50%)}
-.intro .zoom{position:absolute;inset:0;transform-origin:64% 58%;transition:transform 1.5s cubic-bezier(.6,0,.85,.5)}
-.intro img{position:absolute;inset:0;width:100%;height:100%}
-.sign-l{clip-path:inset(0 0 69% 0);opacity:0}
-.room-l{clip-path:inset(31% 0 0 0);opacity:0;transition:opacity .7s ease-out}
-.s1 .sign-l{animation:flick 1.2s linear both}
-.s2 .room-l{opacity:1}
-.s3 .zoom{transform:scale(4.6)}
-.intro.s4{opacity:0}
-@keyframes flick{0%,7%{opacity:0}8%,11%{opacity:.9}12%,26%{opacity:.05}27%,30%{opacity:.7}31%,36%{opacity:.1}37%,58%{opacity:1}59%,62%{opacity:.25}63%,100%{opacity:1}}
-.skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(7,9,13,.6);color:#fff;font:600 1rem Geist,sans-serif;cursor:pointer}
-@media(max-width:900px){.intro .shop{top:46%;width:100vw;transform:translate(-50%,-50%)}.s3 .zoom{transform:scale(7)}}
+.playing .intro{display:block;position:fixed;inset:0;z-index:50;overflow:hidden}
+.intro .bg{position:absolute;inset:0;background:var(--night);transition:opacity .7s ease-out}
+.pan{position:absolute;overflow:hidden;background:#0b0e13}
+.pan img{width:100%;height:100%;object-fit:cover;object-position:50% 17%;opacity:.05;transform:scale(1.14);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.p1{left:0;top:0;width:calc(100%/3 - 2px);height:100%}
+.p2{left:calc(100%/3 + 1px);top:0;width:calc(100%/3 - 2px);height:100%;z-index:1}
+.p3{right:0;top:0;width:calc(100%/3 - 2px);height:100%}
+.p1 img{object-position:46% 0}
+.on img{transform:none;animation:lamp .75s linear both}
+.go .p1,.go .p3{transition:transform .8s cubic-bezier(.7,0,.25,1),opacity .8s}
+.go .p1{transform:translateX(-101%)}.go .p3{transform:translateX(101%)}
+.go .p2{transition:all .95s cubic-bezier(.65,0,.2,1);border-radius:var(--r)}
+.playing #heroimg{visibility:hidden}
+.go .bg,.go .title,.go .skip{opacity:0}
+.title{position:absolute;inset:auto 0 0;z-index:2;padding:26vh 20px max(6vh,34px);display:grid;justify-items:center;background:linear-gradient(transparent,rgba(7,9,13,.9));transition:opacity .35s}
+.title .mark{width:clamp(130px,15vw,230px);opacity:0;transform:translateY(14px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.title.in .mark{opacity:1;transform:none}
+@keyframes lamp{0%{opacity:.05}10%,18%{opacity:.75}19%,34%{opacity:.12}35%,44%{opacity:.85}45%,52%{opacity:.35}53%,100%{opacity:1}}
+.skip{position:absolute;z-index:3;transition:opacity .3s;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(7,9,13,.6);color:#fff;font:600 1rem Geist,sans-serif;cursor:pointer}
+@media(max-width:900px){.pan.pan{left:0;right:auto;width:100%;height:calc(100%/3 - 2px)}.pan.p2{top:calc(100%/3 + 1px)}.pan.p3{top:auto;bottom:0}.pan img{object-position:50% 30%}.p1 img{object-position:50% 9%}.p3 img{object-position:50% 48%}.title{padding-top:20vh}.go .p2 img{object-position:50% 14%;transition:object-position .95s cubic-bezier(.65,0,.2,1)}.go .p1{transform:translateY(-101%)}.go .p3{transform:translateY(101%)}}
 
 /* hero */
 .hero{max-width:1500px;margin:auto;padding:calc(var(--head) + clamp(24px,3vw,44px)) var(--pad) clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:min(100svh,860px)}
@@ -66,7 +73,7 @@ header .btn{min-height:42px;padding:0 18px}
 .hero .where{margin-top:20px;color:var(--dim);font-size:1.15rem}
 .hero .rate{margin-top:4px;color:var(--dim)}.rate b{color:var(--gold);font-weight:600}
 .hero .now{margin:0 0 20px}
-.hero>img{width:100%;height:100%;max-height:660px;min-height:300px;object-fit:cover;object-position:30% 50%;border-radius:var(--r)}
+.hero>img{width:100%;height:100%;max-height:660px;min-height:300px;object-fit:cover;object-position:50% 17%;border-radius:var(--r)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* stars */
@@ -148,7 +155,7 @@ footer .brand{color:var(--text)}
 @media(max-width:900px){
 nav{display:none}
 .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:26px;padding-top:calc(var(--head) + 30px)}
-.hero>img{height:auto;aspect-ratio:1/.86}
+.hero>img{height:auto;aspect-ratio:1/.86;object-position:50% 14%}
 .stars{grid-template-columns:minmax(0,1fr)}
 .stars canvas{order:-1}
 .stars{padding-block:44px}
@@ -178,10 +185,11 @@ html{scroll-behavior:auto}
 </defs></svg>
 
 <div class="intro" id="intro" aria-hidden="true">
-<div class="shop"><div class="zoom">
-<img src="img/shop-off.jpg" alt="">
-<img class="room-l" data-src alt=""><img class="sign-l" data-src alt="">
-</div></div>
+<div class="bg"></div>
+<div class="pan p1"><img data-src="img/in-sign" alt=""></div>
+<div class="pan p2"><img data-src="img/in-lights" alt=""></div>
+<div class="pan p3"><img data-src="img/in-razor" alt=""></div>
+<div class="title"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg></div>
 <button class="skip" id="skip" type="button" tabindex="-1">Skip</button>
 </div>
 
@@ -198,7 +206,7 @@ html{scroll-behavior:auto}
 <p class="where">83 Weston Road, Stoke-on-Trent</p>
 <p class="rate"><b>4.8 stars</b> from 102 Google reviews</p>
 <div class="acts"><a class="btn lit" href="tel:+447507358586">Call the shop</a><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
-<img src="img/haircut.jpg" width="1151" height="848" alt="Customer with a swept-back cut, skin fade and trimmed beard, sat by the shop window">
+<img id="heroimg" src="img/in-lights.jpg" srcset="img/in-lights-m.jpg 820w,img/in-lights.jpg 1211w" sizes="(max-width:900px) 94vw,52vw" width="1211" height="1725" alt="Barber at AA Star Barbers shaping a customer's beard with a razor under the shop's hexagon ceiling lights">
 </section>
 
 <section class="stars" id="reviews">
@@ -299,12 +307,16 @@ $('#xmas').hidden=!((p.month==12&&p.day>=20)||(p.month==1&&p.day<=2))}
 draw();setInterval(draw,60000)})();
 
 /* opening intro */
-if(root.classList.contains('playing')){const box=$('#intro'),T=[],src=innerWidth>900?'img/shop-on.jpg':'img/shop-on-m.jpg';let done=false;
-const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);box.classList.add('s4');setTimeout(()=>root.classList.remove('playing'),550);try{sessionStorage.aaIntro=1}catch(e){}};
-const at=(ms,f)=>T.push(setTimeout(f,ms)),step=c=>()=>box.classList.add(c);
-let started=false;const start=()=>{if(started||done)return;started=true;at(250,step('s1'));at(1150,step('s2'));at(2100,step('s3'));at(3150,end)};
-const im=[...box.querySelectorAll('[data-src]')];im.forEach(i=>i.src=src);
-Promise.all(im.map(i=>i.decode())).then(start,end);at(6500,end);setTimeout(()=>{if(!started)end()},3500);
+if(root.classList.contains('playing')){const box=$('#intro'),T=[],small=innerWidth<=900?'-m.jpg':'.jpg';let done=false,started=false;
+const pans=[...box.querySelectorAll('.pan')],im=pans.map(x=>x.firstElementChild);
+const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);root.classList.remove('playing');try{sessionStorage.aaIntro=1}catch(e){}};
+const at=(ms,f)=>T.push(setTimeout(f,ms));
+/* the middle photo settles into its place at the top of the page */
+const land=()=>{const p=pans[1],a=p.getBoundingClientRect(),b=$('#heroimg').getBoundingClientRect(),set=r=>{for(const k of ['left','top','width','height'])p.style.setProperty(k,r[k]+'px','important')};
+set(a);p.offsetWidth;box.classList.add('go');set(b)};
+const start=()=>{if(started||done)return;started=true;pans.forEach((p,i)=>at(200+i*380,()=>p.classList.add('on')));at(1250,()=>box.querySelector('.title').classList.add('in'));at(2650,land);at(3650,end)};
+im.forEach(i=>i.src=i.dataset.src+small);
+Promise.all(im.map(i=>i.decode())).then(start,end);at(7000,end);setTimeout(()=>{if(!started)end()},3500);
 $('#skip').onclick=end;addEventListener('keydown',e=>{if(e.key=='Escape'||e.key=='Tab')end()})}
 
 /* reviews and stars */
