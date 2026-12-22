@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wirys Cut Longton | Barber shop in Stoke-on-Trent</title>
-<meta name="description" content="Wirys Cut, 49 Upper Normacot Road, Longton, Stoke-on-Trent. Skin fades, beard shaping, hot towel shaves and patterns, open seven days a week. Rated 4.6 from 41 Google reviews.">
+<meta name="description" content="Wirys Cut, 49 Upper Normacot Road, Longton, Stoke-on-Trent. Haircuts, skin fades, beard shaping, hot towel shaves and facials, open seven days a week. Rated 4.6 from 41 Google reviews.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f3036">
 <meta property="og:title" content="Wirys Cut Longton">
-<meta property="og:description" content="Skin fades, beards and hot towel shaves on Upper Normacot Road. Open seven days a week.">
+<meta property="og:description" content="Step in for the freshest fades in Stoke-on-Trent. Open seven days a week.">
 <meta property="og:image" content="https://wirys-cut.onrender.com/img/share.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,48 +50,29 @@ header .btn{min-height:44px;padding:0 20px}
 .hero h1{font-size:clamp(2.7rem,5.3vw,5.3rem);font-weight:800;line-height:.96;letter-spacing:-.035em;margin:22px 0 24px}
 .hero p{font-size:1.15rem}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 6%}
+.hero img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:36% 40%}
 .now{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:99px;background:rgba(24,24,28,.09);font-weight:600;font-size:1rem!important}
 .now:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8a8468}
 .now.open:before{background:#1c8a45}
 
-/* prices */
-.prices{background:var(--mist)}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);gap:clamp(18px,2vw,30px);align-items:start;margin-top:clamp(26px,3vw,44px)}
-fieldset{border:0;padding:0;min-width:0}
-legend{font-weight:700;padding:0;margin-bottom:12px}
-.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.opt{position:relative;display:flex;background:#fff;border-radius:var(--r);cursor:pointer;transition:background .2s,color .2s,transform .2s;overflow:hidden}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.opt:has(:focus-visible){outline:3px solid var(--wood);outline-offset:3px}
-.opt:hover{transform:translateY(-3px)}
-.cuts .opt{flex-direction:column;justify-content:space-between;min-height:196px;padding:22px}
-.opt b{font-family:Gabarito,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:3.3rem;line-height:.9}
-.cuts .opt:after{content:"";position:absolute;right:22px;bottom:24px;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9c9d1}
-.opt:has(:checked){background:var(--ink);color:#fff}
-.opt:has(:checked) b{color:var(--butter)}
-.cuts .opt:has(:checked):after{box-shadow:none;background:var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%2318181c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 15.500l4.200 4.200L21.500 11'/%3E%3C/svg%3E")}
-.extras{margin-top:26px}
-.extras div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.extras .opt{grid-column:span 2}.extras .opt:nth-last-child(-n+2){grid-column:span 3}
-.extras .opt{align-items:center;justify-content:space-between;gap:10px;padding:15px 20px;border-radius:16px;font-weight:600}
-.extras b{font-size:1.45rem;line-height:1;letter-spacing:-.02em}
-.bill{position:sticky;top:calc(var(--head) + 18px);background:var(--butter);border-radius:var(--r);overflow:hidden}
-.bill:before{content:"";display:block;height:20px;background:var(--cape)}
-.bill>div{padding:24px 26px 26px}
-.bill ul{list-style:none;padding:0;margin:16px 0 0;min-height:4.8em}
-.bill li{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
-.bill .tot{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 20px;font-weight:700}
-.tot output{font:800 4.4rem/.8 Gabarito,sans-serif;letter-spacing:-.045em}
-.bill .btn{width:100%}
-.more{margin-top:24px;color:var(--dim)}
-
+/* services */
+.services{background:var(--mist)}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(26px,3vw,44px)}
+.kind{background:#fff;border-radius:var(--r);padding:clamp(24px,2.3vw,34px)}
+.kind.first{background:var(--ink);color:#fff}
+.kind h3{font-size:1.1rem;color:var(--dim)}.kind.first h3{color:var(--butter)}
+.kind ul{list-style:none;padding:0;margin:18px 0 0;font:700 clamp(1.6rem,2.35vw,2.15rem)/1.36 Gabarito,sans-serif;letter-spacing:-.025em}
+.stack{display:grid;grid-template-rows:auto 1fr;gap:var(--gap)}
+.ask{background:var(--butter);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ask:before{content:"";height:20px;flex:none;background:var(--cape)}
+.ask div{padding:22px clamp(24px,2.3vw,34px) clamp(24px,2.3vw,34px);flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.ask h3{font-size:1.6rem}
 /* cuts */
 .work{background:var(--ink);color:#fff}
-.row{display:flex;gap:12px;height:clamp(420px,42vw,600px);margin-top:clamp(26px,3vw,42px)}
+.row{display:flex;gap:12px;height:clamp(420px,44vw,640px);margin-top:clamp(26px,3vw,42px)}
 .row figure{flex:1;min-width:0;border-radius:var(--r);overflow:hidden;transition:flex .55s cubic-bezier(.2,.75,.2,1)}
 .row img{width:100%;height:100%;object-fit:cover}
-.row figure.on{flex:2.1}
+.row figure.on{flex:1.5}
 
 /* reviews */
 .revs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
@@ -107,17 +88,17 @@ legend{font-weight:700;padding:0;margin-bottom:12px}
 .visit{background:var(--mist)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(26px,3vw,42px)}
 .card{border-radius:var(--r);overflow:hidden;background:#fff}
-.hours{grid-column:span 5;grid-row:span 2;background:var(--ink);color:#fff;padding:clamp(24px,2.4vw,36px)}
+.hours{grid-column:span 4;grid-row:span 2;background:var(--ink);color:#fff;padding:clamp(24px,2.4vw,36px)}
 .hours .now{background:#2d2d34;margin-top:16px}.hours .now.open:before{background:#5ee08a}
 .hours ul{list-style:none;padding:0;margin:20px -14px 0;font-variant-numeric:tabular-nums}
 .hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;border-radius:12px;color:#c3c3cc}
 .hours li.today{background:var(--butter);color:var(--ink);font-weight:700}
 #xmas{margin-top:16px;color:var(--butter)}
-.place{grid-column:span 7;display:flex;flex-direction:column}
+.place{grid-column:span 4;display:flex;flex-direction:column}
 .map{display:block;width:100%;flex:1 0 auto;height:clamp(230px,22vw,320px);border:0;background:#dcdce2}
 .place div{padding:20px 24px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 address{font-style:normal;color:var(--dim);margin-top:4px}
-.ring{grid-column:span 7;background:var(--butter);text-decoration:none;padding:clamp(22px,2vw,30px) clamp(24px,2.4vw,36px);transition:background .2s}
+.ring{grid-column:span 8;background:var(--butter);text-decoration:none;padding:clamp(22px,2vw,30px) clamp(24px,2.4vw,36px);transition:background .2s}
 .ring:hover{background:#fff6ae}
 .ring strong{display:block;font:800 clamp(2.5rem,5.6vw,5rem)/1.05 Gabarito,sans-serif;letter-spacing:-.035em;white-space:nowrap;margin-top:4px}
 footer{background:var(--sign);color:#d5d5dc}
@@ -131,7 +112,7 @@ footer svg{width:min(340px,70vw);height:auto;overflow:visible}
 .playing{overflow:hidden}
 .playing .intro{display:block;position:fixed;inset:0;z-index:50}
 .intro i{position:absolute;inset:0;background:var(--ink);transition:opacity .75s}
-.intro img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 64%;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}
+.intro img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:30% 36%;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}
 .intro.lift img{transform:none}
 .intro.go img{transition:all .95s cubic-bezier(.65,0,.15,1);transform:none}
 .intro.go i,.intro.go .skip{opacity:0}
@@ -139,23 +120,17 @@ footer svg{width:min(340px,70vw);height:auto;overflow:visible}
 .skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:48px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 1rem Figtree,sans-serif;cursor:pointer;transition:opacity .3s}
 .playing #heroimg{visibility:hidden}
 
-@media(max-width:1080px){.pick{grid-template-columns:minmax(0,1fr)}.bill{position:static}.bill ul{min-height:0}}
 @media(max-width:900px){
 :root{--head:62px;--gap:10px;--r:20px}
 nav,header .btn{display:none}
 .logo svg{width:158px}
 .hero{display:flex;flex-direction:column;height:auto;min-height:0}
-.hero img{height:46svh;order:-1;object-position:50% 5%}
+.hero img{height:46svh;order:-1;object-position:50% 38%}
 .hero>div{padding:26px var(--pad) 36px}
 .hero h1{margin:18px 0 16px}
 .hero .acts{display:none}
-.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cuts .opt{min-height:154px;padding:17px}
-.cuts .opt:after{right:15px;bottom:17px;width:26px;height:26px}
-.opt b{font-size:2.6rem}
-.extras div{grid-template-columns:repeat(2,minmax(0,1fr))}
-.extras .opt,.extras .opt:nth-last-child(-n+2){grid-column:auto}.extras .opt:last-child{grid-column:1/-1!important}
-.extras .opt{padding:13px 15px;line-height:1.2}
+.does{grid-template-columns:minmax(0,1fr)}
+.kind ul{columns:2;column-gap:14px;font-size:1.3rem;line-height:1.55}.kind li{break-inside:avoid}
 .row,.revs .side{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
 .row{height:auto}
 .row figure,.row figure.on{flex:0 0 74vw;max-width:360px;aspect-ratio:3/4;scroll-snap-align:start}
@@ -171,6 +146,7 @@ footer div{padding-bottom:120px}
 }
 .quotes{display:contents}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+@media(min-width:901px) and (max-width:1180px){.hours{grid-column:span 6}.place{grid-column:span 6}.ring{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -180,38 +156,36 @@ footer div{padding-bottom:120px}
 
 <header>
 <a class="logo" href="#top" aria-label="Wirys Cut, back to top"><svg viewBox="50 38 2505 430"><use href="#wc" fill="#f6ec95"/></svg></a>
-<nav aria-label="Main"><a href="#prices">Prices</a><a href="#cuts">Cuts</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#cuts">Cuts</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
 <a class="btn butter" href="tel:+441782938270">Call 01782 938270</a>
 </header>
 
 <main id="top">
 <section class="hero">
 <div><p class="now">Open seven days</p>
-<h1>Skin fades, beards and hot towel shaves in Longton</h1>
-<p>49 Upper Normacot Road, Stoke-on-Trent</p>
+<h1>Step in for the freshest fades in Stoke-on-Trent</h1>
+<p>49 Upper Normacot Road, Longton</p>
 <p><b>4.6 stars</b> from 41 Google reviews</p>
 <div class="acts"><a class="btn dark" href="tel:+441782938270">Call the shop</a><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
-<img id="heroimg" src="img/shop.jpg" srcset="img/shop-m.jpg 1000w,img/shop.jpg 1900w" sizes="(max-width:900px) 100vw,50vw" width="1900" height="2815" alt="Wirys Cut on Upper Normacot Road, with its yellow sign, wooden window frames and a row of barber chairs draped in striped capes inside">
+<img id="heroimg" src="img/hero.jpg" srcset="img/hero-m.jpg 960w,img/hero.jpg 1650w" sizes="(max-width:900px) 100vw,50vw" width="1650" height="2200" alt="Customer at Wirys Cut in a black and white striped cape, with a curly top, low taper fade and trimmed beard">
 </section>
 
-<section class="prices" id="prices"><div class="sec">
-<h2>Pick your cut, see your price</h2>
-<form class="pick" id="pick">
-<div><fieldset><legend>Your cut</legend><div class="cuts" id="main"></div></fieldset>
-<fieldset class="extras"><legend>Add something extra</legend><div id="extra"></div></fieldset>
-<p class="more">We also do wet shaves, hot towel shaves and patterns. Ring the shop for the price.</p></div>
-<aside class="bill"><div><h3>Your visit</h3><ul id="lines"></ul><p class="tot"><span>Total</span><output id="total" aria-live="polite"></output></p><a class="btn dark" href="tel:+441782938270">Call 01782 938270</a></div></aside>
-</form>
+<section class="services" id="services"><div class="sec">
+<h2>What we do</h2>
+<div class="does">
+<div class="kind first"><h3>Hair</h3><ul><li>Haircut</li><li>Skin fade</li><li>Kids haircut</li><li>OAP haircut</li><li>Shape up</li><li>Patterns</li><li>Hair dye</li></ul></div>
+<div class="kind"><h3>Beard</h3><ul><li>Beard trim</li><li>Beard shaping</li><li>Wet shave</li><li>Hot towel shave</li><li>Beard dye</li></ul></div>
+<div class="stack"><div class="kind"><h3>Face</h3><ul><li>Face mask</li><li>Face wax</li><li>Steam facial</li></ul></div>
+<div class="ask"><div><h3>Want a price? Give us a ring.</h3><a class="btn dark" href="tel:+441782938270">Call 01782 938270</a></div></div></div>
+</div>
 </div></section>
 
 <section class="work" id="cuts"><div class="sec">
 <h2>Fresh from the chair</h2>
 <div class="row" id="row">
-<figure class="on"><img src="img/curly.jpg" loading="lazy" alt="Curly top with a low taper fade and trimmed beard, customer in a black and white striped cape" style="object-position:38% 40%"></figure>
-<figure><img src="img/flow.jpg" loading="lazy" alt="Longer swept back hair with a taper and a razored line at the temple" style="object-position:52% 50%"></figure>
-<figure><img src="img/quiff.jpg" loading="lazy" alt="Short textured quiff with a mid skin fade" style="object-position:58% 60%"></figure>
-<figure><img src="img/beard.jpg" loading="lazy" alt="Short cut with a low fade blended into a full shaped beard" style="object-position:22% 50%"></figure>
-<figure><img src="img/crop.jpg" loading="lazy" alt="Short crop with a sharp line up, skin fade and two razored lines at the back" style="object-position:54% 80%"></figure>
+<figure class="on"><img src="img/flow.jpg" loading="lazy" alt="Longer swept back hair with a taper and a razored line at the temple" style="object-position:52% 50%"></figure>
+<figure><img src="img/quiff.jpg" loading="lazy" alt="Short textured quiff with a mid skin fade" style="object-position:50% 70%"></figure>
+<figure><img src="img/beard.jpg" loading="lazy" alt="Short cut with a low fade blended into a full shaped beard" style="object-position:20% 45%"></figure>
 </div>
 </div></section>
 
@@ -228,6 +202,7 @@ footer div{padding-bottom:120px}
 <div class="card hours"><h3>Opening times</h3><p class="now">Open seven days</p><ul id="hours"></ul><p id="xmas" hidden>Christmas and New Year hours may be different. Ring before you set off.</p></div>
 <div class="card place"><iframe class="map" title="Map showing Wirys Cut on Upper Normacot Road, Longton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=52.9814642,-2.120876&z=17&hl=en-GB&output=embed"></iframe>
 <div><span><h3>49 Upper Normacot Road</h3><address>Longton, Stoke-on-Trent ST3 4QF</address></span><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
+<div class="card place"><iframe class="map" title="Street View of the Wirys Cut shopfront" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!4v1766400000000!6m8!1m7!1sbDax25JSs9QS1GMJvj9S2g!2m2!1d52.9814885!2d-2.1210245!3f104!4f6!5f0.8"></iframe></div>
 <a class="card ring" href="tel:+441782938270"><h3>Call the shop</h3><strong>01782 938270</strong></a>
 </div>
 </div></section>
@@ -239,11 +214,8 @@ footer div{padding-bottom:120px}
 /* ---------- Everything the shop might want to change ---------- */
 const SHOP={
   directions:'https://www.google.com/maps/dir/?api=1&destination=Wirys+Cut+Longton,+49+Upper+Normacot+Rd,+Stoke-on-Trent+ST3+4QF',
-  // Monday first, 24-hour times
-  hours:[['Monday','9:30','19:00'],['Tuesday','9:30','19:00'],['Wednesday','9:30','19:00'],['Thursday','9:30','19:00'],['Friday','9:00','19:00'],['Saturday','9:30','19:00'],['Sunday','10:00','17:00']],
-  // Prices in pounds. From the Booksy pages of the Hanley and Tunstall shops: Longton to confirm
-  cuts:[['Skin fade and beard trim',25],['Skin fade',15],['Haircut',12],['Kids haircut',12],['Beard trim and shape up',12],['Full package',40]],
-  extras:[['Face mask',5],['Face wax',8],['Steam facial',15],['Hair dye',10],['Beard dye',5]],
+  // Monday first, 24-hour times. The shop door says 9:30 on Friday, Google says 9:00: owner to confirm
+  hours:[['Monday','9:30','19:00'],['Tuesday','9:30','19:00'],['Wednesday','9:30','19:00'],['Thursday','9:30','19:00'],['Friday','9:30','19:00'],['Saturday','9:30','19:00'],['Sunday','10:00','17:00']],
   // Word for word from Google
   reviews:[
     ['Great service 10/10 very polite and friendly. Haircuts 10/10 did my eyebrows and goatee for me and also put a face mask on without me asking ! Friendly people and 10/10 barbershop overall.','Moody'],
@@ -256,13 +228,6 @@ const SHOP={
 };
 const $=s=>document.querySelector(s),root=document.documentElement;
 document.querySelectorAll('[data-dir]').forEach(a=>{a.href=SHOP.directions;a.target='_blank';a.rel='noopener'});
-
-/* prices */
-(()=>{const opt=(type,name)=>([n,p],i)=>`<label class="opt"><input type="${type}" name="${name}" value="${i}"${type=='radio'&&!i?' checked':''}>${type=='radio'?`<h3>${n}</h3>`:`<span>${n}</span>`}<b>£${p}</b></label>`;
-$('#main').innerHTML=SHOP.cuts.map(opt('radio','cut')).join('');$('#extra').innerHTML=SHOP.extras.map(opt('checkbox','extra')).join('');
-const f=$('#pick'),sum=()=>{const got=[...f.querySelectorAll(':checked')].map(i=>(i.name=='cut'?SHOP.cuts:SHOP.extras)[i.value]);
-$('#lines').innerHTML=got.map(([n,p])=>`<li><span>${n}</span><span>£${p}</span></li>`).join('');$('#total').textContent='£'+got.reduce((a,g)=>a+g[1],0)};
-f.onchange=sum;f.onsubmit=e=>e.preventDefault();sum()})();
 
 /* reviews */
 SHOP.reviews.forEach(([t,n],i)=>{const q=document.createElement('blockquote'),p=document.createElement('p'),c=document.createElement('cite');p.textContent='“'+t+'”';c.textContent=n;if(!i)q.className='long';q.append(p,c);$('#quotes').append(q)});
@@ -321,7 +286,7 @@ const paint=(t,w)=>{gl.uniform1f(U('t'),t);gl.uniform1f(U('w'),w);gl.clearColor(
 paint(0,0);window.__cape=paint;
 let t0=0,pulled=false;const PULL=1150,TIME=1150;
 const loop=now=>{if(done)return;t0=t0||now;const e=now-t0,w=Math.max(0,e-PULL)/TIME*1.45;if(w<1.5){paint(e/1000,w);raf=requestAnimationFrame(loop)}else cv.style.display='none';if(w>0&&!pulled){pulled=true;box.classList.add('lift')}};
-im.src=innerWidth<=900?'img/shop-m.jpg':'img/shop.jpg';let on=false;const go=()=>{if(on||done)return;on=true;if(window.__hold)return;raf=requestAnimationFrame(loop);at(3050,land);at(4050,end)};
+im.src=innerWidth<=900?'img/hero-m.jpg':'img/hero.jpg';let on=false;const go=()=>{if(on||done)return;on=true;if(window.__hold)return;raf=requestAnimationFrame(loop);at(3050,land);at(4050,end)};
 im.decode().then(go,end);at(8000,end);setTimeout(()=>{if(!on)end()},3500)}}
 }
 </script>
