@@ -95,12 +95,14 @@ section{padding:clamp(64px,8.4vw,124px) 0}
 @media(max-width:1100px){.p{padding:19px;min-height:190px}.p h3{font-size:19px}.p .amt{font-size:50px}}
 @media(max-width:820px){.cards{grid-template-columns:1fr 1fr;gap:9px}.p{padding:17px;min-height:152px;border-radius:22px}.p h3{font-size:min(4.2vw,17.5px)}.p small{font-size:14px}.p .amt{font-size:44px}}
 
-.grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:340px 340px;gap:12px}
-.grid figure{border-radius:28px;overflow:hidden;background:var(--card)}
-.grid img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){.grid figure:hover img{scale:1.04}}
-.grid .a{grid-row:1/3}.grid .f{grid-row:1/3;grid-column:3}
-@media(max-width:820px){.grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px 200px;gap:9px}.grid .a{grid-column:1/3;grid-row:1}.grid .f{grid-column:1;grid-row:2/4}.grid figure{border-radius:22px}}
+.pics{display:grid;gap:12px}
+.pics figure{border-radius:28px;overflow:hidden;background:var(--card)}
+.pics img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.pics figure:hover img{scale:1.04}}
+#cuts .wrap{display:grid;grid-template-columns:1fr 2fr;gap:12px}#cuts .head{margin:0;align-items:start}#cuts .pics{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(340px,36vw,480px)}
+#shop{padding-top:0}
+#shop .pics{grid-template-columns:1.62fr 1fr;grid-template-rows:314px 314px}#shop .a{grid-row:1/3}
+@media(max-width:820px){.pics{gap:9px}.pics figure{border-radius:22px}#cuts .wrap{display:block}#cuts .head{margin-bottom:28px}#cuts .pics{grid-auto-rows:min(62vw,460px)}#shop .pics{grid-template-columns:1fr 1fr;grid-template-rows:min(70vw,480px) min(42vw,300px)}#shop .a{grid-column:1/3;grid-row:1}}
 
 /* reviews */
 #reviews{padding-top:0;overflow:hidden}
@@ -128,18 +130,19 @@ section{padding:clamp(64px,8.4vw,124px) 0}
 .hrs td:last-child{text-align:right}.hrs tr:last-child td{border:0}
 .hrs .now td{color:var(--gold);font-weight:600}
 .note{margin-top:12px;font-size:15px;color:var(--mut)}
-.call{grid-column:1/-1;background:var(--gold);color:var(--ink);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:background .25s}
+.front{grid-column:span 5;border-radius:28px;overflow:hidden;height:300px;background:var(--card)}.front img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.call{grid-column:span 7;background:var(--gold);color:var(--ink);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:background .25s}
 .call:hover{background:#fff}
 .call span{font-weight:500}
-.call b{font-weight:600;font-size:clamp(42px,7.4vw,104px);letter-spacing:-.065em;line-height:.9;white-space:nowrap}
-@media(max-width:820px){.visit>*{grid-column:1/-1!important}.map{min-height:320px}}
+.call b{font-weight:600;font-size:clamp(42px,6.3vw,86px);letter-spacing:-.065em;line-height:.9;white-space:nowrap}
+@media(max-width:820px){.visit>*{grid-column:1/-1!important}.map{min-height:320px}.front{order:-1;height:240px}}
 
 footer.end{border-top:1px solid var(--line);color:var(--mut);padding:30px 0;font-size:15px}
 footer.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand,footer.end .brand{color:#fff}
 
 /* gentle reveal, only where supported, content is visible without it */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.head,.p,.grid figure,.box,.map{animation:up both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes up{from{translate:0 56px}}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.head,.p,.pics figure,.box,.map{animation:up both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes up{from{translate:0 56px}}}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.belt{width:auto;overflow-x:auto}}
 </style>
 <script>
@@ -181,7 +184,7 @@ try{if(!sessionStorage.dsy&&!matchMedia("(prefers-reduced-motion:reduce)").match
 
 <header><div class="wrap nav">
   <a class="brand" href="#top" aria-label="DSY Barber Shop, home"><svg viewBox="72 98 94 260" aria-hidden="true"><use href="#pole"/></svg>DSY<small>Barber<br>Shop</small></a>
-  <ul><li><a href="#prices">Prices</a></li><li><a href="#shop">The shop</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Find us</a></li></ul>
+  <ul><li><a href="#prices">Prices</a></li><li><a href="#cuts">Haircuts</a></li><li><a href="#shop">The shop</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Find us</a></li></ul>
   <a class="btn g" href="tel:07742846171"><svg><use href="#i-tel"/></svg>Call</a>
 </div></header>
 
@@ -203,13 +206,20 @@ try{if(!sessionStorage.dsy&&!matchMedia("(prefers-reduced-motion:reduce)").match
   <div class="cards" id="cards"></div>
 </div></section>
 
+<section id="cuts"><div class="wrap">
+  <div class="head"><h2>Our haircuts</h2></div>
+  <div class="pics">
+    <figure><img src="img/fade.webp" loading="lazy" alt="Skin fade with longer hair on top, seen from behind"></figure>
+    <figure><img src="img/back.webp" loading="lazy" alt="Scissor cut with a clean neckline, seen from behind" style="object-position:50% 70%"></figure>
+  </div>
+</div></section>
+
 <section id="shop"><div class="wrap">
   <div class="head"><h2>Inside the shop</h2></div>
-  <div class="grid">
+  <div class="pics">
     <figure class="a"><img src="img/chairs.webp" loading="lazy" alt="Barber chairs and mirrors along the stone wall, looking towards the front door"></figure>
-    <figure class="f"><img src="img/fade.webp" loading="lazy" alt="Skin fade with longer hair on top, seen from behind"></figure>
-    <figure><img src="img/shopfront.webp" loading="lazy" alt="The DSY Barber Shop front at 280 Narborough Road"></figure>
-    <figure><img src="img/back.webp" loading="lazy" alt="Scissor cut with a clean neckline, seen from behind" style="object-position:50% 70%"></figure>
+    <figure><img src="img/row.webp" loading="lazy" alt="Mirrors and barber chairs along the stone wall"></figure>
+    <figure><img src="img/window.webp" loading="lazy" alt="Barber chair by the front window"></figure>
   </div>
 </div></section>
 
@@ -223,6 +233,7 @@ try{if(!sessionStorage.dsy&&!matchMedia("(prefers-reduced-motion:reduce)").match
   <div class="visit">
     <div class="box hb1"><h3>Opening hours</h3><table class="hrs" id="hrs"></table><p class="note" id="xmas" hidden>Hours may be different over Christmas and New Year, so call before you come.</p></div>
     <div class="map"><iframe title="Map showing DSY Barbers at 280 Narborough Road, Leicester" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=DSY+Barbers,+280+Narborough+Rd,+Leicester+LE3+2AQ&z=16&output=embed"></iframe></div>
+    <figure class="front"><img src="img/shopfront.webp" loading="lazy" alt="The DSY Barber Shop front at 280 Narborough Road"></figure>
     <a class="box call" href="tel:07742846171"><span>Call the shop</span><b>07742 846171</b></a>
 
   </div>
