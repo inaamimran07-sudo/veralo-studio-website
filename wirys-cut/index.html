@@ -113,8 +113,8 @@ legend{font-weight:700;padding:0;margin-bottom:12px}
 .hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;border-radius:12px;color:#c3c3cc}
 .hours li.today{background:var(--butter);color:var(--ink);font-weight:700}
 #xmas{margin-top:16px;color:var(--butter)}
-.place{grid-column:span 7}
-.map{display:block;width:100%;height:clamp(230px,22vw,320px);border:0;background:#dcdce2}
+.place{grid-column:span 7;display:flex;flex-direction:column}
+.map{display:block;width:100%;flex:1 0 auto;height:clamp(230px,22vw,320px);border:0;background:#dcdce2}
 .place div{padding:20px 24px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 address{font-style:normal;color:var(--dim);margin-top:4px}
 .ring{grid-column:span 7;background:var(--butter);text-decoration:none;padding:clamp(22px,2vw,30px) clamp(24px,2.4vw,36px);transition:background .2s}
@@ -226,7 +226,7 @@ footer div{padding-bottom:120px}
 <h2>Find us</h2>
 <div class="bento">
 <div class="card hours"><h3>Opening times</h3><p class="now">Open seven days</p><ul id="hours"></ul><p id="xmas" hidden>Christmas and New Year hours may be different. Ring before you set off.</p></div>
-<div class="card place"><iframe class="map" title="Map showing Wirys Cut on Upper Normacot Road, Longton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Wirys+Cut+Longton,+49+Upper+Normacot+Rd,+Stoke-on-Trent+ST3+4QF&output=embed"></iframe>
+<div class="card place"><iframe class="map" title="Map showing Wirys Cut on Upper Normacot Road, Longton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=52.9814642,-2.120876&z=17&hl=en-GB&output=embed"></iframe>
 <div><span><h3>49 Upper Normacot Road</h3><address>Longton, Stoke-on-Trent ST3 4QF</address></span><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
 <a class="card ring" href="tel:+441782938270"><h3>Call the shop</h3><strong>01782 938270</strong></a>
 </div>
