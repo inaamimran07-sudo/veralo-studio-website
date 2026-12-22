@@ -57,7 +57,7 @@ header.solid{background:var(--ink)}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,18,.82) 0,rgba(15,16,18,.5) 13%,rgba(15,16,18,.04) 23%,rgba(15,16,18,.04) 40%,rgba(15,16,18,.7) 66%,rgba(15,16,18,.95) 100%)}
 #plate{position:absolute;inset:0;display:none}
 #sign{position:absolute;left:0;top:0;width:689px;height:198px;max-width:none;transform-origin:0 0;display:none;fill:#fff}
-.play #plate,.play #sign{display:block}
+.play #plate,.play #sign{display:block}.hold #sign *{animation-play-state:paused!important}
 .play #plate{background:#0f1012}
 .hero .in{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(30px,4.6vw,60px);transition:opacity .7s,transform .9s var(--ease)}
 .play header,.play .hero .in{opacity:0}.play header{transform:translateY(-20px)}.play .hero .in{transform:translateY(36px)}
@@ -176,8 +176,8 @@ const SHOP={
     {name:"Tymon",role:"Junior stylist",img:"tymon",staff:"269247",alt:"Tymon in the shop",prices:[["Haircut","45 min",15],["Haircut and beard","1 hour",20],["Beard trim","30 min",5]]}
   ]
 };
-/* the opening plays once per visit */
-try{if(!sessionStorage.primal&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash)document.documentElement.classList.add("play");sessionStorage.primal=1}catch(e){}
+/* the opening plays each time the site is opened, but not when coming back to it */
+{const n=performance.getEntriesByType("navigation")[0];if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash&&!(n&&n.type=="back_forward"))document.documentElement.classList.add("play","hold")}
 </script>
 </head>
 <body>
@@ -306,16 +306,19 @@ document.querySelectorAll("[data-book]").forEach(a=>{a.href=SHOP.booking;a.targe
   const m=60,big=[[-m,-m],[g.W+m,-m],[g.W+m,g.H+m],[-m,g.H+m]],k=1-t;
   plate.style.clipPath="polygon("+g.B.map(at).map((p,i)=>(big[i][0]+(p[0]-big[i][0])*k).toFixed(1)+"px "+(big[i][1]+(p[1]-big[i][1])*k).toFixed(1)+"px").join()+")";
   const mix=(x,y)=>Math.round(x+(y-x)*k);plate.style.backgroundColor=`rgb(${mix(15,30)},${mix(16,31)},${mix(18,36)})`};
- layout();addEventListener("resize",()=>{layout();if(root.classList.contains("play"))end()});
- let done=0,raf;const ev=["wheel","touchmove","keydown","pointerdown"];
- function end(){if(done)return;done=1;cancelAnimationFrame(raf);layout();root.classList.remove("play");ev.forEach(e=>removeEventListener(e,end))}
+ /* phones resize the page while it loads and when the address bar moves, so the opening re-fits and carries on */
+ let done=0,raf,at=0;layout();addEventListener("resize",()=>{layout();if(root.classList.contains("play"))frame(at)});
+ const ev=["wheel","touchmove","keydown","pointerdown"];
+ function end(){if(done)return;done=1;cancelAnimationFrame(raf);layout();root.classList.remove("play","hold");ev.forEach(e=>removeEventListener(e,end))}
  if(root.classList.contains("play")){
-  frame(0);ev.forEach(e=>addEventListener(e,end,{passive:true}));
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  frame(0);
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Promise(r=>{const f=()=>{if(!document.hidden&&innerWidth){document.removeEventListener("visibilitychange",f);r()}};document.addEventListener("visibilitychange",f);f()});
+  /* wait until the page is on screen, then start; a tap or scroll skips it */
+  seen.then(()=>wait(150)).then(()=>{root.classList.remove("hold");if(scrollY>60)return end();setTimeout(()=>done||ev.forEach(e=>addEventListener(e,end,{passive:true})),450);
   Promise.all([wait(1450),Promise.race([img.decode().catch(()=>{}),wait(3500)])]).then(()=>{if(done)return;const D=1650;let t0;
-   const run=now=>{t0??=now;const x=Math.min(1,(now-t0)/D),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;frame(e);
+   const run=now=>{t0??=now;const x=Math.min(1,(now-t0)/D),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;frame(at=e);
     const o=x<.86?1:1-(x-.86)/.14;plate.style.opacity=sign.style.opacity=o;
     if(x<1)raf=requestAnimationFrame(run);else end()};
-   raf=requestAnimationFrame(run)})}}
+   raf=requestAnimationFrame(run)})})}}
 </script>
 </body></html>
