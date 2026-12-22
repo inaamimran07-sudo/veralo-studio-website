@@ -12,6 +12,10 @@
 <meta property="og:image" content="https://aa-star-barbers.onrender.com/img/shop-on-m.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Opening intro: once per visit, never for people who prefer less motion
+try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&!sessionStorage.aaIntro)document.documentElement.classList.add('playing')}catch(e){}
+</script>
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--night:#07090d;--night2:#11151c;--line:#232933;--r:clamp(18px,1.7vw,26px);--gap:clamp(12px,1.2vw,18px);--text:#eef0ec;--dim:#a4abb3;--neon:#56f53a;--gold:#e2c455;--pad:clamp(20px,5vw,80px);--head:64px}
@@ -39,34 +43,31 @@ nav a{text-decoration:none;font-size:.97rem;color:var(--dim);padding:10px 0}
 nav a:hover{color:#fff}
 header .btn{min-height:42px;padding:0 18px}
 
-/* hero */
-.hero{position:sticky;top:0;height:100svh;min-height:560px}
-.over{position:relative;z-index:1;background:var(--night);border-radius:var(--r) var(--r) 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.1)}
-footer{position:relative;z-index:1}
-.stage{position:relative;height:100%;overflow:hidden;background:var(--night)}
-.shop{position:absolute;top:var(--head);left:50%;width:max(100vw,calc((100svh - var(--head))*1.4));aspect-ratio:2422/1525;transform:translateX(-50%);will-change:transform}
-.zoom{position:absolute;inset:0;transform-origin:42.6% 60%;will-change:transform}
-.zoom img{position:absolute;inset:0;width:100%;height:100%}
-.sign-l{clip-path:inset(0 0 69% 0)}
-.room-l{clip-path:inset(31% 0 0 0)}
-.js .sign-l,.js .room-l{opacity:0}
-.js .lit-sign .sign-l{opacity:1}
-.js .boot .sign-l{animation:flick 1.5s linear both}
-.js .lit-room .room-l{opacity:1;transition:opacity .9s ease-out}
-.js .stage:not(.lit-room) .room-l{transition:opacity .35s}
+/* opening intro */
+.intro{display:none}
+.playing{overflow:hidden}
+.playing .intro{display:block;position:fixed;inset:0;z-index:50;background:var(--night);overflow:hidden;transition:opacity .55s ease-out}
+.intro .shop{position:absolute;top:0;left:50%;width:max(100vw,158.8svh);aspect-ratio:2422/1525;transform:translateX(-50%)}
+.intro .zoom{position:absolute;inset:0;transform-origin:64% 58%;transition:transform 1.5s cubic-bezier(.6,0,.85,.5)}
+.intro img{position:absolute;inset:0;width:100%;height:100%}
+.sign-l{clip-path:inset(0 0 69% 0);opacity:0}
+.room-l{clip-path:inset(31% 0 0 0);opacity:0;transition:opacity .7s ease-out}
+.s1 .sign-l{animation:flick 1.2s linear both}
+.s2 .room-l{opacity:1}
+.s3 .zoom{transform:scale(4.6)}
+.intro.s4{opacity:0}
 @keyframes flick{0%,7%{opacity:0}8%,11%{opacity:.9}12%,26%{opacity:.05}27%,30%{opacity:.7}31%,36%{opacity:.1}37%,58%{opacity:1}59%,62%{opacity:.25}63%,100%{opacity:1}}
-.shade{position:absolute;inset:0;background:linear-gradient(to top,var(--night) 6%,rgba(7,9,13,.9) 26%,rgba(7,9,13,0) 56%);pointer-events:none}
-.dark{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
-.intro{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,5.5svh,60px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-.intro h1{font-size:clamp(2rem,4.2vw,3.8rem);max-width:17em}
-.intro p{margin-top:12px;color:#d3d8d6}
-.intro .rate{margin-top:4px}.rate b{color:var(--gold);font-weight:600}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.switch{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;color:#d3d8d6;font:500 .9rem Geist,sans-serif;cursor:pointer;padding:6px}
-.switch i{width:62px;height:34px;border-radius:99px;background:var(--neon);display:block;position:relative;box-shadow:0 0 22px rgba(86,245,58,.45);transition:background .2s,box-shadow .2s}
-.switch i:after{content:"";position:absolute;top:4px;left:32px;width:26px;height:26px;border-radius:50%;background:#07090d;transition:left .2s,background .2s}
-.switch[aria-pressed=false] i{background:#39414d;box-shadow:none}
-.switch[aria-pressed=false] i:after{left:4px;background:#fff}
+.skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(7,9,13,.6);color:#fff;font:600 1rem Geist,sans-serif;cursor:pointer}
+@media(max-width:900px){.intro .shop{top:46%;width:100vw;transform:translate(-50%,-50%)}.s3 .zoom{transform:scale(7)}}
+
+/* hero */
+.hero{max-width:1500px;margin:auto;padding:calc(var(--head) + clamp(24px,3vw,44px)) var(--pad) clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:min(100svh,860px)}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.9rem)}
+.hero .where{margin-top:20px;color:var(--dim);font-size:1.15rem}
+.hero .rate{margin-top:4px;color:var(--dim)}.rate b{color:var(--gold);font-weight:600}
+.hero .now{margin:0 0 20px}
+.hero>img{width:100%;height:100%;max-height:660px;min-height:300px;object-fit:cover;object-position:30% 50%;border-radius:var(--r)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* stars */
 .stars{padding:clamp(56px,7vw,100px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:center;max-width:1500px;margin:auto}
@@ -97,7 +98,6 @@ h3{font-weight:600;letter-spacing:-.03em;line-height:1.1;font-size:clamp(1.45rem
 .light .sec{padding-block:clamp(64px,8vw,116px)}
 .light :focus-visible{outline-color:#0b0d11}
 .light .top{display:block}
-.light .top p{margin-top:14px;color:#4c515a;max-width:36em}
 .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .price{background:#fff;border-radius:var(--r);padding:clamp(24px,2vw,32px);display:flex;flex-direction:column;min-height:250px;transition:transform .25s,box-shadow .25s}
 .price:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,13,17,.1)}
@@ -114,10 +114,8 @@ h3{font-weight:600;letter-spacing:-.03em;line-height:1.1;font-size:clamp(1.45rem
 .shots figure{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--night2)}
 .shots figure:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
 .shots figure:last-child{grid-column:span 2;aspect-ratio:auto}
-.say{margin-top:clamp(30px,4vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;grid-column:1/-1}
-.say .mark{width:clamp(90px,12vw,180px)}
-.say blockquote{font-weight:500;font-size:clamp(1.35rem,2.6vw,2.3rem);line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
-.say figcaption{margin-top:14px;color:var(--dim)}
+.front{grid-column:1/-1;padding:0}
+.front img{width:100%;height:auto;aspect-ratio:2422/1130;object-fit:cover;object-position:top}
 .hours{grid-column:span 5;grid-row:span 2}
 .now{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:7px 15px 7px 12px;border-radius:99px;background:#1c222c;font-weight:500;font-size:.97rem}
 .now:before{content:"";width:9px;height:9px;border-radius:50%;background:#79818c}
@@ -149,12 +147,8 @@ footer .brand{color:var(--text)}
 
 @media(max-width:900px){
 nav{display:none}
-.shop{width:100vw;top:calc(var(--head) + 3svh)}
-.shade{background:none}
-.zoom:after{content:"";position:absolute;inset:78% 0 -2px;background:linear-gradient(transparent,var(--night))}
-.intro{top:calc(var(--head) + 3svh + 66vw);bottom:86px;flex-direction:row;align-items:flex-start;gap:14px}
-.intro h1{font-size:clamp(1.9rem,8.6vw,3rem)}
-.switch{font-size:.82rem;padding:4px 0}
+.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:26px;padding-top:calc(var(--head) + 30px)}
+.hero>img{height:auto;aspect-ratio:1/.86}
 .stars{grid-template-columns:minmax(0,1fr)}
 .stars canvas{order:-1}
 .stars{padding-block:44px}
@@ -162,20 +156,17 @@ nav{display:none}
 .shots figure:last-child{aspect-ratio:4/3}
 .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots figure:first-child{grid-area:auto/span 2;aspect-ratio:1/1.05}
-.say{grid-template-columns:minmax(0,1fr)}
 .hours,.place,.call,.soc{grid-column:1/-1;grid-row:auto}
 header .btn{display:none}
 .bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--night);border-top:1px solid var(--line)}
 .bar .btn{min-height:48px}
-.intro .acts{display:none}
+.hero .acts{display:none}
 footer{padding-bottom:100px}
 }
 @media(max-width:900px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.plist{grid-template-columns:minmax(0,1fr)}.price{min-height:0}.amt{font-size:2.7rem;margin-top:20px}}
-@media(max-width:900px) and (max-height:640px){.intro p.where{display:none}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.js .boot .sign-l{animation:none}
 *{transition-duration:.01ms!important}
 }
 </style>
@@ -186,6 +177,14 @@ html{scroll-behavior:auto}
 <symbol id="aa" viewBox="190 145 856 482"><use href="#oneA"/><use href="#oneA" x="344"/><path d="M197 460C262 496 312 503 372 504C540 506 640 379 846 379C930 379 992 408 1038 444C980 422 920 409 846 409C690 409 560 523 372 526C300 526 236 504 197 460Z"/><path d="M379 570C540 590 640 460 852 467C680 478 560 594 430 581C410 579 392 575 379 570Z"/></symbol>
 </defs></svg>
 
+<div class="intro" id="intro" aria-hidden="true">
+<div class="shop"><div class="zoom">
+<img src="img/shop-off.jpg" alt="">
+<img class="room-l" data-src alt=""><img class="sign-l" data-src alt="">
+</div></div>
+<button class="skip" id="skip" type="button" tabindex="-1">Skip</button>
+</div>
+
 <header>
 <a class="brand" href="#top" aria-label="AA Star Barbers, back to top"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg>Star Barbers</a>
 <nav aria-label="Main"><a href="#reviews">Reviews</a><a href="#services">Services</a><a href="#cuts">Cuts</a><a href="#visit">Opening times</a><a href="#follow">Follow us</a></nav>
@@ -193,25 +192,15 @@ html{scroll-behavior:auto}
 </header>
 
 <main id="top">
-<section class="hero" aria-label="AA Star Barbers">
-<div class="stage lit-sign lit-room" id="stage">
-<div class="shop"><div class="zoom" id="zoom">
-<img src="img/shop-off.jpg" alt="" width="1600" height="1007">
-<img class="room-l" src="img/shop-on.jpg" srcset="img/shop-on-m.jpg 1200w,img/shop-on.jpg 2422w" sizes="(max-width:900px) 100vw,130vw" alt="" width="2422" height="1525">
-<img class="sign-l" src="img/shop-on.jpg" srcset="img/shop-on-m.jpg 1200w,img/shop-on.jpg 2422w" sizes="(max-width:900px) 100vw,130vw" alt="The AA Star Barbers shopfront at night, with its green sign lit: hair cuts, hot towel shave, patterns" width="2422" height="1525">
-</div></div>
-<div class="shade"></div><div class="dark" id="dark"></div>
-<div class="intro" id="intro">
-<div><h1>Fades, hot towel shaves and patterns in Meir</h1>
-<p class="where">83 Weston Road, Stoke-on-Trent. Open seven days a week.</p>
+<section class="hero">
+<div><p class="now">Open seven days</p>
+<h1>Fades, hot towel shaves and patterns in Meir</h1>
+<p class="where">83 Weston Road, Stoke-on-Trent</p>
 <p class="rate"><b>4.8 stars</b> from 102 Google reviews</p>
 <div class="acts"><a class="btn lit" href="tel:+447507358586">Call the shop</a><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
-<button class="switch" id="switch" type="button" aria-pressed="true"><i></i><span>Shop lights</span></button>
-</div>
-</div>
+<img src="img/haircut.jpg" width="1151" height="848" alt="Customer with a swept-back cut, skin fade and trimmed beard, sat by the shop window">
 </section>
 
-<div class="over">
 <section class="stars" id="reviews">
 <div>
 <h2><b>96 people</b> gave AA Star all five stars</h2>
@@ -223,7 +212,7 @@ html{scroll-behavior:auto}
 </section>
 
 <section class="light" id="services"><div class="sec">
-<div class="top"><h2>Services and prices</h2><p id="pnote"></p></div>
+<div class="top"><h2>Services and prices</h2></div>
 <div class="plist" id="plist"></div>
 </div></section>
 
@@ -232,20 +221,19 @@ html{scroll-behavior:auto}
 <div class="grid shots">
 <figure><img src="img/locs.jpg" alt="Locs with shaved sides and a sharply lined beard" loading="lazy" style="object-position:50% 30%"></figure>
 <figure><img src="img/red1.jpg" alt="Short dark crop with a low fade and full beard" loading="lazy"></figure>
-<figure><img src="img/tied.jpg" alt="Long hair tied back over a high skin fade" loading="lazy"></figure>
+<figure><img src="img/fade2.jpg" alt="Low skin fade with a shaped beard" loading="lazy"></figure>
 <figure><img src="img/line.jpg" alt="Short cut with a skin fade and a razored side parting" loading="lazy"></figure>
 <figure><img src="img/red2.jpg" alt="Textured crop with a mid fade blended into the beard" loading="lazy"></figure>
 <figure><img src="img/towel.jpg" alt="Customer with a black hot towel wrapped around their face, wearing an AA Barbers cape" loading="lazy" style="object-position:55% 30%"></figure>
 <figure><img src="img/pattern.jpg" alt="Skin fade with an X pattern cut into the side" loading="lazy" style="object-position:42% 30%"></figure>
-<figure><img src="img/haircut.jpg" alt="Customer with a swept-back cut, skin fade and trimmed beard, sat by the shop window" loading="lazy" style="object-position:20% 50%"></figure>
+<figure><img src="img/tied.jpg" alt="Long hair tied back over a high skin fade" loading="lazy" style="object-position:50% 38%"></figure>
 </div>
-<figure class="box say"><svg class="mark" viewBox="0 0 856 482" aria-hidden="true"><use href="#aa"/></svg>
-<div><blockquote>“They’re amazing with my autistic son they put him at ease and the haircut was 10/10”</blockquote><figcaption>Mickie J., from a Google review</figcaption></div></figure>
 </section>
 
 <section class="sec" id="visit">
 <div class="top"><h2>Visit the shop</h2></div>
 <div class="grid">
+<div class="box front"><img src="img/shop-on.jpg" srcset="img/shop-on-m.jpg 1200w,img/shop-on.jpg 2422w" sizes="(max-width:900px) 92vw,1400px" alt="The AA Star Barbers shopfront at night with its green sign lit" loading="lazy" width="2422" height="1525"></div>
 <div class="box hours"><h3>Opening times</h3><p class="now" id="now">Open seven days</p><ul id="hours"></ul><p class="xmas" id="xmas" hidden>Christmas and New Year hours may be different. Ring before you set off.</p></div>
 <div class="box place"><iframe class="map" title="Map showing AA Star Barbers on Weston Road, Meir" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=AA+Star+Barbers,+83+Weston+Rd,+Stoke-on-Trent+ST3+6AJ&output=embed"></iframe>
 <div><span><h3>83 Weston Road</h3><address>Meir, Stoke-on-Trent ST3 6AJ</address></span><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
@@ -259,9 +247,8 @@ html{scroll-behavior:auto}
 <a class="box soc" href="https://www.facebook.com/people/Aa-star-barbers/100076250078176/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.500V21M6.500 12H16"/></svg></i><span><h3>Facebook</h3><p>Aa star barbers</p></span></a>
 <a class="box soc" href="https://www.tiktok.com/@aastarbarbers" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 3v12.500a4 4 0 1 1-4-4M13.500 3c.3 3 2.500 5 5.500 5.200"/></svg></i><span><h3>TikTok</h3><p>@aastarbarbers</p></span></a>
 </div></section>
-</div>
 </main>
-<footer><a class="brand" href="#top" aria-label="AA Star Barbers, back to top"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg>Star Barbers</a><span>83 Weston Road, Meir, Stoke-on-Trent ST3 6AJ</span><span>Website preview by Veralo Studio</span></footer>
+<footer><a class="brand" href="#top" aria-label="AA Star Barbers, back to top"><svg class="mark" viewBox="0 0 856 482"><use href="#aa"/></svg>Star Barbers</a><span>83 Weston Road, Meir, Stoke-on-Trent ST3 6AJ</span></footer>
 <div class="bar"><a class="btn lit" href="tel:+447507358586">Call</a><a class="btn line" data-dir href="#visit">Directions</a></div>
 
 <script>
@@ -281,6 +268,7 @@ const SHOP={
   ],
   // Word for word from Google
   reviews:[
+    ['They’re amazing with my autistic son they put him at ease and the haircut was 10/10','Mickie J.'],
     ['Absolute brilliant service from dyar always sorts me out after a long week at work. Amazing barber would definitely recommend.','Haleem H.'],
     ['Been coming here for years and they never disappoint! The barbers are consistent and professional. Mahmood always makes sure I leave looking sharp. Great atmosphere and top service every time. Highly recommend!','Ahsan A.'],
     ['Best customer service when coming to this barber shop. Staff are always very respectful, clean and tidy shop and best haircuts all the time!','Samir H.'],
@@ -296,37 +284,28 @@ document.querySelectorAll('[data-dir]').forEach(a=>{a.href=SHOP.directions;a.tar
 
 /* prices */
 $('#plist').innerHTML=SHOP.services.map(([n,d,p],i)=>`<article class="price${i?'':' first'}"><h3>${n}</h3><p>${d}</p><div class="amt"><span>£${p||'<i role="img" aria-label="price to be added"></i>'}</span><a href="tel:+447507358586" aria-label="Call about ${n.toLowerCase()}">Call</a></div></article>`).join('');
-$('#pnote').textContent=SHOP.services.every(x=>x[2])?'Call the shop to ask about any of these.':'Customers on Google say they spend £10 to £20 a visit. The shop’s own prices go in the boxes below.';
 
 /* hours */
 (()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'});
 const mins=t=>{const[h,m]=t.split(':');return h*60+ +m},say=t=>{let[h,m]=t.split(':');const p=h<12?'am':'pm';h=h%12||12;return h+(m=='00'?'':':'+m)+p};
 function draw(){const p=Object.fromEntries(f.formatToParts(new Date()).map(x=>[x.type,x.value]));
-const i=SHOP.hours.findIndex(d=>d[0]==p.weekday),t=p.hour*60+ +p.minute,d=SHOP.hours[i],n=SHOP.hours[(i+1)%7],el=$('#now');
+const i=SHOP.hours.findIndex(d=>d[0]==p.weekday),t=p.hour*60+ +p.minute,d=SHOP.hours[i],n=SHOP.hours[(i+1)%7];
 const xm=(p.month==12&&p.day>=24)||(p.month==1&&p.day==1);
 const open=t>=mins(d[1])&&t<mins(d[2]);
 $('#hours').innerHTML=SHOP.hours.map((h,k)=>`<li${k==i?' class="today"':''}><span>${h[0]}</span><span>${say(h[1])} to ${say(h[2])}</span></li>`).join('');
-el.className='now'+(open&&!xm?' open':'');
-el.textContent=xm?'Holiday hours, please ring first':open?'Open now until '+say(d[2]):t<mins(d[1])?'Closed now, opens today at '+say(d[1]):'Closed now, opens tomorrow at '+say(n[1]);
+const msg=xm?'Holiday hours, please ring first':open?'Open now until '+say(d[2]):t<mins(d[1])?'Closed now, opens today at '+say(d[1]):'Closed now, opens tomorrow at '+say(n[1]);
+document.querySelectorAll('.now').forEach(el=>{el.className='now'+(open&&!xm?' open':'');el.textContent=msg});
 $('#xmas').hidden=!((p.month==12&&p.day>=20)||(p.month==1&&p.day<=2))}
 draw();setInterval(draw,60000)})();
 
-/* shop lights */
-const stage=$('#stage'),sw=$('#switch');let timers=[];
-function lights(on,first){timers.forEach(clearTimeout);timers=[];sw.setAttribute('aria-pressed',on);stage.classList.remove('boot');
-if(!on){stage.classList.remove('lit-sign','lit-room');return}
-void stage.offsetWidth;stage.classList.add('lit-sign','boot');timers.push(setTimeout(()=>stage.classList.add('lit-room'),calm?0:first?1150:900))}
-stage.classList.remove('lit-sign','lit-room');
-const go=()=>setTimeout(()=>lights(true,true),calm?0:350);
-const big=stage.querySelector('.sign-l');big.complete?go():(big.onload=go,big.onerror=go);
-sw.onclick=()=>lights(sw.getAttribute('aria-pressed')!='true');
-
-/* walk through the door */
-const zoom=$('#zoom'),dark=$('#dark'),intro=$('#intro'),hero=$('.hero');
-zoom.style.transformOrigin='64% 60%';
-if(!calm){let q=0;const f=()=>{q=0;const r=Math.min(1,Math.max(0,scrollY/hero.offsetHeight));
-zoom.style.transform=`scale(${1+r*1.9})`;dark.style.opacity=Math.max(0,(r-.45)/.55)*.8;intro.style.opacity=Math.max(0,1-r*3);intro.style.visibility=r>.34?'hidden':'visible'};
-addEventListener('scroll',()=>{q||(q=requestAnimationFrame(f))},{passive:true});f()}
+/* opening intro */
+if(root.classList.contains('playing')){const box=$('#intro'),T=[],src=innerWidth>900?'img/shop-on.jpg':'img/shop-on-m.jpg';let done=false;
+const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);box.classList.add('s4');setTimeout(()=>root.classList.remove('playing'),550);try{sessionStorage.aaIntro=1}catch(e){}};
+const at=(ms,f)=>T.push(setTimeout(f,ms)),step=c=>()=>box.classList.add(c);
+let started=false;const start=()=>{if(started||done)return;started=true;at(250,step('s1'));at(1150,step('s2'));at(2100,step('s3'));at(3150,end)};
+const im=[...box.querySelectorAll('[data-src]')];im.forEach(i=>i.src=src);
+Promise.all(im.map(i=>i.decode())).then(start,end);at(6500,end);setTimeout(()=>{if(!started)end()},3500);
+$('#skip').onclick=end;addEventListener('keydown',e=>{if(e.key=='Escape'||e.key=='Tab')end()})}
 
 /* reviews and stars */
 (()=>{const R=SHOP.reviews,box=$('#quote');let cur=0,auto=!calm,seen=false;
@@ -337,7 +316,7 @@ const parts=[[paths[0],0],[paths[1],0],[paths[0],344],[paths[1],344],[paths[2],0
 const D=parts.map(([el])=>new Path2D(el.getAttribute('d')));const P=[];let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const V=paths[0].getAttribute('d').match(/-?\d+ -?\d+/g).map(v=>{const[x,y]=v.split(' ');return{x:+x,y:+y}});
 parts.forEach(([el,dx],g)=>{const L=el.getTotalLength();for(let i=0;i<N[g];i++){const p=N[g]==V.length?V[i]:el.getPointAtLength(L*i/N[g]);P.push({x:(p.x+dx-618)/900,y:(p.y-386)/900,g,i,sx:(rnd()-.5)*1.12,sy:(rnd()-.5)*.72,z:rnd(),r:-1})}});
-const at=[0,33,24,67,75,58,16];at.slice(0,R.length).forEach((k,i)=>P[k].r=i);
+const at=[0,33,24,67,75,58,16,90];at.slice(0,R.length).forEach((k,i)=>P[k].r=i);
 let W,H,S,dpr,k=0,vis=false,raf=0,last=0;
 function size(){dpr=Math.min(2,devicePixelRatio||1);const b=cv.getBoundingClientRect();W=b.width;H=b.height;S=W*.98;cv.width=W*dpr;cv.height=H*dpr;paint(performance.now())}
 function star(x,y,r,a){cx.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.45:r,t=-Math.PI/2+i*Math.PI/5+a;cx[i?'lineTo':'moveTo'](x+Math.cos(t)*q,y+Math.sin(t)*q)}cx.closePath();cx.fill()}
