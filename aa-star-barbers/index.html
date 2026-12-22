@@ -91,18 +91,29 @@ footer{position:relative;z-index:1}
 .box{background:var(--night2);border-radius:var(--r);padding:clamp(22px,2.4vw,36px);position:relative;overflow:hidden}
 h3{font-weight:600;letter-spacing:-.03em;line-height:1.1;font-size:clamp(1.45rem,2vw,1.9rem)}
 .box p{color:var(--dim)}
-.pic{padding:0;grid-column:span 4;aspect-ratio:4/5}
-.pic img,.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.pic:hover img,.shots figure:hover img{transform:scale(1.04)}
-.pic div{position:absolute;inset:auto 0 0;padding:110px clamp(20px,2vw,30px) clamp(20px,2vw,28px);background:linear-gradient(transparent,rgba(7,9,13,.92) 62%)}
-.pic p{margin-top:8px;color:#d5d9d7}
-.price{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:center}
-.price strong{display:block;font-weight:600;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1;letter-spacing:-.055em;margin:12px 0;color:var(--neon);white-space:nowrap}
-.slot{border-radius:calc(var(--r)*.7);background:#1a202a;padding:clamp(20px,2vw,30px)}
-.slot dl{display:grid;grid-template-columns:1fr auto;gap:12px 20px}.slot dd{font-weight:600}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shots figure:hover img{transform:scale(1.04)}
+.light{background:#e5e7eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260' viewBox='0 0 300 260'%3E%3Cg fill='none' stroke='white' stroke-opacity='.6' stroke-width='5'%3E%3Cpath transform='translate(52 24) scale(.5)' d='M52 2L76 72 167 69 104 124 130 199 84 120 104 99 73 96 60 67 48 97 19 104 38 119 12 201 18 128 -50 89 34 81Z'/%3E%3Cpath transform='translate(202 154) scale(.5)' d='M52 2L76 72 167 69 104 124 130 199 84 120 104 99 73 96 60 67 48 97 19 104 38 119 12 201 18 128 -50 89 34 81Z'/%3E%3C/g%3E%3C/svg%3E") center top/300px 260px;color:#0b0d11}
+.light .sec{padding-block:clamp(64px,8vw,116px)}
+.light :focus-visible{outline-color:#0b0d11}
+.light .top{display:block}
+.light .top p{margin-top:14px;color:#4c515a;max-width:36em}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.price{background:#fff;border-radius:var(--r);padding:clamp(24px,2vw,32px);display:flex;flex-direction:column;min-height:250px;transition:transform .25s,box-shadow .25s}
+.price:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,13,17,.1)}
+.price p{margin-top:9px;color:#555b65;flex:1}
+.amt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:24px;font-weight:700;font-size:3.1rem;line-height:1;letter-spacing:-.05em}
+.amt span{display:flex;align-items:center;gap:8px}
+.amt span i{width:74px;height:46px;border-radius:12px;border:2px dashed #b4bac4}
+.amt a{font-size:1rem;letter-spacing:0;font-weight:600;line-height:1.5;padding:9px 0;text-underline-offset:6px;text-decoration-thickness:2px}
+.price.first{background:var(--night);color:#fff}
+.price.first p{color:var(--dim)}
+.price.first .amt span{color:var(--neon)}
+.price.first .amt i{border-color:#4e8c43}
 .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
 .shots figure{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--night2)}
 .shots figure:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
+.shots figure:last-child{grid-column:span 2;aspect-ratio:auto}
 .say{margin-top:clamp(30px,4vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;grid-column:1/-1}
 .say .mark{width:clamp(90px,12vw,180px)}
 .say blockquote{font-weight:500;font-size:clamp(1.35rem,2.6vw,2.3rem);line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
@@ -148,8 +159,7 @@ nav{display:none}
 .stars canvas{order:-1}
 .stars{padding-block:44px}
 .top{flex-direction:column;align-items:flex-start}
-.pic{grid-column:1/-1;aspect-ratio:1/1}
-.price{grid-template-columns:minmax(0,1fr)}
+.shots figure:last-child{aspect-ratio:4/3}
 .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots figure:first-child{grid-area:auto/span 2;aspect-ratio:1/1.05}
 .say{grid-template-columns:minmax(0,1fr)}
@@ -160,6 +170,8 @@ header .btn{display:none}
 .intro .acts{display:none}
 footer{padding-bottom:100px}
 }
+@media(max-width:900px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plist{grid-template-columns:minmax(0,1fr)}.price{min-height:0}.amt{font-size:2.7rem;margin-top:20px}}
 @media(max-width:900px) and (max-height:640px){.intro p.where{display:none}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -210,13 +222,9 @@ html{scroll-behavior:auto}
 <canvas id="sky" role="img" aria-label="96 gold stars forming the AA Star Barbers logo"></canvas>
 </section>
 
-<section class="sec" id="services">
-<div class="top"><h2>Services and prices</h2></div>
-<div class="grid">
-<article class="box pic"><img src="img/haircut.jpg" alt="Customer with a swept-back cut, skin fade and trimmed beard, sat by the shop window" loading="lazy" style="object-position:12% 50%"><div><h3>Hair cuts</h3><p>Skin fades, tapers and crops, with the beard tidied to match.</p></div></article>
-<article class="box pic"><img src="img/towel.jpg" alt="Customer with a black hot towel wrapped around their face, wearing an AA Barbers cape" loading="lazy" style="object-position:55% 30%"><div><h3>Hot towel shave</h3><p>Lie back with a hot towel on before the shave.</p></div></article>
-<article class="box pic"><img src="img/pattern.jpg" alt="Skin fade with an X pattern cut into the side" loading="lazy" style="object-position:42% 30%"><div><h3>Patterns</h3><p>Lines and shapes cut into the fade.</p></div></article>
-<article class="box price"><div><h3>Prices</h3><strong>£10 to £20</strong><p>What customers told Google they usually spend on a visit.</p></div><div class="slot" id="slot"></div></article>
+<section class="light" id="services"><div class="sec">
+<div class="top"><h2>Services and prices</h2><p id="pnote"></p></div>
+<div class="plist" id="plist"></div>
 </div></section>
 
 <section class="sec" id="cuts">
@@ -227,6 +235,9 @@ html{scroll-behavior:auto}
 <figure><img src="img/tied.jpg" alt="Long hair tied back over a high skin fade" loading="lazy"></figure>
 <figure><img src="img/line.jpg" alt="Short cut with a skin fade and a razored side parting" loading="lazy"></figure>
 <figure><img src="img/red2.jpg" alt="Textured crop with a mid fade blended into the beard" loading="lazy"></figure>
+<figure><img src="img/towel.jpg" alt="Customer with a black hot towel wrapped around their face, wearing an AA Barbers cape" loading="lazy" style="object-position:55% 30%"></figure>
+<figure><img src="img/pattern.jpg" alt="Skin fade with an X pattern cut into the side" loading="lazy" style="object-position:42% 30%"></figure>
+<figure><img src="img/haircut.jpg" alt="Customer with a swept-back cut, skin fade and trimmed beard, sat by the shop window" loading="lazy" style="object-position:20% 50%"></figure>
 </div>
 <figure class="box say"><svg class="mark" viewBox="0 0 856 482" aria-hidden="true"><use href="#aa"/></svg>
 <div><blockquote>“They’re amazing with my autistic son they put him at ease and the haircut was 10/10”</blockquote><figcaption>Mickie J., from a Google review</figcaption></div></figure>
@@ -259,8 +270,15 @@ const SHOP={
   directions:'https://www.google.com/maps/dir/?api=1&destination=AA+Star+Barbers,+83+Weston+Rd,+Stoke-on-Trent+ST3+6AJ',
   // Monday first, 24-hour times
   hours:[['Monday','9:00','18:30'],['Tuesday','9:00','18:30'],['Wednesday','9:00','18:30'],['Thursday','9:00','18:30'],['Friday','9:00','19:00'],['Saturday','9:00','19:00'],['Sunday','10:00','17:00']],
-  // Add lines like ['Skin fade','£15'] and the price list appears
-  prices:[],
+  // Put the price in the last quotes, e.g. '15', and it shows as £15
+  services:[
+    ['Haircut and beard','Your cut and your beard done together in one visit.',''],
+    ['Skin fade','Faded down to the skin and blended into the top.',''],
+    ['Haircut','Crops, tapers and longer styles.',''],
+    ['Beard trim','Shaped, lined and tidied.',''],
+    ['Hot towel shave','Lie back with a hot towel on before the shave.',''],
+    ['Patterns','Lines and shapes cut into the fade.','']
+  ],
   // Word for word from Google
   reviews:[
     ['Absolute brilliant service from dyar always sorts me out after a long week at work. Amazing barber would definitely recommend.','Haleem H.'],
@@ -277,8 +295,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-dir]').forEach(a=>{a.href=SHOP.directions;a.target='_blank';a.rel='noopener'});
 
 /* prices */
-if(SHOP.prices.length){const dl=document.createElement('dl');SHOP.prices.forEach(([n,p])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=n;b.textContent=p;dl.append(a,b)});$('#slot').append(dl)}
-else $('#slot').innerHTML='<p>Your full price list goes here.</p>';
+$('#plist').innerHTML=SHOP.services.map(([n,d,p],i)=>`<article class="price${i?'':' first'}"><h3>${n}</h3><p>${d}</p><div class="amt"><span>£${p||'<i role="img" aria-label="price to be added"></i>'}</span><a href="tel:+447507358586" aria-label="Call about ${n.toLowerCase()}">Call</a></div></article>`).join('');
+$('#pnote').textContent=SHOP.services.every(x=>x[2])?'Call the shop to ask about any of these.':'Customers on Google say they spend £10 to £20 a visit. The shop’s own prices go in the boxes below.';
 
 /* hours */
 (()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'});
