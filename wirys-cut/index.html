@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wirys Cut Longton | Barber shop in Stoke-on-Trent</title>
+<meta name="description" content="Wirys Cut, 49 Upper Normacot Road, Longton, Stoke-on-Trent. Skin fades, beard shaping, hot towel shaves and patterns, open seven days a week. Rated 4.6 from 41 Google reviews.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f3036">
+<meta property="og:title" content="Wirys Cut Longton">
+<meta property="og:description" content="Skin fades, beards and hot towel shaves on Upper Normacot Road. Open seven days a week.">
+<meta property="og:image" content="https://wirys-cut.onrender.com/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Opening intro: once per visit, never for people who prefer less motion
+try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&!sessionStorage.wcIntro)document.documentElement.classList.add('playing')}catch(e){}
+</script>
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#18181c;--sign:#2f3036;--butter:#f6ec95;--wood:#c08a2e;--mist:#ebebef;--dim:#5a5a64;--r:22px;--gap:14px;--pad:clamp(20px,4.6vw,76px);--head:70px;--max:1440px;
+--cape:repeating-linear-gradient(96deg,var(--ink) 0 11px,#fff 11.5px 22px,var(--ink) 22.5px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 1.0625rem/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.4vw,3.7rem)}
+h3{font-size:1.35rem;letter-spacing:-.015em;line-height:1.15}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#3a3a42}
+.btn.butter{background:var(--butter);color:var(--ink)}.btn.butter:hover{background:#fff8bb}
+.btn.line{box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.sec{max-width:var(--max);margin:auto;padding:clamp(56px,6.5vw,100px) var(--pad)}
+.sub{color:var(--dim);margin-top:14px;max-width:36em}
+
+/* the header is the shop's own sign: grey board, yellow letters */
+header{position:sticky;top:0;z-index:20;height:var(--head);background:var(--sign);color:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--pad)}
+.logo{display:block;margin-right:auto}
+.logo svg{display:block;width:176px;height:auto;overflow:visible}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-weight:600;padding:10px 0;color:#dcdce2}nav a:hover{color:var(--butter)}
+header .btn{min-height:44px;padding:0 20px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:min(calc(100svh - var(--head)),880px);min-height:600px;background:var(--butter)}
+.hero>div{padding:40px clamp(28px,4vw,70px) 40px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(2.7rem,5.3vw,5.3rem);font-weight:800;line-height:.96;letter-spacing:-.035em;margin:22px 0 24px}
+.hero p{font-size:1.15rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 6%}
+.now{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:99px;background:rgba(24,24,28,.09);font-weight:600;font-size:1rem!important}
+.now:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8a8468}
+.now.open:before{background:#1c8a45}
+
+/* prices */
+.prices{background:var(--mist)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);gap:clamp(18px,2vw,30px);align-items:start;margin-top:clamp(26px,3vw,44px)}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:12px}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.opt{position:relative;display:flex;background:#fff;border-radius:var(--r);cursor:pointer;transition:background .2s,color .2s,transform .2s;overflow:hidden}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt:has(:focus-visible){outline:3px solid var(--wood);outline-offset:3px}
+.opt:hover{transform:translateY(-3px)}
+.cuts .opt{flex-direction:column;justify-content:space-between;min-height:196px;padding:22px}
+.opt b{font-family:Gabarito,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:3.3rem;line-height:.9}
+.cuts .opt:after{content:"";position:absolute;right:22px;bottom:24px;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9c9d1}
+.opt:has(:checked){background:var(--ink);color:#fff}
+.opt:has(:checked) b{color:var(--butter)}
+.cuts .opt:has(:checked):after{box-shadow:none;background:var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%2318181c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 15.500l4.200 4.200L21.500 11'/%3E%3C/svg%3E")}
+.extras{margin-top:26px}
+.extras div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.extras .opt{grid-column:span 2}.extras .opt:nth-last-child(-n+2){grid-column:span 3}
+.extras .opt{align-items:center;justify-content:space-between;gap:10px;padding:15px 20px;border-radius:16px;font-weight:600}
+.extras b{font-size:1.45rem;line-height:1;letter-spacing:-.02em}
+.bill{position:sticky;top:calc(var(--head) + 18px);background:var(--butter);border-radius:var(--r);overflow:hidden}
+.bill:before{content:"";display:block;height:20px;background:var(--cape)}
+.bill>div{padding:24px 26px 26px}
+.bill ul{list-style:none;padding:0;margin:16px 0 0;min-height:4.8em}
+.bill li{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.bill .tot{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 20px;font-weight:700}
+.tot output{font:800 4.4rem/.8 Gabarito,sans-serif;letter-spacing:-.045em}
+.bill .btn{width:100%}
+.more{margin-top:24px;color:var(--dim)}
+
+/* cuts */
+.work{background:var(--ink);color:#fff}
+.row{display:flex;gap:12px;height:clamp(420px,42vw,600px);margin-top:clamp(26px,3vw,42px)}
+.row figure{flex:1;min-width:0;border-radius:var(--r);overflow:hidden;transition:flex .55s cubic-bezier(.2,.75,.2,1)}
+.row img{width:100%;height:100%;object-fit:cover}
+.row figure.on{flex:2.1}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.score{grid-column:span 4;grid-row:span 2;background:var(--butter);border-radius:var(--r);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.score strong{font:800 clamp(6rem,11vw,9.6rem)/.76 Gabarito,sans-serif;letter-spacing:-.065em}
+.score p{margin-top:22px;font-weight:600}
+.score h2{font-size:clamp(2rem,3.1vw,2.8rem)}
+.revs blockquote{grid-column:span 4;background:var(--mist);border-radius:var(--r);padding:clamp(22px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;font-size:1.12rem}
+.revs .long{grid-column:span 8;font-size:clamp(1.25rem,1.9vw,1.65rem);line-height:1.4;font-weight:500}
+.revs cite{font-style:normal;font-size:1rem;font-weight:600;color:var(--dim)}
+
+/* visit */
+.visit{background:var(--mist)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(26px,3vw,42px)}
+.card{border-radius:var(--r);overflow:hidden;background:#fff}
+.hours{grid-column:span 5;grid-row:span 2;background:var(--ink);color:#fff;padding:clamp(24px,2.4vw,36px)}
+.hours .now{background:#2d2d34;margin-top:16px}.hours .now.open:before{background:#5ee08a}
+.hours ul{list-style:none;padding:0;margin:20px -14px 0;font-variant-numeric:tabular-nums}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;border-radius:12px;color:#c3c3cc}
+.hours li.today{background:var(--butter);color:var(--ink);font-weight:700}
+#xmas{margin-top:16px;color:var(--butter)}
+.place{grid-column:span 7}
+.map{display:block;width:100%;height:clamp(230px,22vw,320px);border:0;background:#dcdce2}
+.place div{padding:20px 24px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+address{font-style:normal;color:var(--dim);margin-top:4px}
+.ring{grid-column:span 7;background:var(--butter);text-decoration:none;padding:clamp(22px,2vw,30px) clamp(24px,2.4vw,36px);transition:background .2s}
+.ring:hover{background:#fff6ae}
+.ring strong{display:block;font:800 clamp(2.5rem,5.6vw,5rem)/1.05 Gabarito,sans-serif;letter-spacing:-.035em;white-space:nowrap;margin-top:4px}
+footer{background:var(--sign);color:#d5d5dc}
+footer:before{content:"";display:block;height:26px;background:var(--cape)}
+footer div{max-width:var(--max);margin:auto;padding:44px var(--pad) 50px;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
+footer svg{width:min(340px,70vw);height:auto;overflow:visible}
+.bar{display:none}
+
+/* opening intro */
+.intro{display:none}
+.playing{overflow:hidden}
+.playing .intro{display:block;position:fixed;inset:0;z-index:50}
+.intro i{position:absolute;inset:0;background:var(--ink);transition:opacity .75s}
+.intro img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 64%;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}
+.intro.lift img{transform:none}
+.intro.go img{transition:all .95s cubic-bezier(.65,0,.15,1);transform:none}
+.intro.go i,.intro.go .skip{opacity:0}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:48px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 1rem Figtree,sans-serif;cursor:pointer;transition:opacity .3s}
+.playing #heroimg{visibility:hidden}
+
+@media(max-width:1080px){.pick{grid-template-columns:minmax(0,1fr)}.bill{position:static}.bill ul{min-height:0}}
+@media(max-width:900px){
+:root{--head:62px;--gap:10px;--r:20px}
+nav,header .btn{display:none}
+.logo svg{width:158px}
+.hero{display:flex;flex-direction:column;height:auto;min-height:0}
+.hero img{height:46svh;order:-1;object-position:50% 5%}
+.hero>div{padding:26px var(--pad) 36px}
+.hero h1{margin:18px 0 16px}
+.hero .acts{display:none}
+.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cuts .opt{min-height:154px;padding:17px}
+.cuts .opt:after{right:15px;bottom:17px;width:26px;height:26px}
+.opt b{font-size:2.6rem}
+.extras div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.extras .opt,.extras .opt:nth-last-child(-n+2){grid-column:auto}.extras .opt:last-child{grid-column:1/-1!important}
+.extras .opt{padding:13px 15px;line-height:1.2}
+.row,.revs .side{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.row{height:auto}
+.row figure,.row figure.on{flex:0 0 74vw;max-width:360px;aspect-ratio:3/4;scroll-snap-align:start}
+.revs{display:block}
+.score{gap:30px;margin-bottom:10px}
+.score strong{font-size:7rem}
+.quotes{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);gap:10px}
+.revs blockquote,.revs .long{flex:0 0 min(80vw,360px);scroll-snap-align:start;font-size:1.1rem;font-weight:400;line-height:1.5}
+.hours,.place,.ring{grid-column:1/-1;grid-row:auto}
+.bar{position:fixed;inset:auto 0 0;z-index:19;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--sign)}
+.bar .btn{min-height:50px}.bar .line{color:#fff;box-shadow:inset 0 0 0 2px #85858f}
+footer div{padding-bottom:120px}
+}
+.quotes{display:contents}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wc" fill-rule="evenodd" d="M1343 463C1297 458 1270 419 1276 370C1280 335 1303 333 1344 366C1366 384 1381 385 1393 371C1403 360 1400 351 1380 333C1325 283 1292 234 1289 197C1285 150 1292 117 1308 100C1342 67 1399 58 1452 77C1469 84 1476 98 1472 121C1467 147 1450 154 1409 150C1348 142 1340 182 1392 230C1398 236 1409 245 1415 252C1421 258 1431 266 1436 271C1517 348 1455 476 1343 463ZM872 462C843 452 824 421 812 360C800 300 802 282 822 259C843 237 848 222 848 190C849 173 848 167 843 158C830 133 798 133 791 158C789 166 785 197 784 215C783 237 782 246 778 267C775 290 774 309 774 372C773 443 773 444 752 454C707 475 686 447 694 372C695 362 697 345 697 334C698 323 700 306 701 296C702 287 703 271 704 262C706 236 708 215 711 200C717 164 715 147 703 135C685 115 689 81 711 71C731 62 809 54 834 59C887 68 926 114 926 166C926 202 920 220 893 272C877 300 876 311 886 342C893 361 896 368 906 383C921 403 924 412 922 424C917 449 892 468 872 462ZM1068 459C1044 453 1036 425 1044 364C1047 342 1046 338 1038 320C1032 307 1026 286 1019 250C1009 202 1000 173 989 156C968 126 990 68 1024 64C1041 61 1050 72 1065 112C1069 122 1084 187 1086 202C1090 238 1110 232 1128 189C1144 152 1147 143 1149 137C1152 126 1156 110 1159 95C1170 39 1228 43 1231 99C1232 134 1221 164 1193 201C1184 212 1175 226 1150 267C1124 309 1125 307 1123 336C1122 346 1121 361 1120 368C1119 376 1118 394 1118 408C1117 437 1117 438 1109 446C1099 455 1080 462 1068 459ZM1848 455C1801 444 1771 410 1762 356C1752 292 1755 215 1770 176C1779 153 1783 142 1786 135C1834 40 1968 46 1968 144C1968 175 1961 195 1947 202C1925 213 1912 206 1910 178C1906 141 1878 125 1855 148C1828 177 1819 292 1841 337C1856 368 1880 376 1916 360C1944 347 1956 353 1955 380C1955 421 1893 464 1848 455ZM496 453C473 451 465 442 466 421C467 411 470 404 478 396C497 379 498 377 501 346C505 310 507 290 510 259C512 241 514 217 515 208C516 198 517 186 518 182C518 177 519 167 520 160C522 141 520 136 510 125C485 96 500 63 540 61C556 60 594 56 602 55C640 49 648 82 615 117C599 134 599 136 597 176C596 188 595 205 594 214C594 223 593 240 592 252C591 273 587 325 583 354C581 374 584 380 595 383C612 387 617 394 616 409C614 429 597 447 574 450C558 453 513 455 496 453ZM2088 447C2073 443 2053 422 2047 404C2043 392 2042 324 2044 261C2048 165 2046 151 2035 137C2026 127 2024 123 2025 112C2025 85 2032 77 2063 72C2095 67 2102 68 2113 79C2122 90 2123 99 2120 157C2118 183 2117 198 2113 279C2111 322 2112 329 2122 344C2133 360 2150 358 2168 340C2183 324 2186 311 2187 244C2191 70 2189 78 2226 72C2256 68 2266 80 2262 114C2261 122 2259 131 2259 135C2258 139 2258 146 2258 152C2258 159 2257 170 2256 179C2255 191 2255 208 2255 253C2255 340 2256 359 2264 388C2274 422 2255 445 2224 439C2213 437 2209 434 2192 415C2182 405 2176 406 2161 419C2135 444 2112 452 2088 447ZM288 444C273 440 269 433 264 409C256 372 243 354 231 364C227 367 225 371 217 393C202 437 198 441 163 443C127 445 119 436 116 388C114 370 109 312 108 299C107 292 106 278 105 268C100 177 94 150 74 132C36 97 63 47 120 49C154 50 165 72 170 147C170 160 172 182 173 194C174 206 175 225 176 236C178 280 181 288 191 288C202 288 214 263 222 222C224 215 227 201 229 190C236 161 236 144 229 121C220 88 227 67 251 54C274 43 293 57 301 92C306 113 307 116 308 142C309 155 311 175 313 186C315 201 316 213 317 229C320 296 338 276 362 182C370 148 375 117 375 89C375 62 384 49 407 42C438 34 450 76 434 140C432 148 428 163 426 172C421 198 403 263 389 304C386 314 381 330 378 340C374 349 369 364 366 372C363 379 358 392 356 400C345 430 338 438 321 443C314 444 293 445 288 444ZM2413 438C2405 435 2399 429 2396 420C2389 400 2387 372 2390 342C2391 330 2392 319 2394 254C2395 236 2395 229 2397 222C2400 211 2401 175 2399 163C2397 146 2389 140 2372 140C2340 140 2327 128 2327 100C2326 78 2334 72 2366 70C2374 69 2387 68 2393 67C2401 66 2408 66 2418 67C2431 67 2434 67 2447 65C2455 63 2466 62 2472 61C2477 60 2488 58 2497 56C2534 48 2545 55 2547 88C2548 116 2539 126 2502 140C2464 153 2459 166 2459 243C2459 262 2458 282 2458 293C2457 306 2456 327 2456 360C2456 411 2456 415 2451 423C2445 434 2425 442 2413 438Z"/></defs></svg>
+
+<div class="intro" id="intro" aria-hidden="true"><i></i><img alt=""><canvas></canvas><button class="skip" id="skip" type="button" tabindex="-1">Skip</button></div>
+
+<header>
+<a class="logo" href="#top" aria-label="Wirys Cut, back to top"><svg viewBox="50 38 2505 430"><use href="#wc" fill="#f6ec95"/></svg></a>
+<nav aria-label="Main"><a href="#prices">Prices</a><a href="#cuts">Cuts</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
+<a class="btn butter" href="tel:+441782938270">Call 01782 938270</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<div><p class="now">Open seven days</p>
+<h1>Skin fades, beards and hot towel shaves in Longton</h1>
+<p>49 Upper Normacot Road, Stoke-on-Trent</p>
+<p><b>4.6 stars</b> from 41 Google reviews</p>
+<div class="acts"><a class="btn dark" href="tel:+441782938270">Call the shop</a><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
+<img id="heroimg" src="img/shop.jpg" srcset="img/shop-m.jpg 1000w,img/shop.jpg 1900w" sizes="(max-width:900px) 100vw,50vw" width="1900" height="2815" alt="Wirys Cut on Upper Normacot Road, with its yellow sign, wooden window frames and a row of barber chairs draped in striped capes inside">
+</section>
+
+<section class="prices" id="prices"><div class="sec">
+<h2>Pick your cut, see your price</h2>
+<form class="pick" id="pick">
+<div><fieldset><legend>Your cut</legend><div class="cuts" id="main"></div></fieldset>
+<fieldset class="extras"><legend>Add something extra</legend><div id="extra"></div></fieldset>
+<p class="more">We also do wet shaves, hot towel shaves and patterns. Ring the shop for the price.</p></div>
+<aside class="bill"><div><h3>Your visit</h3><ul id="lines"></ul><p class="tot"><span>Total</span><output id="total" aria-live="polite"></output></p><a class="btn dark" href="tel:+441782938270">Call 01782 938270</a></div></aside>
+</form>
+</div></section>
+
+<section class="work" id="cuts"><div class="sec">
+<h2>Fresh from the chair</h2>
+<div class="row" id="row">
+<figure class="on"><img src="img/curly.jpg" loading="lazy" alt="Curly top with a low taper fade and trimmed beard, customer in a black and white striped cape" style="object-position:38% 40%"></figure>
+<figure><img src="img/flow.jpg" loading="lazy" alt="Longer swept back hair with a taper and a razored line at the temple" style="object-position:52% 50%"></figure>
+<figure><img src="img/quiff.jpg" loading="lazy" alt="Short textured quiff with a mid skin fade" style="object-position:58% 60%"></figure>
+<figure><img src="img/beard.jpg" loading="lazy" alt="Short cut with a low fade blended into a full shaped beard" style="object-position:22% 50%"></figure>
+<figure><img src="img/crop.jpg" loading="lazy" alt="Short crop with a sharp line up, skin fade and two razored lines at the back" style="object-position:54% 80%"></figure>
+</div>
+</div></section>
+
+<section class="sec" id="reviews">
+<div class="revs">
+<div class="score"><h2>What customers say</h2><div><strong>4.6</strong><p>out of 5 from 41 reviews on Google</p></div></div>
+<div class="quotes" id="quotes"></div>
+</div>
+</section>
+
+<section class="visit" id="visit"><div class="sec">
+<h2>Find us</h2>
+<div class="bento">
+<div class="card hours"><h3>Opening times</h3><p class="now">Open seven days</p><ul id="hours"></ul><p id="xmas" hidden>Christmas and New Year hours may be different. Ring before you set off.</p></div>
+<div class="card place"><iframe class="map" title="Map showing Wirys Cut on Upper Normacot Road, Longton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Wirys+Cut+Longton,+49+Upper+Normacot+Rd,+Stoke-on-Trent+ST3+4QF&output=embed"></iframe>
+<div><span><h3>49 Upper Normacot Road</h3><address>Longton, Stoke-on-Trent ST3 4QF</address></span><a class="btn line" data-dir href="#visit">Get directions</a></div></div>
+<a class="card ring" href="tel:+441782938270"><h3>Call the shop</h3><strong>01782 938270</strong></a>
+</div>
+</div></section>
+</main>
+<footer><div><svg viewBox="50 38 2505 430" role="img" aria-label="Wirys Cut"><use href="#wc" fill="#f6ec95"/></svg><p>49 Upper Normacot Road, Longton<br>Stoke-on-Trent ST3 4QF</p></div></footer>
+<div class="bar"><a class="btn butter" href="tel:+441782938270">Call</a><a class="btn line" data-dir href="#visit">Directions</a></div>
+
+<script>
+/* ---------- Everything the shop might want to change ---------- */
+const SHOP={
+  directions:'https://www.google.com/maps/dir/?api=1&destination=Wirys+Cut+Longton,+49+Upper+Normacot+Rd,+Stoke-on-Trent+ST3+4QF',
+  // Monday first, 24-hour times
+  hours:[['Monday','9:30','19:00'],['Tuesday','9:30','19:00'],['Wednesday','9:30','19:00'],['Thursday','9:30','19:00'],['Friday','9:00','19:00'],['Saturday','9:30','19:00'],['Sunday','10:00','17:00']],
+  // Prices in pounds. From the Booksy pages of the Hanley and Tunstall shops: Longton to confirm
+  cuts:[['Skin fade and beard trim',25],['Skin fade',15],['Haircut',12],['Kids haircut',12],['Beard trim and shape up',12],['Full package',40]],
+  extras:[['Face mask',5],['Face wax',8],['Steam facial',15],['Hair dye',10],['Beard dye',5]],
+  // Word for word from Google
+  reviews:[
+    ['Great service 10/10 very polite and friendly. Haircuts 10/10 did my eyebrows and goatee for me and also put a face mask on without me asking ! Friendly people and 10/10 barbershop overall.','Moody'],
+    ['Best barber shop in Stoke. All the barbers are very good and amazing service.','Manny M.'],
+    ['Very good barbers great attention to detail and reasonable priced too','Google review'],
+    ['Lovely atmosphere friendly people and reasonably priced.','Google review'],
+    ['Great skin fade amazing customer service recommend coming here people','Google review'],
+    ['The prices are reasonable for the quality of service provided.','Google review']
+  ]
+};
+const $=s=>document.querySelector(s),root=document.documentElement;
+document.querySelectorAll('[data-dir]').forEach(a=>{a.href=SHOP.directions;a.target='_blank';a.rel='noopener'});
+
+/* prices */
+(()=>{const opt=(type,name)=>([n,p],i)=>`<label class="opt"><input type="${type}" name="${name}" value="${i}"${type=='radio'&&!i?' checked':''}>${type=='radio'?`<h3>${n}</h3>`:`<span>${n}</span>`}<b>£${p}</b></label>`;
+$('#main').innerHTML=SHOP.cuts.map(opt('radio','cut')).join('');$('#extra').innerHTML=SHOP.extras.map(opt('checkbox','extra')).join('');
+const f=$('#pick'),sum=()=>{const got=[...f.querySelectorAll(':checked')].map(i=>(i.name=='cut'?SHOP.cuts:SHOP.extras)[i.value]);
+$('#lines').innerHTML=got.map(([n,p])=>`<li><span>${n}</span><span>£${p}</span></li>`).join('');$('#total').textContent='£'+got.reduce((a,g)=>a+g[1],0)};
+f.onchange=sum;f.onsubmit=e=>e.preventDefault();sum()})();
+
+/* reviews */
+SHOP.reviews.forEach(([t,n],i)=>{const q=document.createElement('blockquote'),p=document.createElement('p'),c=document.createElement('cite');p.textContent='“'+t+'”';c.textContent=n;if(!i)q.className='long';q.append(p,c);$('#quotes').append(q)});
+
+/* the photo under the pointer opens up */
+document.querySelectorAll('#row figure').forEach(f=>f.onpointerenter=e=>{if(e.pointerType=='mouse'){$('#row .on').classList.remove('on');f.classList.add('on')}});
+
+/* hours */
+(()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'});
+const mins=t=>{const[h,m]=t.split(':');return h*60+ +m},say=t=>{let[h,m]=t.split(':');const p=h<12?'am':'pm';h=h%12||12;return h+(m=='00'?'':':'+m)+p};
+function draw(){const p=Object.fromEntries(f.formatToParts(new Date()).map(x=>[x.type,x.value]));
+const i=SHOP.hours.findIndex(d=>d[0]==p.weekday),t=p.hour*60+ +p.minute,d=SHOP.hours[i],n=SHOP.hours[(i+1)%7];
+const xm=(p.month==12&&p.day>=24)||(p.month==1&&p.day==1),open=t>=mins(d[1])&&t<mins(d[2]);
+$('#hours').innerHTML=SHOP.hours.map((h,k)=>`<li${k==i?' class="today"':''}><span>${h[0]}</span><span>${say(h[1])} to ${say(h[2])}</span></li>`).join('');
+const msg=xm?'Holiday hours, please ring first':open?'Open now until '+say(d[2]):t<mins(d[1])?'Closed now, opens today at '+say(d[1]):'Closed now, opens tomorrow at '+say(n[1]);
+document.querySelectorAll('.now').forEach(el=>{el.className='now'+(open&&!xm?' open':'');el.textContent=msg});
+$('#xmas').hidden=!((p.month==12&&p.day>=20)||(p.month==1&&p.day<=2))}
+draw();setInterval(draw,60000)})();
+
+/* opening intro: the striped cape is whipped off to show the shop */
+if(root.classList.contains('playing')){
+const box=$('#intro'),im=box.querySelector('img'),cv=box.querySelector('canvas'),T=[];let done=false,raf=0;
+const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);T.forEach(clearTimeout);root.classList.remove('playing');box.remove();try{sessionStorage.wcIntro=1}catch(e){}};
+const at=(ms,f)=>T.push(setTimeout(f,ms));
+$('#skip').onclick=end;addEventListener('keydown',e=>{if(e.key=='Escape'||e.key=='Tab')end()});
+const land=()=>{const h=$('#heroimg'),b=h.getBoundingClientRect();box.classList.add('go');Object.assign(im.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',objectPosition:getComputedStyle(h).objectPosition})};
+const gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:false});
+if(!gl)end();else{
+const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);
+/* the cloth is drawn a little bigger than the screen */
+const X=1.3,Y=1.25,tw=W<700?1024:2048,th=Math.min(2048,Math.round(tw*H*Y/(W*X))),tc=document.createElement('canvas');tc.width=tw;tc.height=th;
+const c=tc.getContext('2d'),px=tw/(W*X),sw=Math.max(26,W/30)*px;c.fillStyle='#fff';c.fillRect(0,0,tw,th);c.fillStyle='#1d1d22';for(let x=(tw/2)%(sw*2)-sw*2.5;x<tw;x+=sw*2)c.fillRect(x,0,sw,th);
+const lw=Math.min(W*.74,760)*px,ls=lw/2505,lh=430*ls,py=lh*.62,pxx=lh*.7;c.fillStyle='#2f3036';c.beginPath();c.roundRect(tw/2-lw/2-pxx,th/2-lh/2-py,lw+pxx*2,lh+py*2,lh*.3);c.fill();
+c.save();c.translate(tw/2-lw/2,th/2-lh/2);c.scale(ls,ls);c.translate(-50,-38);const L=new Path2D($('#wc').getAttribute('d'));c.fillStyle='#f6ec95';c.fill(L,'evenodd');c.restore();
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};const P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec2 a;uniform float t,w,r;uniform vec2 S;varying vec2 u;varying vec3 n;
+vec3 f(vec2 q){vec2 p=(q*2.-1.)*S;vec2 g=vec2(S.x*.72,S.y);float D=length((p-g)*vec2(1.,.8))/2.6;
+float k=clamp((w-D*.5)/.62,0.,1.);float e=k*k*(1.6-.6*k);float hang=(1.-q.y*.55);
+float z=.05*hang*sin(q.x*31.+sin(q.y*3.+t*1.3)*1.2+t*.9)+.03*sin(q.x*9.+q.y*5.-t*2.2);
+vec2 dir=normalize(p-g+vec2(0.,.001));float len=length(p-g);
+float gather=1.-.72*smoothstep(0.,1.,e);
+vec2 m=g+(p-g)*vec2(gather,mix(1.,.86,e))+vec2(1.25,2.9)*e;
+float amp=smoothstep(0.,.25,w-D*.5+.12)*(1.-.35*e);
+m+=vec2(-dir.y,dir.x)*sin(len*6.-w*13.)*.085*amp*len;
+z+=amp*(.2*sin(len*7.-w*15.+q.x*4.)+.12*sin(q.x*26.+w*7.));return vec3(m,z);}
+void main(){vec3 p=f(a);float h=.006;vec3 dx=f(a+vec2(h,0.))-p,dy=f(a+vec2(0.,h))-p;dx.x*=r;dy.x*=r;n=normalize(cross(dx,dy));u=a;float q=1.-p.z*.22;gl_Position=vec4(p.xy,-p.z*.4*q,q);}`));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D s;varying vec2 u;varying vec3 n;void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;vec3 l=normalize(vec3(-.45,.55,.8));float d=abs(dot(N,l));float k=.34+.78*d;vec3 c=texture2D(s,vec2(u.x,1.-u.y)).rgb;if(!gl_FrontFacing)c=mix(c,vec3(.55),.35)*.72;c=c*k+pow(d,18.)*.05;gl_FragColor=vec4(min(c,1.),1.);}`));
+gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){end()}else{gl.useProgram(P);
+const nx=150,ny=100,v=[],id=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v.push(i/nx,j/ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*(nx+1)+i;id.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+gl.enable(gl.DEPTH_TEST);const U=n=>gl.getUniformLocation(P,n);gl.uniform2f(U('S'),X,Y);gl.uniform1f(U('r'),W/H);
+/* w runs from 0 to about 1.45 while the cape is pulled away */
+const paint=(t,w)=>{gl.uniform1f(U('t'),t);gl.uniform1f(U('w'),w);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,id.length,gl.UNSIGNED_SHORT,0)};
+paint(0,0);window.__cape=paint;
+let t0=0,pulled=false;const PULL=1150,TIME=1150;
+const loop=now=>{if(done)return;t0=t0||now;const e=now-t0,w=Math.max(0,e-PULL)/TIME*1.45;if(w<1.5){paint(e/1000,w);raf=requestAnimationFrame(loop)}else cv.style.display='none';if(w>0&&!pulled){pulled=true;box.classList.add('lift')}};
+im.src=innerWidth<=900?'img/shop-m.jpg':'img/shop.jpg';let on=false;const go=()=>{if(on||done)return;on=true;if(window.__hold)return;raf=requestAnimationFrame(loop);at(3050,land);at(4050,end)};
+im.decode().then(go,end);at(8000,end);setTimeout(()=>{if(!on)end()},3500)}}
+}
+</script>
+</body>
+</html>
