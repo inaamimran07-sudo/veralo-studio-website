@@ -78,6 +78,7 @@ header.solid{background:var(--ink)}
 @keyframes fade{from{opacity:0}}
 @keyframes draw{from{transform:scaleX(0)}}
 
+.txt{position:relative}.txt:before{content:"";position:absolute;inset:-9px 0}
 section{padding:clamp(66px,8.4vw,128px) 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,4vw,60px)}
 .head p{max-width:40ch;color:var(--grey);text-wrap:pretty}
