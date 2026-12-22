@@ -293,6 +293,6 @@ gl_FragColor=vec4(s,1.);}`));
 {const I=$("#intro");if(root.classList.contains("play")){let done=0;const ev=["wheel","touchmove","keydown"];
  const end=()=>{if(done)return;done=1;openShop.stop();root.classList.remove("play");ev.forEach(e=>removeEventListener(e,end))};
  ev.forEach(e=>addEventListener(e,end,{passive:true}));I.addEventListener("click",end);
- openShop.start=()=>{if(!done)I.classList.add("on")};openShop.done=end;setTimeout(()=>{if(!I.classList.contains("on"))end()},3500);if(!openShop.gl)end()}}
+ openShop.start=()=>{if(!done)I.classList.add("on")};openShop.done=end;setTimeout(()=>{if(!I.classList.contains("on"))end()},3500);setTimeout(end,6500);if(!openShop.gl)end()}}
 </script>
 </body></html>
