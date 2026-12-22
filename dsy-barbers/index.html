@@ -20,7 +20,7 @@
 :root{--bg:#0c0d10;--card:#15171c;--card2:#1c1f26;--line:rgba(255,255,255,.09);--gold:#ffb938;--ink:#0c0d10;--txt:#f4f4f5;--mut:#9da1ab;--paper:#f3f3f1;--red:#ef5a4c}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{font:400 16.5px/1.6 Onest,system-ui,sans-serif;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font:400 16.5px/1.6 Onest,system-ui,sans-serif;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -56,7 +56,7 @@ header{position:fixed;left:0;right:0;top:14px;z-index:50}
 .nav .btn{min-height:46px;padding:0 20px;font-size:15.5px}
 @media(max-width:820px){.nav ul{display:none}}
 
-.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;isolation:isolate;background:var(--card)}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;color:#fff;overflow:hidden;isolation:isolate;background:var(--card)}
 .hero .still,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero canvas{opacity:0;touch-action:pan-y;cursor:grab;z-index:-1}
 .hero canvas.on{opacity:1}.hero canvas.drag{cursor:grabbing}
@@ -112,7 +112,8 @@ section{padding:clamp(64px,8.4vw,124px) 0}
 .stars{color:var(--gold);letter-spacing:2px;font-size:17px}
 .score .part{background:linear-gradient(90deg,var(--gold) 91%,#444852 91%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .belt{display:flex;gap:12px;width:max-content;animation:belt 60s linear infinite}
-.belt:hover,.belt:focus-within{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){.belt{touch-action:pan-y;user-select:none;-webkit-user-select:none}}
+@media(hover:hover){.belt:hover{animation-play-state:paused}}
 @keyframes belt{to{transform:translateX(calc(-50% - 6px))}}
 .r{width:min(430px,80vw);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
 .r p{font-size:19px;line-height:1.42;letter-spacing:-.018em}
@@ -143,7 +144,7 @@ footer.end .wrap{display:flex;justify-content:space-between;align-items:center;g
 
 /* gentle reveal, only where supported, content is visible without it */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.head,.p,.pics figure,.box,.map{animation:up both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes up{from{translate:0 56px}}}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.belt{width:auto;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.belt{width:auto;overflow-x:auto;padding:0 4.5vw}.r{flex:none}.r[aria-hidden]{display:none}}
 </style>
 <script>
 /* Edit the shop details here */
@@ -164,7 +165,7 @@ const SHOP={
   ]
 };
 /* the opening plays once per visit */
-try{if(!sessionStorage.dsy&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash){document.documentElement.classList.add("play")}sessionStorage.dsy=1}catch(e){}
+try{if(!sessionStorage.dsy&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash){document.documentElement.classList.add("play");setTimeout(()=>document.documentElement.classList.remove("play"),9000)}sessionStorage.dsy=1}catch(e){}
 </script>
 </head>
 <body>
@@ -254,6 +255,11 @@ $("#cards").innerHTML=SHOP.prices.map(([n,s,p])=>`<article class="p"><h3>${n}${s
   $("#xmas").hidden=!xm;
   $("#hrs").innerHTML=days.map(x=>`<tr${x==d?' class="now"':""}><td>${x}</td><td>${nice(SHOP.hours[x][0])} to ${nice(SHOP.hours[x][1])}</td></tr>`).join("")};
  tick();setInterval(tick,60000)}
+/* reviews: a finger stops the row and can drag it either way */
+{const b=$(".belt"),an=b.getAnimations?.()[0];if(an){let x0=null,t0;const D=60000;
+ b.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse")return;x0=e.clientX;t0=an.currentTime;b.style.animationPlayState="paused"});
+ b.addEventListener("pointermove",e=>{if(x0==null)return;an.currentTime=(((t0-(e.clientX-x0)/((b.offsetWidth+12)/2)*D)%D)+D)%D});
+ for(const n of["pointerup","pointercancel"])addEventListener(n,()=>{if(x0!=null){x0=null;b.style.animationPlayState=""}})}}
 const openShop={gl:0,start(){},stop(){},done(){}};
 /* the shop's own 360 photo: drag to look around */
 {const P={"src": "img/inside.webp", "x0": -0.06, "x1": 0.8, "y0": 0.2, "y1": 0.8, "yaw": 28, "yawM": 42, "from": 205, "pitch": -8, "pitchM": -13, "vf": 48, "vfM": 66, "hmax": 84, "p0": -20, "p1": 4, "small": "img/inside-s.webp"},cv=$("#pano"),gl=cv.getContext("webgl",{antialias:false,alpha:false});
@@ -296,6 +302,8 @@ gl_FragColor=vec4(s,1.);}`));
  openShop.gl=1;openShop.stop=()=>{play=0;T=-1;need=1;if(!anim)yaw=P.yaw;setTimeout(sharp,ready?1300:0)};
  if(play)Promise.all([get(P.small),get("img/dsy.webp")]).then(([a,b])=>{if(!play)return;tex(0,a);tex(1,b);size();yaw=P.from;T=0;show();openShop.start()}).catch(()=>openShop.done());else sharp();
  addEventListener("resize",()=>{size();need=1});new IntersectionObserver(e=>{vis=e[0].isIntersecting;need=1}).observe(cv);
+ /* phones can drop the 360 view when memory is short: the still photo behind it takes over */
+ cv.addEventListener("webglcontextlost",()=>{vis=ready=play=0;cv.style.display="none";$("#hint").classList.remove("show")});
  let px=null,py;cv.addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY;anim=0;vel=0;cv.setPointerCapture(e.pointerId);cv.classList.add("drag")});
  cv.addEventListener("pointermove",e=>{if(px==null)return;const k=hf/W,dx=e.clientX-px;yaw-=dx*k;vel=-dx*k*.5;px=e.clientX;if(e.pointerType=="mouse"){pitch=Math.max(P.p0,Math.min(P.p1,pitch+(e.clientY-py)*k));py=e.clientY}need=1;if(!touched){touched=1;$("#hint").classList.add("gone")}});
  for(const n of["pointerup","pointercancel"])cv.addEventListener(n,()=>{px=null;cv.classList.remove("drag")});
