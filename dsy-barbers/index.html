@@ -249,9 +249,9 @@ $("#cards").innerHTML=SHOP.prices.map(([n,s,p])=>`<article class="p"><h3>${n}${s
 {const days=Object.keys(SHOP.hours),f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"long",hour:"2-digit",minute:"2-digit",day:"numeric",month:"numeric",hourCycle:"h23"}),
  mins=t=>{const[a,b]=t.split(":");return a*60+ +b},nice=t=>{let[h,m]=t.split(":");h=+h;return(h>12?h-12:h)+(m=="00"?"":":"+m)+(h>=12?"pm":"am")};
  const tick=()=>{const p=Object.fromEntries(f.formatToParts(new Date()).map(x=>[x.type,x.value])),d=p.weekday,now=p.hour*60+ +p.minute,[o,c]=SHOP.hours[d],i=days.indexOf(d),n=days[(i+1)%7],is=now>=mins(o)&&now<mins(c);
-  const xm=(p.month==12&&p.day>=23)||(p.month==1&&p.day<=2),hol=(p.month==12&&(p.day==25||p.day==26))||(p.month==1&&p.day==1);
-  $("#open").classList.toggle("shut",!is);
-  $("#open span").textContent=hol?"Holiday hours may be different, please call first":is?"Open now until "+nice(c):now<mins(o)?"Opens today at "+nice(o):"Opens tomorrow at "+nice(SHOP.hours[n][0]);
+  const xm=(p.month==12&&p.day>=23)||(p.month==1&&p.day<=2),HOL=["12-24","12-25","12-26","12-31","1-1"],key=(+p.month)+"-"+(+p.day),hol=HOL.includes(key),eve=key=="12-23"||key=="12-30";
+  $("#open").classList.toggle("shut",hol||!is);
+  $("#open span").textContent=hol?"Holiday hours, call first":is?"Open now until "+nice(c):now<mins(o)?"Opens today at "+nice(o):eve?"Closed, call for hours":"Opens tomorrow at "+nice(SHOP.hours[n][0]);
   $("#xmas").hidden=!xm;
   $("#hrs").innerHTML=days.map(x=>`<tr${x==d?' class="now"':""}><td>${x}</td><td>${nice(SHOP.hours[x][0])} to ${nice(SHOP.hours[x][1])}</td></tr>`).join("")};
  tick();setInterval(tick,60000)}
