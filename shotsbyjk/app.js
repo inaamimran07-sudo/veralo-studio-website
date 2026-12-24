@@ -48,15 +48,38 @@
   const play = '<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 1a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm-5 11.5 15 9.5-15 9.5z"/></svg>';
   const sets = JK.work.concat(JK.film), byId = id => JK.services.find(x => x.id === id);
   let tab = 0, all = false; // open tab, and whether a phone shows every photo or the first four
-  const tile = (s, i) => {
-    const plays = !i && s.src;
-    return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play ' : 'Open photo ' + (i + 1) + ' of ' + s.count + ', '}${esc(s.title)}"><img src="img/t/${s.id}-${pad2(i + 1)}.webp" alt="" decoding="async">${plays && s.preview && !matchMedia('(prefers-reduced-motion: reduce)').matches ? `<video src="${s.preview}" poster="img/t/${s.id}-01.webp" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video>` : ''}${plays ? `<span class="t">${play}<span>${esc(s.title)}</span></span>` : ''}</button>`;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tile = (s, i) => `<button type="button" class="ph af" data-i="${i}" aria-label="Open photo ${i + 1} of ${s.count}, ${esc(s.title)}"><img src="img/t/${s.id}-${pad2(i + 1)}.webp" alt="" decoding="async"></button>`;
+  const film = s => `<div class="film"><img src="img/t/${s.id}-01.webp" alt="" decoding="async">${calm ? '' : `<video class="loop" src="${s.preview}" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video>`}<video class="main" src="${s.src}" preload="none" playsinline disablepictureinpicture disableremoteplayback></video><button type="button" class="t" aria-label="Play ${esc(s.title)}">${play}<span>${esc(s.title)}</span></button><button type="button" class="fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`;
+  // The film: touch it to play or pause at the same size, or use the corner button for full screen. No browser controls.
+  const setFilm = f => {
+    const v = f.querySelector('.main'), t = f.querySelector('.t'), fs = f.querySelector('.fs'), loop = f.querySelector('.loop');
+    const isFull = () => (document.fullscreenElement || document.webkitFullscreenElement) === f || f.classList.contains('full');
+    const label = () => { t.setAttribute('aria-label', v.paused ? 'Play film' : 'Pause film'); fs.setAttribute('aria-label', isFull() ? 'Leave full screen' : 'Full screen'); };
+    const start = () => { f.classList.add('wait'); const p = v.play(); if (p) p.catch(() => f.classList.remove('wait')); };
+    t.onclick = () => v.paused ? start() : v.pause();
+    v.onplaying = () => { f.classList.remove('wait'); f.classList.add('on', 'go'); if (loop) loop.pause(); label(); };
+    v.onpause = () => { f.classList.remove('go', 'wait'); label(); };
+    v.onended = () => { f.classList.remove('on', 'go'); v.currentTime = 0; if (loop) loop.play().catch(() => {}); label(); };
+    v.oncontextmenu = t.oncontextmenu = e => e.preventDefault();
+    const cover = on => { f.classList.toggle('full', on); document.documentElement.classList.toggle('noscroll', on); label(); }; // iPhones: fill the page instead of opening Apple's player
+    fs.onclick = () => {
+      if (f.classList.contains('full')) return cover(false);
+      if (isFull()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      const ask = f.requestFullscreen || f.webkitRequestFullscreen;
+      if (ask) { const p = ask.call(f); if (p) p.catch(() => cover(true)); } else cover(true);
+      if (v.paused) start();
+    };
+    f.onfullscreenchange = f.onwebkitfullscreenchange = label;
+    f.onkeydown = e => { if (e.key === 'Escape' && f.classList.contains('full')) cover(false); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { if (!e[0].isIntersecting && !isFull()) v.pause(); }).observe(f);
   };
   const panel = () => {
     const s = sets[tab], v = byId(s.book);
     $('#panel').className = 'n' + s.count + (all ? ' all' : '');
     $('#panel').setAttribute('aria-labelledby', 'tab-' + tab);
-    $('#panel').innerHTML = `<div class="bar"><div><h3>${esc(v.name)}</h3>${s.about ? `<p>${esc(s.about)}</p>` : ''}</div><div class="buy"><span class="pr">£${v.price}<small>${v.unit}</small></span><button type="button" class="btn" data-book="${v.id}" aria-label="Book ${esc(v.name)}">Book</button></div></div><div class="pg">${Array.from({length: s.count}, (_, i) => tile(s, i)).join('')}</div>${s.count > 4 ? `<button type="button" class="btn ghost more">${all ? 'Show fewer photos' : `Show all ${s.count} photos`}</button>` : ''}`;
+    $('#panel').innerHTML = `<div class="bar"><div><h3>${esc(v.name)}</h3>${s.about ? `<p>${esc(s.about)}</p>` : ''}</div><div class="buy"><span class="pr">£${v.price}<small>${v.unit}</small></span><button type="button" class="btn" data-book="${v.id}" aria-label="Book ${esc(v.name)}">Book</button></div></div>${s.src ? film(s) : `<div class="pg">${Array.from({length: s.count}, (_, i) => tile(s, i)).join('')}</div>`}${s.count > 4 ? `<button type="button" class="btn ghost more">${all ? 'Show fewer photos' : `Show all ${s.count} photos`}</button>` : ''}`;
+    if (s.src) setFilm($('#panel .film'));
     document.querySelectorAll('#tabs button').forEach((b, i) => { b.setAttribute('aria-selected', i === tab); b.tabIndex = i === tab ? 0 : -1; });
   };
   $('#tabs').innerHTML = sets.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel" data-t="${i}">${esc(s.tab)}</button>`).join('');
@@ -69,8 +92,7 @@
   const show = i => {
     const n = cur.count; at = (i + n) % n; cap.textContent = at + 1 + ' / ' + n;
     const url = k => `img/w/${cur.id}-${pad2((k + n) % n + 1)}.webp`;
-    if (cur.src && !at) hold.innerHTML = `<video src="${cur.src}" poster="${url(0)}" controls autoplay playsinline></video>`;
-    else { hold.innerHTML = `<img src="${url(at)}" alt="${esc(cur.title)}, ${at + 1} of ${n}">`; new Image().src = url(at + 1); }
+    hold.innerHTML = `<img src="${url(at)}" alt="${esc(cur.title)}, ${at + 1} of ${n}">`; new Image().src = url(at + 1);
   };
   const open = (what, i) => { cur = what; show(i); if (box.showModal) box.showModal(); else box.setAttribute('open', ''); };
   const shut = () => { if (box.close) box.close(); else box.removeAttribute('open'); hold.innerHTML = ''; };
@@ -85,7 +107,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.book) { B.service = b.dataset.book; draw(); toBook(); }
     else if (b.classList.contains('more')) { all = !all; panel(); $('#panel .more').focus({preventScroll: true}); if (!all) $('#work').scrollIntoView(); }
-    else open(sets[tab], 'play' in b.dataset ? 0 : +b.dataset.i);
+    else if (b.dataset.i) open(sets[tab], +b.dataset.i);
   };
 
   /* ---------- Booking state ---------- */

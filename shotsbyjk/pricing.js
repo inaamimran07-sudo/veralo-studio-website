@@ -12,9 +12,9 @@ const JK = {
     {id: 'lifestyle', tab: 'Birthdays & lifestyle', title: 'Birthdays & lifestyle',   count: 10, book: 'birthday'},
     {id: 'training',  tab: 'Training',              title: 'Training',                count: 10, book: 'training'}
   ],
-  // Video: the first tile plays the film on the page (preview = the short silent loop on the tile), the rest are stills from it.
-  // To swap in a new file, replace clips/midday-motion.mp4.
-  film: {id: 'film', tab: 'Video', title: 'Midday Motion x Mash Fest', count: 4, book: 'video', src: 'clips/midday-motion.mp4', preview: 'clips/midday-motion-preview.mp4'},
+  // Video: the film plays in its own tile when touched (preview = the short silent loop shown before that).
+  // To swap in a new file, replace clips/midday-motion.mp4. The cover picture is img/t/film-01.webp.
+  film: {id: 'film', tab: 'Video', title: 'Midday Motion x Mash Fest', count: 1, book: 'video', about: 'Professional video coverage, selected and trimmed clips.', src: 'clips/midday-motion.mp4', preview: 'clips/midday-motion-preview.mp4'},
   lens: ['team-01', 'event-01', 'lifestyle-06', 'training-01', 'event-02', 'lifestyle-02'], // photos seen through the lens on the first screen
 
   services: [
