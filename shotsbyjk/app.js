@@ -46,12 +46,24 @@
   /* ---------- The work ---------- */
   const pad2 = n => String(n).padStart(2, '0');
   const play = '<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 1a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm-5 11.5 15 9.5-15 9.5z"/></svg>';
-  const tag = (id, label) => { const s = JK.services.find(x => x.id === id); return `<button type="button" class="tag" data-book="${id}" aria-label="Book ${esc(s.name)}, £${s.price} ${s.unit}"><span>${label ? esc(label) + '<br>' : ''}<span class="pr">£${s.price}<small>${s.unit}</small></span></span><span class="btn">Book</span></button>`; };
-  const photo = (set, i) => `<button type="button" class="ph af" data-i="${i}" aria-label="Open photo ${i + 1} of ${set.count}, ${esc(set.title)}"><img src="img/t/${set.id}-${pad2(i + 1)}.webp" alt="" width="810" height="1080" loading="lazy" decoding="async"></button>`;
-  const head3 = (title, tags) => `<div class="sh"><h3>${esc(title)}</h3><div class="tags">${tags}</div></div>`;
-  const FIRST = 5, range = (a, b) => Array.from({length: b - a}, (_, i) => a + i); // one large photo with four beside it, then a row of five
-  $('#sets').innerHTML = JK.work.map((s, k) => `<div class="set" data-k="${k}">${head3(s.title, s.book.map((b, i) => tag(b, s.short && s.short[i])).join(''))}<div class="pg">${range(0, FIRST).map(i => photo(s, i)).join('')}</div><div class="pg rest">${range(FIRST, s.count).map(i => photo(s, i)).join('')}</div></div>`).join('') +
-    `<div class="set film">${head3('Video', tag('video'))}<div class="pg">${Array.from({length: JK.film.count}, (_, i) => { const plays = !i && JK.film.src; return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play' : 'Open still ' + (i + 1) + ' from'} ${esc(JK.film.title)}"><img src="img/t/film-${pad2(i + 1)}.webp" alt="" loading="lazy" decoding="async">${plays ? `<span class="t">${play}<span>${esc(JK.film.title)}</span></span>` : ''}</button>`; }).join('')}</div></div>`;
+  const sets = JK.work.concat(JK.film), byId = id => JK.services.find(x => x.id === id);
+  let tab = 0, all = false; // open tab, and whether a phone shows every photo or the first four
+  const tile = (s, i) => {
+    const plays = !i && s.src;
+    return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play ' : 'Open photo ' + (i + 1) + ' of ' + s.count + ', '}${esc(s.title)}"><img src="img/t/${s.id}-${pad2(i + 1)}.webp" alt="" decoding="async">${plays ? `<span class="t">${play}<span>${esc(s.title)}</span></span>` : ''}</button>`;
+  };
+  const panel = () => {
+    const s = sets[tab], v = byId(s.book);
+    $('#panel').className = 'n' + s.count + (all ? ' all' : '');
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + tab);
+    $('#panel').innerHTML = `<div class="bar"><div><h3>${esc(v.name)}</h3>${s.about ? `<p>${esc(s.about)}</p>` : ''}</div><div class="buy"><span class="pr">£${v.price}<small>${v.unit}</small></span><button type="button" class="btn" data-book="${v.id}" aria-label="Book ${esc(v.name)}">Book</button></div></div><div class="pg">${Array.from({length: s.count}, (_, i) => tile(s, i)).join('')}</div>${s.count > 4 ? `<button type="button" class="btn ghost more">${all ? 'Show fewer photos' : `Show all ${s.count} photos`}</button>` : ''}`;
+    document.querySelectorAll('#tabs button').forEach((b, i) => { b.setAttribute('aria-selected', i === tab); b.tabIndex = i === tab ? 0 : -1; });
+  };
+  $('#tabs').innerHTML = sets.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel" data-t="${i}">${esc(s.tab)}</button>`).join('');
+  const pick = i => { tab = (i + sets.length) % sets.length; all = false; panel(); };
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.t); };
+  $('#tabs').onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { pick(tab + d); $('#tab-' + tab).focus(); } };
+  panel();
 
   const box = $('#box'), hold = box.querySelector('div'), cap = box.querySelector('.cap'); let cur = null, at = 0;
   const show = i => {
@@ -69,12 +81,11 @@
   let sx = null; hold.addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
   hold.addEventListener('touchend', e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); }, {passive: true});
 
-  $('#sets').onclick = e => {
+  $('#panel').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    const el = b.closest('.set'), s = JK.work[el.dataset.k] || JK.film;
     if (b.dataset.book) { B.service = b.dataset.book; draw(); toBook(); }
-    else if ('play' in b.dataset) open(s, 0);
-    else if (b.dataset.i) open(s, +b.dataset.i);
+    else if (b.classList.contains('more')) { all = !all; panel(); $('#panel .more').focus({preventScroll: true}); if (!all) $('#work').scrollIntoView(); }
+    else open(sets[tab], 'play' in b.dataset ? 0 : +b.dataset.i);
   };
 
   /* ---------- Booking state ---------- */

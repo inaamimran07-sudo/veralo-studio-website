@@ -4,16 +4,17 @@ const JK = {
   tiktok: 'https://www.tiktok.com/@shotsbyjkk',
   bookingApi: '', // web address of the booking script (booking/Code.gs). Empty = bookings are not sent anywhere yet.
 
-  // "The work", one block per kind of shoot. Photos are img/w/<id>-01.webp upwards (small copies in img/t/).
+  // "The work": one tab per service. Photos are img/w/<id>-01.webp upwards (small copies in img/t/).
   work: [
-    {id: 'match',     title: 'Matches',              count: 10, book: ['player', 'team'], short: ['Individual player', 'Full team']},
-    {id: 'event',     title: 'Events',               count: 10, book: ['event']},
-    {id: 'lifestyle', title: 'Birthdays & lifestyle', count: 10, book: ['birthday']},
-    {id: 'training',  title: 'Training',             count: 10, book: ['training']}
+    {id: 'player',    tab: 'Individual player',     title: 'Individual player match', count: 2, book: 'player', about: 'One player, photographed through the match.'},
+    {id: 'team',      tab: 'Full team',             title: 'Full team match',         count: 8, book: 'team', about: 'The whole team, photographed through the match.'},
+    {id: 'event',     tab: 'Events',                title: 'Events',                  count: 10, book: 'event'},
+    {id: 'lifestyle', tab: 'Birthdays & lifestyle', title: 'Birthdays & lifestyle',   count: 10, book: 'birthday'},
+    {id: 'training',  tab: 'Training',              title: 'Training',                count: 10, book: 'training'}
   ],
   // Video: stills from JK's film. When JK sends the video file, put it in clips/ and set src, and the big tile plays it on the page.
-  film: {id: 'film', title: 'Midday Motion x Mash Fest', count: 3, src: ''},
-  lens: ['match-01', 'event-01', 'lifestyle-06', 'training-01', 'event-02', 'lifestyle-02'], // photos seen through the lens on the first screen
+  film: {id: 'film', tab: 'Video', title: 'Midday Motion x Mash Fest', count: 3, book: 'video', about: 'Stills from Midday Motion x Mash Fest.', src: ''},
+  lens: ['team-01', 'event-01', 'lifestyle-06', 'training-01', 'event-02', 'lifestyle-02'], // photos seen through the lens on the first screen
 
   services: [
     {id: 'birthday',  type: 'photo', name: 'Birthday & lifestyle photography', price: 45,  unit: 'per session'},
