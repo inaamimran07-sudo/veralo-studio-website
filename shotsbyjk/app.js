@@ -50,7 +50,7 @@
   let tab = 0, all = false; // open tab, and whether a phone shows every photo or the first four
   const tile = (s, i) => {
     const plays = !i && s.src;
-    return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play ' : 'Open photo ' + (i + 1) + ' of ' + s.count + ', '}${esc(s.title)}"><img src="img/t/${s.id}-${pad2(i + 1)}.webp" alt="" decoding="async">${plays ? `<span class="t">${play}<span>${esc(s.title)}</span></span>` : ''}</button>`;
+    return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play ' : 'Open photo ' + (i + 1) + ' of ' + s.count + ', '}${esc(s.title)}"><img src="img/t/${s.id}-${pad2(i + 1)}.webp" alt="" decoding="async">${plays && s.preview && !matchMedia('(prefers-reduced-motion: reduce)').matches ? `<video src="${s.preview}" poster="img/t/${s.id}-01.webp" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video>` : ''}${plays ? `<span class="t">${play}<span>${esc(s.title)}</span></span>` : ''}</button>`;
   };
   const panel = () => {
     const s = sets[tab], v = byId(s.book);

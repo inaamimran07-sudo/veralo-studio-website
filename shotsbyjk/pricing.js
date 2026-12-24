@@ -12,8 +12,9 @@ const JK = {
     {id: 'lifestyle', tab: 'Birthdays & lifestyle', title: 'Birthdays & lifestyle',   count: 10, book: 'birthday'},
     {id: 'training',  tab: 'Training',              title: 'Training',                count: 10, book: 'training'}
   ],
-  // Video: stills from JK's film. When JK sends the video file, put it in clips/ and set src, and the big tile plays it on the page.
-  film: {id: 'film', tab: 'Video', title: 'Midday Motion x Mash Fest', count: 3, book: 'video', about: 'Stills from Midday Motion x Mash Fest.', src: ''},
+  // Video: the first tile plays the film on the page (preview = the short silent loop on the tile), the rest are stills from it.
+  // To swap in a new file, replace clips/midday-motion.mp4.
+  film: {id: 'film', tab: 'Video', title: 'Midday Motion x Mash Fest', count: 4, book: 'video', src: 'clips/midday-motion.mp4', preview: 'clips/midday-motion-preview.mp4'},
   lens: ['team-01', 'event-01', 'lifestyle-06', 'training-01', 'event-02', 'lifestyle-02'], // photos seen through the lens on the first screen
 
   services: [
