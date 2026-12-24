@@ -6,18 +6,13 @@ const JK = {
 
   // "The work", one block per kind of shoot. Photos are img/w/<id>-01.webp upwards (small copies in img/t/).
   work: [
-    {id: 'match',     title: 'Matches',              count: 18, book: ['player', 'team'], short: ['Individual player', 'Full team']},
-    {id: 'event',     title: 'Events',               count: 18, book: ['event']},
-    {id: 'lifestyle', title: 'Birthdays & lifestyle', count: 29, book: ['birthday']},
-    {id: 'training',  title: 'Training',             count: 11, book: ['training']}
+    {id: 'match',     title: 'Matches',              count: 10, book: ['player', 'team'], short: ['Individual player', 'Full team']},
+    {id: 'event',     title: 'Events',               count: 10, book: ['event']},
+    {id: 'lifestyle', title: 'Birthdays & lifestyle', count: 10, book: ['birthday']},
+    {id: 'training',  title: 'Training',             count: 10, book: ['training']}
   ],
-  // Videos: either our own file (src + loop + poster) or a TikTok video id
-  videos: [
-    {title: 'Midday Motion x Mash Fest', tiktok: '7703272366939540759', poster: 'img/t/event-11.webp'},
-    {title: 'Match day shoutouts', src: 'clips/shoutouts.mp4', loop: 'clips/shoutouts-loop.mp4', poster: 'clips/shoutouts.webp'},
-    {title: 'BKS Events party', tiktok: '7656103684237053206', poster: 'img/t/event-08.webp'},
-    {title: 'A day behind the lens', src: 'clips/day.mp4', loop: 'clips/day-loop.mp4', poster: 'clips/day.webp'}
-  ],
+  // Video: stills from JK's film. When JK sends the video file, put it in clips/ and set src, and the big tile plays it on the page.
+  film: {id: 'film', title: 'Midday Motion x Mash Fest', count: 3, src: ''},
   lens: ['match-01', 'event-01', 'lifestyle-06', 'training-01', 'event-02', 'lifestyle-02'], // photos seen through the lens on the first screen
 
   services: [

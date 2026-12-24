@@ -49,20 +49,16 @@
   const tag = (id, label) => { const s = JK.services.find(x => x.id === id); return `<button type="button" class="tag" data-book="${id}" aria-label="Book ${esc(s.name)}, £${s.price} ${s.unit}"><span>${label ? esc(label) + '<br>' : ''}<span class="pr">£${s.price}<small>${s.unit}</small></span></span><span class="btn">Book</span></button>`; };
   const photo = (set, i) => `<button type="button" class="ph af" data-i="${i}" aria-label="Open photo ${i + 1} of ${set.count}, ${esc(set.title)}"><img src="img/t/${set.id}-${pad2(i + 1)}.webp" alt="" width="810" height="1080" loading="lazy" decoding="async"></button>`;
   const head3 = (title, tags) => `<div class="sh"><h3>${esc(title)}</h3><div class="tags">${tags}</div></div>`;
-  const FIRST = 5;
-  $('#sets').innerHTML = JK.work.map((s, k) => `<div class="set" data-k="${k}">${head3(s.title, s.book.map((b, i) => tag(b, s.short && s.short[i])).join(''))}<div class="pg">${Array.from({length: Math.min(FIRST, s.count)}, (_, i) => photo(s, i)).join('')}</div>${s.count > FIRST ? `<button type="button" class="btn ghost all">Show all ${s.count} photos</button>` : ''}</div>`).join('') +
-    `<div class="set vids">${head3('Video', tag('video'))}<div class="pg">${JK.videos.map((v, i) => `<button type="button" class="ph" data-v="${i}" aria-label="Play ${esc(v.title)}">${v.loop ? `<video src="${v.loop}" poster="${v.poster}" muted loop playsinline preload="none"></video>` : `<img src="${v.poster}" alt="" loading="lazy">`}<span class="t">${play}<span>${esc(v.title)}</span></span></button>`).join('')}</div></div>`;
+  const FIRST = 5, range = (a, b) => Array.from({length: b - a}, (_, i) => a + i); // one large photo with four beside it, then a row of five
+  $('#sets').innerHTML = JK.work.map((s, k) => `<div class="set" data-k="${k}">${head3(s.title, s.book.map((b, i) => tag(b, s.short && s.short[i])).join(''))}<div class="pg">${range(0, FIRST).map(i => photo(s, i)).join('')}</div><div class="pg rest">${range(FIRST, s.count).map(i => photo(s, i)).join('')}</div></div>`).join('') +
+    `<div class="set film">${head3('Video', tag('video'))}<div class="pg">${Array.from({length: JK.film.count}, (_, i) => { const plays = !i && JK.film.src; return `<button type="button" class="ph af" ${plays ? 'data-play' : `data-i="${i}"`} aria-label="${plays ? 'Play' : 'Open still ' + (i + 1) + ' from'} ${esc(JK.film.title)}"><img src="img/t/film-${pad2(i + 1)}.webp" alt="" loading="lazy" decoding="async">${plays ? `<span class="t">${play}<span>${esc(JK.film.title)}</span></span>` : ''}</button>`; }).join('')}</div></div>`;
 
   const box = $('#box'), hold = box.querySelector('div'), cap = box.querySelector('.cap'); let cur = null, at = 0;
   const show = i => {
-    const n = cur.count || cur.length; at = (i + n) % n; cap.textContent = at + 1 + ' / ' + n;
-    if (cur.count) {
-      const url = k => `img/w/${cur.id}-${pad2((k + n) % n + 1)}.webp`;
-      hold.innerHTML = `<img src="${url(at)}" alt="${esc(cur.title)}, photo ${at + 1}">`; new Image().src = url(at + 1);
-    } else {
-      const v = cur[at];
-      hold.innerHTML = v.tiktok ? `<iframe src="https://www.tiktok.com/player/v1/${v.tiktok}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>` : `<video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video>`;
-    }
+    const n = cur.count; at = (i + n) % n; cap.textContent = at + 1 + ' / ' + n;
+    const url = k => `img/w/${cur.id}-${pad2((k + n) % n + 1)}.webp`;
+    if (cur.src && !at) hold.innerHTML = `<video src="${cur.src}" poster="${url(0)}" controls autoplay playsinline></video>`;
+    else { hold.innerHTML = `<img src="${url(at)}" alt="${esc(cur.title)}, ${at + 1} of ${n}">`; new Image().src = url(at + 1); }
   };
   const open = (what, i) => { cur = what; show(i); if (box.showModal) box.showModal(); else box.setAttribute('open', ''); };
   const shut = () => { if (box.close) box.close(); else box.removeAttribute('open'); hold.innerHTML = ''; };
@@ -75,16 +71,11 @@
 
   $('#sets').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    const el = b.closest('.set'), s = JK.work[el.dataset.k];
+    const el = b.closest('.set'), s = JK.work[el.dataset.k] || JK.film;
     if (b.dataset.book) { B.service = b.dataset.book; draw(); toBook(); }
-    else if (b.dataset.v) open(JK.videos, +b.dataset.v);
+    else if ('play' in b.dataset) open(s, 0);
     else if (b.dataset.i) open(s, +b.dataset.i);
-    else { const g = el.querySelector('.pg'); g.insertAdjacentHTML('beforeend', Array.from({length: s.count - FIRST}, (_, i) => photo(s, i + FIRST)).join('')); b.remove(); g.children[FIRST].focus({preventScroll: true}); }
   };
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const p = e.target.play(); if (p) p.catch(() => {}); } else e.target.pause(); }), {threshold: .3});
-    $$('.ph video').forEach(v => { v.muted = true; io.observe(v); });
-  }
 
   /* ---------- Booking state ---------- */
   const B = {service: '', hours: 1, extraHours: 0, videoHours: 0, reels: 0, express: false, date: '', time: ''};

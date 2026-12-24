@@ -51,13 +51,13 @@ h2{font:italic 850 clamp(40px,7vw,92px)/.95 Archivo;font-stretch:122%;letter-spa
 .ph{position:relative;display:block;width:100%;padding:0;border:0;background:var(--pan);cursor:zoom-in;overflow:hidden;aspect-ratio:3/4}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .ph:first-child{grid-column:span 2;grid-row:span 2}.set:nth-child(even) .ph:first-child{grid-column:3/span 2;grid-row:1/span 2}
+.pg.rest{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px}.set .rest .ph:first-child{grid-column:auto;grid-row:auto}
 .ph.af::before,.ph.af::after{inset:14px;z-index:1}
 @media(hover:hover){.ph:hover img,.ph:hover video{transform:scale(1.035)}}
-.vids .ph,.vids .ph:first-child{grid-column:auto;grid-row:auto;aspect-ratio:9/16}
-.vids .ph::before{content:"";position:absolute;z-index:1;pointer-events:none;opacity:1;transform:none;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(5,7,11,.92))!important;transition:none}
+.film .pg{grid-template-columns:2fr 1fr}.film .ph{aspect-ratio:16/9}.set.film .ph:first-child{grid-column:auto;grid-row:span 2;aspect-ratio:auto}
+.film .t{text-shadow:0 1px 10px #05070b,0 0 3px #05070b}
 .ph .t{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;text-align:left;font-weight:700;font-size:17px;line-height:1.25}
 .ph .t svg{width:42px;flex:none;fill:var(--blue)}
-.all{margin-top:18px}
 .socs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,32px)}
 .soc{display:block;background:var(--pan);border-radius:6px;overflow:hidden}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:hidden}.pics img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -143,7 +143,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:32p
   .lists,form{grid-template-columns:minmax(0,1fr)}.sum{position:static}.lists .note{min-height:0}
   .pg{grid-template-columns:1fr 1fr;gap:6px}.set:nth-child(even) .ph:first-child{grid-column:span 2;grid-row:span 2}
 }
-@media(max-width:700px){.ext>div{grid-template-columns:minmax(0,1fr)}.ph .t{flex-direction:column;align-items:flex-start;gap:8px;left:12px;right:12px;bottom:12px;font-size:16px}.ph .t svg{width:36px}.socs{grid-template-columns:minmax(0,1fr)}.tags,.tag{width:100%}.tag .btn{margin-left:auto}.when{grid-template-columns:minmax(0,1fr)}.af::before,.af::after{inset:6px -9px}.brand img{width:96px}.row{min-height:78px;font-size:17.5px}.pr{font-size:30px}}
+@media(max-width:700px){.ext>div{grid-template-columns:minmax(0,1fr)}.socs{grid-template-columns:minmax(0,1fr)}.tags,.tag{width:100%}.tag .btn{margin-left:auto}.when{grid-template-columns:minmax(0,1fr)}.af::before,.af::after{inset:6px -9px}.brand img{width:96px}.row{min-height:78px;font-size:17.5px}.pr{font-size:30px}}
 @media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.opt{padding:15px 14px;font-size:16px}.cta .btn{flex:1;text-align:center;padding:16px 10px;white-space:nowrap}fieldset{margin-bottom:40px}}
 @media(max-width:360px){nav{gap:12px;font-size:16px}nav .btn{padding:9px 14px}}
 @media(max-width:340px){.brand img{width:64px}nav{gap:10px}.opts{grid-template-columns:1fr}}
@@ -155,6 +155,8 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:32p
   .hero-in p{font-size:18px;margin:14px 0 20px}.cta .btn{padding:14px 26px}
   section:not(.hero){padding-top:76px}h2{font-size:clamp(40px,5vw,68px);margin-bottom:26px}
   .set{margin-bottom:64px}.sh{margin-bottom:16px}
-  .ph{aspect-ratio:1}.ph img{object-position:50% 38%}.vids .ph,.vids .ph:first-child{aspect-ratio:4/5}
+  .pg .ph{aspect-ratio:1}.film .pg .ph{aspect-ratio:16/9}.set.film .pg .ph:first-child{aspect-ratio:auto}.ph img{object-position:50% 38%}
   .pics img{aspect-ratio:1}.row{min-height:72px;padding:9px 4px}.pr{font-size:30px}
 }
+@media(max-width:900px){.film .pg{grid-template-columns:1fr 1fr}.set.film .ph:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/9}}
+@media(max-width:900px){.pg.rest{grid-template-columns:repeat(6,1fr);margin-top:6px}.rest .ph,.set .rest .ph:first-child{grid-column:span 2;grid-row:auto}.rest .ph:nth-child(-n+2),.set .rest .ph:first-child{grid-column:span 3}}
