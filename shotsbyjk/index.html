@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShotsByJK | Photography and videography</title>
+<meta name="description" content="Sports, event, birthday and lifestyle photography, cinematic video coverage and edited reels by ShotsByJK. See prices and request a booking.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="ShotsByJK">
+<meta property="og:description" content="Photography and videography. Sports, events, birthdays and reels.">
+<meta property="og:image" content="https://shotsbyjk.onrender.com/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+/* Intro: once per visit, never when the device asks for less motion. The timer guarantees it always clears. */
+(function(){var d=document.documentElement,seen;try{seen=sessionStorage.getItem('jk')}catch(e){}
+if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');setTimeout(function(){d.classList.remove('intro-on')},4200)}})();
+</script>
+<div id="intro" aria-hidden="true"><canvas></canvas><div class="focus"><img src="img/logo.webp" alt="" width="1025" height="430"><i></i><i></i><i></i><i></i></div></div>
+
+<header>
+  <a class="brand" href="#top" aria-label="ShotsByJK, back to top"><img src="img/logo-s.webp" alt="" width="1025" height="385"></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#follow">Follow</a><a href="#prices">Prices</a><a class="btn" href="#book">Book</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="lens" id="lens">
+      <img class="lens-still" src="img/lens.webp" alt="" width="1000" height="1000">
+      <canvas aria-hidden="true"></canvas>
+      <svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="ring" d="M500 500m-367 0a367 367 0 1 1 734 0a367 367 0 1 1 -734 0"/></defs>
+        <text><textPath href="#ring" startOffset="3%">SHOTSBYJK</textPath></text><text><textPath href="#ring" startOffset="29%">PHOTOGRAPHY</textPath></text><text><textPath href="#ring" startOffset="57%">VIDEOGRAPHY</textPath></text><text class="b"><textPath href="#ring" startOffset="85%">JK VISUALS</textPath></text></svg>
+      <button type="button" id="shutter" aria-label="Take the next photo"></button>
+    </div>
+    <div class="hero-in">
+      <h1><img src="img/logo.webp" alt="ShotsByJK" width="1025" height="430"><span>Photography <em>&amp; videography</em></span></h1>
+      <p>London shoots for matches, events, birthdays and training, with edited photographs, cinematic video and reels.</p>
+      <div class="cta"><a class="btn big" href="#book">Book a shoot</a><a class="btn big ghost" href="#work">See the work</a></div>
+    </div>
+  </section>
+
+  <section id="work"><h2>The work</h2><div id="sets"></div></section>
+
+  <section id="follow">
+    <h2>Follow JK</h2>
+    <div class="socs">
+      <a class="soc ig" href="https://www.instagram.com/shotsbyjkk/" target="_blank" rel="noopener"><span class="pics" aria-hidden="true"><img src="img/t/match-07.webp" alt="" width="810" height="1080" loading="lazy"><img src="img/t/lifestyle-17.webp" alt="" width="810" height="1080" loading="lazy"><img src="img/t/training-02.webp" alt="" width="810" height="1080" loading="lazy"></span>
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span><b>Instagram</b>@shotsbyjkk</span><span class="btn">Follow</span></span></a>
+      <a class="soc tt" href="https://www.tiktok.com/@shotsbyjkk" target="_blank" rel="noopener"><span class="pics" aria-hidden="true"><img src="img/t/event-09.webp" alt="" width="810" height="1080" loading="lazy"><img src="img/t/lifestyle-09.webp" alt="" width="810" height="1080" loading="lazy"><img src="img/t/event-07.webp" alt="" width="810" height="1080" loading="lazy"></span>
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.6a3.9 3.9 0 1 1-3.9-3.9M14 3c.3 2.9 2.2 4.7 5 4.9"/></svg><span><b>TikTok</b>@shotsbyjkk</span><span class="btn">Follow</span></span></a>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>Prices</h2>
+    <div class="lists" id="lists"></div>
+  </section>
+
+  <section id="book">
+    <h2>Book a shoot</h2>
+    <form id="form" novalidate>
+      <div class="steps">
+        <fieldset><legend>What do you need?</legend><div class="opts" id="svc"></div></fieldset>
+        <fieldset id="more" hidden><legend>Make it yours</legend><div id="extras"></div></fieldset>
+        <fieldset><legend>When?</legend>
+          <div class="when"><div class="cal" id="cal"></div>
+          <label class="f">Start time<select name="time" required><option value="">Choose a time</option></select></label></div>
+        </fieldset>
+        <fieldset><legend>Your details</legend>
+          <div class="grid">
+            <label class="f">Name<input name="name" autocomplete="name" maxlength="60" required></label>
+            <label class="f">Mobile number<input name="phone" type="tel" autocomplete="tel" maxlength="20" required></label>
+            <label class="f">Email<input name="email" type="email" autocomplete="email" maxlength="80" required></label>
+            <label class="f">Where is the shoot?<input name="place" maxlength="120" placeholder="Venue or postcode" required></label>
+            <label class="f wide">Anything else to know? (optional)<textarea name="notes" rows="3" maxlength="500"></textarea></label>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="sum" aria-live="polite"><div id="sum"></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn big" type="submit">Request this booking</button>
+        <p class="small">No payment is taken here. Your booking is set once JK confirms it.</p>
+      </aside>
+    </form>
+    <div id="done" tabindex="-1" hidden></div>
+  </section>
+</main>
+
+<footer><img src="img/logo-s.webp" alt="" width="1025" height="385" loading="lazy"><p>© <span id="yr"></span> ShotsByJK</p></footer>
+
+<dialog id="box" aria-label="Photo viewer"><button type="button" class="x" aria-label="Close">×</button><button type="button" class="prev" aria-label="Previous">←</button><div></div><button type="button" class="next" aria-label="Next">→</button><p class="cap"></p></dialog>
+<script src="pricing.js"></script>
+<script src="lens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
